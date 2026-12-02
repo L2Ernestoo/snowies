@@ -105,6 +105,10 @@ describe('createSnowies', () => {
     const layer = document.querySelector('[data-snowies-burst-layer]');
     expect(layer?.shadowRoot?.querySelectorAll('.burst-group').length).toBe(1);
 
+    const snowCapStyle = document.querySelector('style[data-snowies-snowcap]');
+    expect(snowCapStyle?.textContent).toContain('[data-snowies-btn]::after');
+    expect(snowCapStyle?.textContent).toContain('.snowies-btn::after');
+
     controller.destroy();
   });
 });

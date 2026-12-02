@@ -71,25 +71,35 @@ export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModul
 
   let snowCapStyleEl: HTMLStyleElement | null = null;
   if (options.snowCap && options.snowCapSelector) {
-    snowCapStyleEl = document.createElement('style');
-    snowCapStyleEl.setAttribute('data-snowies-snowcap', '');
-    snowCapStyleEl.textContent = `
-      ${options.snowCapSelector} {
-        position: relative;
-      }
-      ${options.snowCapSelector}::after {
-        content: "";
-        position: absolute;
-        top: -2px;
-        left: 6%;
-        right: 6%;
-        height: 10px;
-        pointer-events: none;
-        background: url("data:image/svg+xml,${SNOW_CAP_SVG}") no-repeat top center / 100% 100%;
-        filter: drop-shadow(0 1px 2px rgba(71, 130, 180, 0.35));
-      }
-    `;
-    document.head.appendChild(snowCapStyleEl);
+    const capSelectors = options.snowCapSelector
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (capSelectors.length > 0) {
+      const baseSelector = capSelectors.join(', ');
+      const afterSelector = capSelectors.map((s) => `${s}::after`).join(', ');
+
+      snowCapStyleEl = document.createElement('style');
+      snowCapStyleEl.setAttribute('data-snowies-snowcap', '');
+      snowCapStyleEl.textContent = `
+        ${baseSelector} {
+          position: relative;
+        }
+        ${afterSelector} {
+          content: "";
+          position: absolute;
+          top: -3px;
+          left: 8px;
+          right: 8px;
+          height: 9px;
+          pointer-events: none;
+          background: url("data:image/svg+xml,${SNOW_CAP_SVG}") no-repeat top center / 100% 100%;
+          filter: drop-shadow(0 1px 2px rgba(71, 130, 180, 0.45));
+        }
+      `;
+      document.head.appendChild(snowCapStyleEl);
+    }
   }
 
   const activeTimers = new Set<number>();
