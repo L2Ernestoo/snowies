@@ -19,7 +19,7 @@
         </div>
 
         <div class="topbar-actions">
-          <button type="button" class="icon-btn" id="toggle-bg-btn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <button type="button" class="icon-btn" id="toggle-bg-btn" data-snowies-ignore aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -44,14 +44,14 @@
         </p>
 
         <div class="demo-actions">
-          <button type="button" class="btn btn-primary" data-snowies-btn>
+          <button type="button" class="btn btn-primary" data-snowies-snow>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17"/>
             </svg>
-            <span>Probar botón con nieve</span>
+            <span>Botón marcado (data-snowies-snow)</span>
           </button>
           <button type="button" class="btn btn-ghost">
-            <span>Probar burst simple</span>
+            <span>Botón normal</span>
           </button>
         </div>
       </header>
@@ -61,12 +61,12 @@
           <div class="card">
             <div class="card-title">Presets</div>
             <div class="preset-row" id="preset-buttons">
-              <button type="button" class="pill is-active" data-preset="classic">Classic</button>
-              <button type="button" class="pill" data-preset="festive">Festive</button>
-              <button type="button" class="pill" data-preset="minimal">Minimal</button>
-              <button type="button" class="pill" data-preset="light">Light</button>
-              <button type="button" class="pill" data-preset="lights-only">Lights</button>
-              <button type="button" class="pill" data-preset="snow-only">Snow</button>
+              <button type="button" class="pill is-active" data-preset="classic" data-snowies-ignore>Classic</button>
+              <button type="button" class="pill" data-preset="festive" data-snowies-ignore>Festive</button>
+              <button type="button" class="pill" data-preset="minimal" data-snowies-ignore>Minimal</button>
+              <button type="button" class="pill" data-preset="light" data-snowies-ignore>Light</button>
+              <button type="button" class="pill" data-preset="lights-only" data-snowies-ignore>Lights</button>
+              <button type="button" class="pill" data-preset="snow-only" data-snowies-ignore>Snow</button>
             </div>
           </div>
 
@@ -88,6 +88,10 @@
               <label class="toggle-row">
                 <span>Snow burst al hacer clic</span>
                 <input type="checkbox" id="opt-burst" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Nieve encima de botones</span>
+                <input type="checkbox" id="opt-button-snow" checked />
               </label>
               <label class="toggle-row">
                 <span>Botón flotante ON/OFF</span>
@@ -132,6 +136,20 @@
                 </select>
               </div>
               <div class="field">
+                <label for="opt-button-snow-style">Estilo de nieve en botones</label>
+                <select id="opt-button-snow-style">
+                  <option value="subtle" selected>Sutil y fina (subtle)</option>
+                  <option value="fluffy">Esponjosa (fluffy)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-button-snow-mode">Modo de nieve en botones</label>
+                <select id="opt-button-snow-mode">
+                  <option value="manual" selected>Manual (data-snowies-snow)</option>
+                  <option value="all">Todos los botones (all)</option>
+                </select>
+              </div>
+              <div class="field">
                 <label for="opt-toggle-variant">Estilo del botón</label>
                 <select id="opt-toggle-variant">
                   <option value="icon" selected>Discreto (solo icono)</option>
@@ -155,10 +173,10 @@
           <div class="card code-card">
             <div class="code-topbar">
               <div class="tabs" id="code-tabs">
-                <button type="button" class="tab is-active" data-tab="esm">ESM</button>
-                <button type="button" class="tab" data-tab="cdn">CDN</button>
+                <button type="button" class="tab is-active" data-tab="esm" data-snowies-ignore>ESM</button>
+                <button type="button" class="tab" data-tab="cdn" data-snowies-ignore>CDN</button>
               </div>
-              <button type="button" class="copy-btn" id="copy-code-btn">
+              <button type="button" class="copy-btn" id="copy-code-btn" data-snowies-ignore>
                 <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>

@@ -6,7 +6,8 @@ Paquete navideño **cero dependencias**, escrito en **TypeScript puro** y optimi
 
 - **Nieve en Canvas 2D**: 3 capas de profundidad, sprites pre-renderizados, pausa automática al cambiar de pestaña (`visibilitychange`) y modo `contrasting` para fondos claros.
 - **Luces navideñas fijas arriba**: cable SVG, focos con filamento y halo, balanceo suave, iluminación al pasar el mouse y destello al hacer clic (encapsulado en Shadow DOM).
-- **Snow Burst en botones**: explosión radial de nieve y cristales SVG al hacer clic en botones + gorrito de nieve opcional en `[data-snowies-btn]`.
+- **Snow Burst en botones**: explosión radial de nieve y cristales SVG al hacer clic en botones.
+- **Nieve encima de botones (`buttonSnow`)**: módulo independiente y desactivable con dos estilos orgánicos (`subtle` y `fluffy`) y dos modos: manual por defecto (`data-snowies-snow`) o automático (`mode: 'all'`, respetando `data-snowies-ignore`).
 - **Botón flotante ON/OFF discreto y personalizable**: encapsulado en Shadow DOM, modo solo icono por defecto (`variant: 'icon' | 'pill'`), tamaños, temas, icono SVG propio, estilos custom y persistencia en `localStorage`.
 - **Presets y programación por fechas**: activa Navidad automáticamente entre fechas (ej. `12-01` a `01-06`).
 - **Accesible**: respeta `prefers-reduced-motion: reduce`.

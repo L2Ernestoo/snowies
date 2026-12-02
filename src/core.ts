@@ -1,4 +1,5 @@
 import { createButtonBurst, type ButtonBurstModule } from './modules/buttonBurst';
+import { createButtonSnow, type ButtonSnowModule } from './modules/buttonSnow';
 import { createLights, type LightsModule } from './modules/lights';
 import { createSnow, type SnowModule } from './modules/snow';
 import { createToggleButton, type ToggleModule } from './modules/toggle';
@@ -25,6 +26,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
   let snowMod: SnowModule | null = null;
   let lightsMod: LightsModule | null = null;
   let burstMod: ButtonBurstModule | null = null;
+  let buttonSnowMod: ButtonSnowModule | null = null;
   let toggleMod: ToggleModule | null = null;
 
   const computeState = (): SnowiesState => {
@@ -57,6 +59,8 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
     lightsMod = null;
     burstMod?.destroy();
     burstMod = null;
+    buttonSnowMod?.destroy();
+    buttonSnowMod = null;
   };
 
   const destroyToggle = () => {
@@ -73,6 +77,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       if (config.snow.enabled) snowMod = createSnow(config.snow);
       if (config.lights.enabled) lightsMod = createLights(config.lights);
       if (config.buttonBurst.enabled) burstMod = createButtonBurst(config.buttonBurst);
+      if (config.buttonSnow.enabled) buttonSnowMod = createButtonSnow(config.buttonSnow);
     }
 
     const shouldShowToggle = state.inSchedule && config.enabled && config.toggleButton.enabled;
@@ -126,7 +131,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       if (burstMod) {
         burstMod.trigger(target);
       } else {
-        const temp = createButtonBurst({ ...config.buttonBurst, snowCap: false });
+        const temp = createButtonBurst(config.buttonBurst);
         temp.trigger(target);
         window.setTimeout(() => temp.destroy(), 1500);
       }

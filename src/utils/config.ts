@@ -53,6 +53,7 @@ export function resolveConfig(
     snow: mergeFeature(base.snow, presetDef.snow, options.snow),
     lights: mergeFeature(base.lights, presetDef.lights, options.lights),
     buttonBurst: mergeFeature(base.buttonBurst, presetDef.buttonBurst, options.buttonBurst),
+    buttonSnow: mergeFeature(base.buttonSnow, presetDef.buttonSnow, options.buttonSnow),
     toggleButton,
     onChange: options.onChange ?? base.onChange,
   };

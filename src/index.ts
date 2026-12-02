@@ -6,12 +6,16 @@ export { isWithinSchedule } from './utils/schedule';
 export { createSnow, type SnowModule } from './modules/snow';
 export { createLights, type LightsModule } from './modules/lights';
 export { createButtonBurst, type ButtonBurstModule } from './modules/buttonBurst';
+export { createButtonSnow, type ButtonSnowModule } from './modules/buttonSnow';
 export { createToggleButton, type ToggleModule } from './modules/toggle';
 
 // Types
 export type {
   BulbColor,
   ButtonBurstOptions,
+  ButtonSnowMode,
+  ButtonSnowOptions,
+  ButtonSnowStyle,
   LightsOptions,
   LightsPalette,
   ResolvedSnowiesConfig,

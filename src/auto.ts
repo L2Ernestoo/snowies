@@ -32,6 +32,9 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   const burst = parseBoolAttr(el.getAttribute('data-burst'));
   if (burst !== undefined) options.buttonBurst = burst;
 
+  const buttonSnow = parseBoolAttr(el.getAttribute('data-button-snow'));
+  if (buttonSnow !== undefined) options.buttonSnow = buttonSnow;
+
   const toggle = parseBoolAttr(el.getAttribute('data-toggle'));
   if (toggle !== undefined) options.toggleButton = toggle;
 

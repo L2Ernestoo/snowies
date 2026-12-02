@@ -57,12 +57,24 @@ export interface ButtonBurstOptions {
   particles: number;
   /** Include SVG crystal shapes among snow dots. Default: true. */
   crystals: boolean;
-  /** Add decorative snow-cap styling to elements matching snowCapSelector. Default: true. */
-  snowCap: boolean;
-  /** CSS selector for snow-capped buttons. Default: '[data-snowies-btn], .snowies-btn'. */
-  snowCapSelector: string;
   /** CSS z-index for the burst overlay. Default: 9998. */
   zIndex: number;
+}
+
+export type ButtonSnowMode = 'manual' | 'all';
+export type ButtonSnowStyle = 'subtle' | 'fluffy';
+
+export interface ButtonSnowOptions {
+  enabled: boolean;
+  /**
+   * 'manual' (default): applies only to elements matching selector (e.g. data-snowies-snow).
+   * 'all': applies to all standard buttons unless marked with data-snowies-ignore.
+   */
+  mode: ButtonSnowMode;
+  /** Visual look of the snow resting on top of buttons. Default: 'subtle'. */
+  style: ButtonSnowStyle;
+  /** CSS selector used when mode is 'manual'. Default: '[data-snowies-snow], [data-snowies-btn], .snowies-snow'. */
+  selector: string;
 }
 
 export interface ToggleButtonStyle {
@@ -126,6 +138,7 @@ export interface SnowiesOptions {
   snow?: boolean | Partial<SnowOptions>;
   lights?: boolean | Partial<LightsOptions>;
   buttonBurst?: boolean | Partial<ButtonBurstOptions>;
+  buttonSnow?: boolean | Partial<ButtonSnowOptions>;
   toggleButton?: boolean | Partial<ToggleButtonOptions>;
   /** Callback fired whenever active state changes. */
   onChange?: (state: SnowiesState) => void;
@@ -139,6 +152,7 @@ export interface ResolvedSnowiesConfig {
   snow: SnowOptions;
   lights: LightsOptions;
   buttonBurst: ButtonBurstOptions;
+  buttonSnow: ButtonSnowOptions;
   toggleButton: ToggleButtonOptions;
   onChange?: (state: SnowiesState) => void;
 }

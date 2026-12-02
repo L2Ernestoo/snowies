@@ -11,11 +11,14 @@ const optSnow = el<HTMLInputElement>('opt-snow');
 const optContrasting = el<HTMLInputElement>('opt-contrasting');
 const optLights = el<HTMLInputElement>('opt-lights');
 const optBurst = el<HTMLInputElement>('opt-burst');
+const optButtonSnow = el<HTMLInputElement>('opt-button-snow');
 const optToggle = el<HTMLInputElement>('opt-toggle');
 const optDensity = el<HTMLSelectElement>('opt-density');
 const optPalette = el<HTMLSelectElement>('opt-palette');
 const optBackdrop = el<HTMLSelectElement>('opt-backdrop');
 const optSchedule = el<HTMLSelectElement>('opt-schedule');
+const optButtonSnowStyle = el<HTMLSelectElement>('opt-button-snow-style');
+const optButtonSnowMode = el<HTMLSelectElement>('opt-button-snow-mode');
 const optToggleVariant = el<HTMLSelectElement>('opt-toggle-variant');
 const optToggleTheme = el<HTMLSelectElement>('opt-toggle-theme');
 const codePreview = el<HTMLElement>('code-preview');
@@ -50,7 +53,11 @@ function buildOptions(): SnowiesOptions {
     },
     buttonBurst: {
       enabled: optBurst.checked,
-      snowCap: optBurst.checked,
+    },
+    buttonSnow: {
+      enabled: optButtonSnow.checked,
+      style: optButtonSnowStyle.value as 'subtle' | 'fluffy',
+      mode: optButtonSnowMode.value as 'manual' | 'all',
     },
     toggleButton: {
       enabled: optToggle.checked,
@@ -68,6 +75,7 @@ function renderCode(opts: SnowiesOptions) {
     if (!optSnow.checked) attrs.push('data-snow="false"');
     if (!optLights.checked) attrs.push('data-lights="false"');
     if (!optBurst.checked) attrs.push('data-burst="false"');
+    if (!optButtonSnow.checked) attrs.push('data-button-snow="false"');
     if (!optToggle.checked) attrs.push('data-toggle="false"');
     if (opts.schedule && typeof opts.schedule === 'object') {
       attrs.push(`data-from="${opts.schedule.from}"`, `data-to="${opts.schedule.to}"`);
@@ -94,6 +102,9 @@ function syncControlsFromState() {
   optPalette.value = typeof config.lights.palette === 'string' ? config.lights.palette : 'classic';
   optBackdrop.value = config.lights.backdrop;
   optBurst.checked = config.buttonBurst.enabled;
+  optButtonSnow.checked = config.buttonSnow.enabled;
+  optButtonSnowStyle.value = config.buttonSnow.style;
+  optButtonSnowMode.value = config.buttonSnow.mode;
   optToggle.checked = config.toggleButton.enabled;
   optToggleVariant.value = config.toggleButton.variant;
   optToggleTheme.value = config.toggleButton.theme;
@@ -134,11 +145,14 @@ codeTabs.addEventListener('click', (event) => {
   optContrasting,
   optLights,
   optBurst,
+  optButtonSnow,
   optToggle,
   optDensity,
   optPalette,
   optBackdrop,
   optSchedule,
+  optButtonSnowStyle,
+  optButtonSnowMode,
   optToggleVariant,
   optToggleTheme,
 ].forEach((input) => input.addEventListener('change', syncFromControls));

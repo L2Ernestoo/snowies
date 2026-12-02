@@ -5,10 +5,6 @@ export interface ButtonBurstModule {
   destroy(): void;
 }
 
-const SNOW_CAP_SVG = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 14" preserveAspectRatio="none"><path d="M0 10 Q10 2 22 7 T48 6 T76 8 T102 5 T120 9 L120 0 L0 0 Z" fill="#ffffff"/><path d="M0 10 Q10 2 22 7 T48 6 T76 8 T102 5 T120 9" fill="none" stroke="#d7edff" stroke-width="1.2"/></svg>`,
-);
-
 const CRYSTAL_SVG = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5v13M2.4 4.75l11.2 6.5M13.6 4.75l-11.2 6.5"/></svg>`;
 
 export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModule {
@@ -68,39 +64,6 @@ export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModul
   `;
   shadow.appendChild(style);
   document.body.appendChild(overlayHost);
-
-  let snowCapStyleEl: HTMLStyleElement | null = null;
-  if (options.snowCap && options.snowCapSelector) {
-    const capSelectors = options.snowCapSelector
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    if (capSelectors.length > 0) {
-      const baseSelector = capSelectors.join(', ');
-      const afterSelector = capSelectors.map((s) => `${s}::after`).join(', ');
-
-      snowCapStyleEl = document.createElement('style');
-      snowCapStyleEl.setAttribute('data-snowies-snowcap', '');
-      snowCapStyleEl.textContent = `
-        ${baseSelector} {
-          position: relative;
-        }
-        ${afterSelector} {
-          content: "";
-          position: absolute;
-          top: -3px;
-          left: 8px;
-          right: 8px;
-          height: 9px;
-          pointer-events: none;
-          background: url("data:image/svg+xml,${SNOW_CAP_SVG}") no-repeat top center / 100% 100%;
-          filter: drop-shadow(0 1px 2px rgba(71, 130, 180, 0.45));
-        }
-      `;
-      document.head.appendChild(snowCapStyleEl);
-    }
-  }
 
   const activeTimers = new Set<number>();
   const isMobile = () => window.innerWidth <= 640;
@@ -184,7 +147,6 @@ export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModul
       activeTimers.forEach((id) => window.clearTimeout(id));
       activeTimers.clear();
       overlayHost.remove();
-      snowCapStyleEl?.remove();
     },
   };
 }

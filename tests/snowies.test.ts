@@ -105,10 +105,25 @@ describe('createSnowies', () => {
     const layer = document.querySelector('[data-snowies-burst-layer]');
     expect(layer?.shadowRoot?.querySelectorAll('.burst-group').length).toBe(1);
 
-    const snowCapStyle = document.querySelector('style[data-snowies-snowcap]');
-    expect(snowCapStyle?.textContent).toContain('[data-snowies-btn]::after');
-    expect(snowCapStyle?.textContent).toContain('.snowies-btn::after');
+    const buttonSnowStyle = document.querySelector('style[data-snowies-button-snow]');
+    expect(buttonSnowStyle?.textContent).toContain(':where([data-snowies-snow])::after');
+    expect(buttonSnowStyle?.textContent).toContain(':where(.snowies-snow)::after');
+
+    // Can disable buttonSnow independently while keeping buttonBurst active
+    controller.update({ buttonSnow: false, toggleButton: { persist: false } });
+    expect(document.querySelector('style[data-snowies-button-snow]')).toBeNull();
+    expect(document.querySelector('[data-snowies-burst-layer]')).not.toBeNull();
+
+    // Can switch to 'all' mode and 'fluffy' style
+    controller.update({
+      buttonSnow: { enabled: true, mode: 'all', style: 'fluffy' },
+      toggleButton: { persist: false },
+    });
+    const allStyle = document.querySelector('style[data-snowies-button-snow]');
+    expect(allStyle?.textContent).toContain('button:not([data-snowies-ignore])');
+    expect(allStyle?.textContent).toContain('height: 16px');
 
     controller.destroy();
+    expect(document.querySelector('style[data-snowies-button-snow]')).toBeNull();
   });
 });
