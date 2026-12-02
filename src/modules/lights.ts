@@ -89,7 +89,22 @@ export function createLights(options: LightsOptions): LightsModule {
   const colors = resolvePalette(options.palette);
   const bulbCount = Math.max(6, Math.min(64, Math.round(options.bulbs)));
   const mobileCutoff = Math.max(10, Math.round(bulbCount * 0.45));
-  const bg = BACKDROP_STYLES[options.backdrop] ?? BACKDROP_STYLES.pine;
+  const bg = BACKDROP_STYLES[options.backdrop] ?? BACKDROP_STYLES.transparent;
+  const animMode = options.animation ?? 'twinkle';
+
+  const glassAnimCss =
+    animMode === 'steady'
+      ? 'opacity: 0.96;'
+      : animMode === 'wave'
+        ? 'animation: glass-wave 2.4s ease-in-out var(--wave-delay) infinite;'
+        : 'animation: glass-glow var(--bulb-duration) ease-in-out var(--bulb-delay) infinite alternate;';
+
+  const haloAnimCss =
+    animMode === 'steady'
+      ? 'opacity: 0.28;'
+      : animMode === 'wave'
+        ? 'animation: halo-wave 2.4s ease-in-out var(--wave-delay) infinite;'
+        : 'animation: halo-glow var(--bulb-duration) ease-in-out var(--bulb-delay) infinite alternate;';
 
   const style = document.createElement('style');
   style.textContent = `
@@ -163,7 +178,7 @@ export function createLights(options: LightsOptions): LightsModule {
         radial-gradient(ellipse at 50% 35%, var(--bulb-core) 5%, var(--bulb-color) 80%);
       box-shadow: 0 0 5px var(--bulb-color), 0 0 12px var(--bulb-color);
       will-change: opacity, transform;
-      animation: glass-glow var(--bulb-duration) ease-in-out var(--bulb-delay) infinite alternate;
+      ${glassAnimCss}
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
     .filament {
@@ -185,7 +200,7 @@ export function createLights(options: LightsOptions): LightsModule {
       opacity: 0.2;
       pointer-events: none;
       will-change: opacity;
-      animation: halo-glow var(--bulb-duration) ease-in-out var(--bulb-delay) infinite alternate;
+      ${haloAnimCss}
       transition: opacity 0.25s ease;
     }
     .lamp.is-near .glass,
@@ -211,6 +226,14 @@ export function createLights(options: LightsOptions): LightsModule {
       from { opacity: 0.12; }
       to { opacity: 0.34; }
     }
+    @keyframes glass-wave {
+      0%, 58%, 100% { opacity: 0.58; transform: scale(0.97); }
+      22% { opacity: 1; transform: scale(1.1); }
+    }
+    @keyframes halo-wave {
+      0%, 58%, 100% { opacity: 0.08; }
+      22% { opacity: 0.52; }
+    }
     @media (max-width: 640px) {
       .lamp:nth-of-type(n + ${mobileCutoff + 1}) { display: none; }
     }
@@ -221,9 +244,10 @@ export function createLights(options: LightsOptions): LightsModule {
 
   const strip = document.createElement(options.interactive ? 'button' : 'div');
   strip.className = 'strip';
+  strip.setAttribute('data-animation', animMode);
   if (options.interactive) {
     strip.setAttribute('type', 'button');
-    strip.setAttribute('aria-label', options.ariaLabel ?? 'Illuminate Christmas lights');
+    strip.setAttribute('aria-label', options.ariaLabel || 'Illuminate Christmas lights');
   } else {
     strip.setAttribute('aria-hidden', 'true');
   }
@@ -244,6 +268,7 @@ export function createLights(options: LightsOptions): LightsModule {
     lamp.style.setProperty('--bulb-color', c.color);
     lamp.style.setProperty('--bulb-core', c.core);
     lamp.style.setProperty('--bulb-delay', `${i * -0.43}s`);
+    lamp.style.setProperty('--wave-delay', `${(i * -0.1).toFixed(2)}s`);
     lamp.style.setProperty('--bulb-duration', `${3.4 + (i % 5) * 0.35}s`);
     lamp.style.setProperty('--bulb-cord', `${4 + (i % 3) * 2}px`);
     lamp.style.setProperty('--bulb-tilt', `${i % 2 ? 5 : -5}deg`);

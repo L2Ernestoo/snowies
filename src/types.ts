@@ -6,10 +6,8 @@ export type SnowiesPreset =
   | 'lights-only'
   | 'snow-only';
 
-export type ResolvedLocale = 'es' | 'en';
-export type SnowiesLocale = 'auto' | ResolvedLocale;
-
 export type SnowDensity = 'light' | 'medium' | 'heavy' | number;
+export type SnowContrasting = boolean | 'auto';
 
 export interface BulbColor {
   color: string;
@@ -17,17 +15,23 @@ export interface BulbColor {
 }
 
 export type LightsPalette = 'classic' | 'warm' | 'ice' | BulbColor[];
+export type LightsAnimation = 'twinkle' | 'wave' | 'steady';
 
 export interface SnowOptions {
   enabled: boolean;
   /** Number of flakes or named density preset. Default: 'medium' (90 desktop / 48 mobile). */
   density: SnowDensity;
-  /** Ice-blue flakes with soft blue glow for light/white backgrounds. Default: false. */
-  contrasting: boolean;
+  /**
+   * Ice-blue flakes with soft blue glow for light/white backgrounds.
+   * Use 'auto' to detect the page background color automatically. Default: 'auto'.
+   */
+  contrasting: SnowContrasting;
   /** Fall speed multiplier. Default: 1. */
   speed: number;
   /** Gentle horizontal wind drift. Default: true. */
   wind: boolean;
+  /** Subtle breeze reacting to pointer movement. Default: true. */
+  mouseWind: boolean;
   /** CSS z-index for the snow canvas. Default: 9990. */
   zIndex: number;
 }
@@ -36,12 +40,14 @@ export interface LightsOptions {
   enabled: boolean;
   /** Positioning mode for the light strip. Default: 'fixed'. */
   position: 'fixed' | 'sticky' | 'inline';
-  /** Background style behind the wire & bulbs. Default: 'pine'. */
+  /** Background style behind the wire & bulbs. Default: 'transparent'. */
   backdrop: 'pine' | 'transparent' | 'dark';
   /** Number of bulbs on desktop (automatically reduced on small screens). Default: 32. */
   bulbs: number;
   /** Bulb color palette. Default: 'classic'. */
   palette: LightsPalette;
+  /** Glow animation style. Default: 'twinkle'. */
+  animation: LightsAnimation;
   /** Hover neighbor highlight and click celebration glow. Default: true. */
   interactive: boolean;
   /** Add top padding to document.body when fixed so lights don't cover a top bar. Default: false. */
@@ -49,7 +55,7 @@ export interface LightsOptions {
   /** CSS z-index. Default: 9995. */
   zIndex: number;
   /** Accessible label for the interactive lights strip. */
-  ariaLabel?: string;
+  ariaLabel: string;
   /** Optional target element or selector to mount into (defaults to document.body). */
   container?: HTMLElement | string | null;
 }
@@ -91,10 +97,12 @@ export interface ToggleButtonStyle {
   borderRadius?: string;
 }
 
+export type ToggleButtonPosition = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
+
 export interface ToggleButtonOptions {
   enabled: boolean;
   /** Floating corner position. Default: 'bottom-right'. */
-  position: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
+  position: ToggleButtonPosition;
   /** Discreet icon-only button or labeled pill. Default: 'icon'. */
   variant: 'icon' | 'pill';
   /** Button scale. Default: 'sm'. */
@@ -111,9 +119,9 @@ export interface ToggleButtonOptions {
   labelOn: string;
   /** Accessible label / tooltip when effects are paused. */
   labelOff: string;
-  /** Visible text when variant is 'pill' and effects are active. Default: 'Nieve'. */
+  /** Visible text when variant is 'pill' and effects are active. Default: 'Holiday'. */
   textOn: string;
-  /** Visible text when variant is 'pill' and effects are off. Default: 'Pausado'. */
+  /** Visible text when variant is 'pill' and effects are off. Default: 'Paused'. */
   textOff: string;
   /** Optional custom SVG string to replace the default snowflake icon. */
   icon?: string;
@@ -134,8 +142,6 @@ export interface ScheduleOptions {
 
 export interface SnowiesOptions {
   preset?: SnowiesPreset;
-  /** UI language for built-in labels ('auto' detects <html lang> / navigator.language). Default: 'auto'. */
-  locale?: SnowiesLocale;
   /** Initial active state (can be overridden by persisted user preference or schedule). Default: true. */
   enabled?: boolean;
   /** Automatically pause animations when prefers-reduced-motion: reduce is active. Default: true. */
@@ -153,7 +159,6 @@ export interface SnowiesOptions {
 
 export interface ResolvedSnowiesConfig {
   preset: SnowiesPreset;
-  locale: ResolvedLocale;
   enabled: boolean;
   respectReducedMotion: boolean;
   schedule: ScheduleOptions | false;

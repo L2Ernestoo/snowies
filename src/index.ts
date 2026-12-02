@@ -1,7 +1,6 @@
 export { createSnowies } from './core';
 export { DEFAULT_CONFIG, PRESETS } from './presets';
 export { isWithinSchedule } from './utils/schedule';
-export { getMessages, MESSAGES, resolveLocale, type SnowiesMessages } from './utils/i18n';
 
 // Tree-shakeable standalone modules
 export { createSnow, type SnowModule } from './modules/snow';
@@ -17,18 +16,19 @@ export type {
   ButtonSnowMode,
   ButtonSnowOptions,
   ButtonSnowStyle,
+  LightsAnimation,
   LightsOptions,
   LightsPalette,
-  ResolvedLocale,
   ResolvedSnowiesConfig,
   ScheduleOptions,
+  SnowContrasting,
   SnowDensity,
   SnowOptions,
   SnowiesController,
-  SnowiesLocale,
   SnowiesOptions,
   SnowiesPreset,
   SnowiesState,
   ToggleButtonOptions,
+  ToggleButtonPosition,
   ToggleButtonStyle,
 } from './types';

@@ -1,5 +1,11 @@
 import { createSnowies } from './core';
-import type { SnowiesController, SnowiesOptions, SnowiesPreset } from './types';
+import type {
+  LightsAnimation,
+  SnowiesController,
+  SnowiesOptions,
+  SnowiesPreset,
+  ToggleButtonPosition,
+} from './types';
 
 function parseBoolAttr(val: string | null): boolean | undefined {
   if (val === null) return undefined;
@@ -7,6 +13,15 @@ function parseBoolAttr(val: string | null): boolean | undefined {
   if (val === 'false' || val === '0') return false;
   return undefined;
 }
+
+const VALID_POSITIONS: ReadonlySet<string> = new Set([
+  'bottom-right',
+  'bottom-left',
+  'top-right',
+  'top-left',
+]);
+
+const VALID_ANIMATIONS: ReadonlySet<string> = new Set(['twinkle', 'wave', 'steady']);
 
 export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesController | null {
   if (typeof document === 'undefined') return null;
@@ -23,16 +38,25 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   const preset = el.getAttribute('data-preset') as SnowiesPreset | null;
   if (preset) options.preset = preset;
 
-  const locale = el.getAttribute('data-locale');
-  if (locale === 'es' || locale === 'en' || locale === 'auto') {
-    options.locale = locale;
+  const snow = parseBoolAttr(el.getAttribute('data-snow'));
+  const mouseWind = parseBoolAttr(el.getAttribute('data-mouse-wind'));
+  if (snow !== undefined || mouseWind !== undefined) {
+    options.snow = {
+      ...(snow !== undefined ? { enabled: snow } : {}),
+      ...(mouseWind !== undefined ? { mouseWind } : {}),
+    };
   }
 
-  const snow = parseBoolAttr(el.getAttribute('data-snow'));
-  if (snow !== undefined) options.snow = snow;
-
   const lights = parseBoolAttr(el.getAttribute('data-lights'));
-  if (lights !== undefined) options.lights = lights;
+  const lightsAnim = el.getAttribute('data-lights-animation');
+  if (lights !== undefined || (lightsAnim && VALID_ANIMATIONS.has(lightsAnim))) {
+    options.lights = {
+      ...(lights !== undefined ? { enabled: lights } : {}),
+      ...(lightsAnim && VALID_ANIMATIONS.has(lightsAnim)
+        ? { animation: lightsAnim as LightsAnimation }
+        : {}),
+    };
+  }
 
   const burst = parseBoolAttr(el.getAttribute('data-burst'));
   if (burst !== undefined) options.buttonBurst = burst;
@@ -41,7 +65,24 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   if (buttonSnow !== undefined) options.buttonSnow = buttonSnow;
 
   const toggle = parseBoolAttr(el.getAttribute('data-toggle'));
-  if (toggle !== undefined) options.toggleButton = toggle;
+  const togglePos = el.getAttribute('data-toggle-position');
+  const textOn = el.getAttribute('data-text-on');
+  const textOff = el.getAttribute('data-text-off');
+  if (
+    toggle !== undefined ||
+    (togglePos && VALID_POSITIONS.has(togglePos)) ||
+    textOn ||
+    textOff
+  ) {
+    options.toggleButton = {
+      ...(toggle !== undefined ? { enabled: toggle } : {}),
+      ...(togglePos && VALID_POSITIONS.has(togglePos)
+        ? { position: togglePos as ToggleButtonPosition }
+        : {}),
+      ...(textOn ? { textOn } : {}),
+      ...(textOff ? { textOff } : {}),
+    };
+  }
 
   const from = el.getAttribute('data-from');
   const to = el.getAttribute('data-to');

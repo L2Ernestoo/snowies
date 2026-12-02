@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,7 +15,7 @@
             <path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>
           </svg>
           <span class="brand-name">snowies</span>
-          <span class="version">v0.3.0</span>
+          <span class="version">v0.4.0</span>
         </div>
 
         <div class="topbar-actions">
@@ -23,7 +23,7 @@
             <button type="button" class="lang-btn" data-lang="es" data-snowies-ignore>ES</button>
             <button type="button" class="lang-btn" data-lang="en" data-snowies-ignore>EN</button>
           </div>
-          <button type="button" class="icon-btn" id="toggle-bg-btn" data-snowies-ignore aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <button type="button" class="icon-btn" id="toggle-bg-btn" data-snowies-ignore aria-label="Toggle light or dark theme" title="Toggle theme">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -41,10 +41,10 @@
       </nav>
 
       <header class="intro">
-        <h1 data-i18n="title">Efectos navideños ligeros para cualquier sitio web.</h1>
+        <h1 data-i18n="title">Lightweight Christmas effects for any website.</h1>
         <p data-i18n="subtitle">
-          TypeScript puro sin dependencias. Nieve en Canvas 2D, luces interactivas fijas arriba,
-          explosión de nieve en botones, programación por fechas y control flotante en Shadow DOM.
+          Zero-dependency TypeScript. Interactive Canvas 2D snowfall, animated fixed top lights,
+          button snow bursts, date scheduling, and a customizable Shadow DOM toggle.
         </p>
 
         <div class="demo-actions">
@@ -52,10 +52,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17"/>
             </svg>
-            <span data-i18n="btnMarked">Botón marcado (data-snowies-snow)</span>
+            <span data-i18n="btnMarked">Tagged button (data-snowies-snow)</span>
           </button>
           <button type="button" class="btn btn-ghost">
-            <span data-i18n="btnNormal">Botón normal</span>
+            <span data-i18n="btnNormal">Regular button</span>
           </button>
         </div>
       </header>
@@ -75,40 +75,40 @@
           </div>
 
           <div class="card">
-            <div class="card-title" data-i18n="modules">Módulos</div>
+            <div class="card-title" data-i18n="modules">Modules</div>
             <div class="toggle-list">
               <label class="toggle-row">
-                <span data-i18n="modSnow">Nieve (Canvas 2D)</span>
+                <span data-i18n="modSnow">Snowfall (Canvas 2D)</span>
                 <input type="checkbox" id="opt-snow" checked />
               </label>
               <label class="toggle-row">
-                <span data-i18n="modContrasting">Modo contrasting (fondos claros)</span>
-                <input type="checkbox" id="opt-contrasting" />
+                <span data-i18n="modMouseWind">Interactive pointer breeze</span>
+                <input type="checkbox" id="opt-mouse-wind" checked />
               </label>
               <label class="toggle-row">
-                <span data-i18n="modLights">Luces fijas arriba</span>
+                <span data-i18n="modLights">Fixed top lights</span>
                 <input type="checkbox" id="opt-lights" checked />
               </label>
               <label class="toggle-row">
-                <span data-i18n="modBurst">Snow burst al hacer clic</span>
+                <span data-i18n="modBurst">Click snow burst</span>
                 <input type="checkbox" id="opt-burst" checked />
               </label>
               <label class="toggle-row">
-                <span data-i18n="modButtonSnow">Nieve encima de botones</span>
+                <span data-i18n="modButtonSnow">Snow on top of buttons</span>
                 <input type="checkbox" id="opt-button-snow" checked />
               </label>
               <label class="toggle-row">
-                <span data-i18n="modToggle">Botón flotante ON/OFF</span>
+                <span data-i18n="modToggle">Floating ON/OFF toggle</span>
                 <input type="checkbox" id="opt-toggle" checked />
               </label>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title" data-i18n="settings">Ajustes</div>
+            <div class="card-title" data-i18n="settings">Settings</div>
             <div class="fields-grid">
               <div class="field">
-                <label for="opt-density" data-i18n="lblDensity">Densidad de nieve</label>
+                <label for="opt-density" data-i18n="lblDensity">Snow density</label>
                 <select id="opt-density">
                   <option value="light">Light (48)</option>
                   <option value="medium" selected>Medium (90)</option>
@@ -116,7 +116,15 @@
                 </select>
               </div>
               <div class="field">
-                <label for="opt-palette" data-i18n="lblPalette">Paleta de luces</label>
+                <label for="opt-contrasting" data-i18n="lblContrasting">Snow contrast</label>
+                <select id="opt-contrasting">
+                  <option value="auto" selected data-i18n="optContrastAuto">Auto (matches page bg)</option>
+                  <option value="false" data-i18n="optContrastFalse">White (dark backgrounds)</option>
+                  <option value="true" data-i18n="optContrastTrue">Ice blue (light backgrounds)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-palette" data-i18n="lblPalette">Lights palette</label>
                 <select id="opt-palette">
                   <option value="classic" selected>Classic</option>
                   <option value="warm">Warm</option>
@@ -124,7 +132,15 @@
                 </select>
               </div>
               <div class="field">
-                <label for="opt-backdrop" data-i18n="lblBackdrop">Fondo de luces</label>
+                <label for="opt-lights-anim" data-i18n="lblLightsAnim">Lights animation</label>
+                <select id="opt-lights-anim">
+                  <option value="twinkle" selected data-i18n="optAnimTwinkle">Soft twinkle</option>
+                  <option value="wave" data-i18n="optAnimWave">Light wave</option>
+                  <option value="steady" data-i18n="optAnimSteady">Steady glow</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-backdrop" data-i18n="lblBackdrop">Lights backdrop</label>
                 <select id="opt-backdrop">
                   <option value="transparent" selected>Transparent</option>
                   <option value="pine">Pine</option>
@@ -132,36 +148,45 @@
                 </select>
               </div>
               <div class="field">
-                <label for="opt-schedule" data-i18n="lblSchedule">Fechas activas</label>
+                <label for="opt-schedule" data-i18n="lblSchedule">Active dates</label>
                 <select id="opt-schedule">
-                  <option value="off" selected data-i18n="optSchedOff">Siempre activo</option>
-                  <option value="dec-jan" data-i18n="optSchedDecJan">12-01 a 01-06</option>
-                  <option value="out" data-i18n="optSchedOut">07-01 a 07-15 (fuera)</option>
+                  <option value="off" selected data-i18n="optSchedOff">Always active</option>
+                  <option value="dec-jan" data-i18n="optSchedDecJan">12-01 to 01-06</option>
+                  <option value="out" data-i18n="optSchedOut">07-01 to 07-15 (inactive)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="opt-button-snow-style" data-i18n="lblBtnSnowStyle">Estilo de nieve en botones</label>
+                <label for="opt-button-snow-style" data-i18n="lblBtnSnowStyle">Button snow style</label>
                 <select id="opt-button-snow-style">
-                  <option value="subtle" selected data-i18n="optSnowSubtle">Sutil y fina (subtle)</option>
-                  <option value="fluffy" data-i18n="optSnowFluffy">Esponjosa (fluffy)</option>
+                  <option value="subtle" selected data-i18n="optSnowSubtle">Subtle &amp; fine (subtle)</option>
+                  <option value="fluffy" data-i18n="optSnowFluffy">Fluffy (fluffy)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="opt-button-snow-mode" data-i18n="lblBtnSnowMode">Modo de nieve en botones</label>
+                <label for="opt-button-snow-mode" data-i18n="lblBtnSnowMode">Button snow mode</label>
                 <select id="opt-button-snow-mode">
                   <option value="manual" selected data-i18n="optModeManual">Manual (data-snowies-snow)</option>
-                  <option value="all" data-i18n="optModeAll">Todos los botones (all)</option>
+                  <option value="all" data-i18n="optModeAll">All buttons (all)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="opt-toggle-variant" data-i18n="lblToggleVariant">Estilo del botón</label>
+                <label for="opt-toggle-pos" data-i18n="lblTogglePos">Toggle position</label>
+                <select id="opt-toggle-pos">
+                  <option value="bottom-right" selected data-i18n="optPosBR">Bottom right</option>
+                  <option value="bottom-left" data-i18n="optPosBL">Bottom left</option>
+                  <option value="top-right" data-i18n="optPosTR">Top right</option>
+                  <option value="top-left" data-i18n="optPosTL">Top left</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-toggle-variant" data-i18n="lblToggleVariant">Toggle style</label>
                 <select id="opt-toggle-variant">
-                  <option value="icon" selected data-i18n="optToggleIcon">Discreto (solo icono)</option>
-                  <option value="pill" data-i18n="optTogglePill">Con etiqueta (pill)</option>
+                  <option value="icon" selected data-i18n="optToggleIcon">Discreet (icon only)</option>
+                  <option value="pill" data-i18n="optTogglePill">Labeled (pill)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="opt-toggle-theme" data-i18n="lblToggleTheme">Tema del botón</label>
+                <label for="opt-toggle-theme" data-i18n="lblToggleTheme">Toggle theme</label>
                 <select id="opt-toggle-theme">
                   <option value="minimal" selected>Minimal</option>
                   <option value="dark">True Dark</option>
@@ -185,7 +210,7 @@
                   <rect x="9" y="9" width="13" height="13" rx="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
-                <span id="copy-label">Copiar</span>
+                <span id="copy-label">Copy</span>
               </button>
             </div>
             <pre><code id="code-preview"></code></pre>

@@ -1,4 +1,4 @@
-import type { ResolvedLocale } from '../../src/index';
+export type PlaygroundLang = 'es' | 'en';
 
 export interface PlaygroundCopy {
   title: string;
@@ -10,19 +10,28 @@ export interface PlaygroundCopy {
   modules: string;
   settings: string;
   modSnow: string;
-  modContrasting: string;
+  modMouseWind: string;
   modLights: string;
   modBurst: string;
   modButtonSnow: string;
   modToggle: string;
   lblDensity: string;
+  lblContrasting: string;
   lblPalette: string;
+  lblLightsAnim: string;
   lblBackdrop: string;
   lblSchedule: string;
   lblBtnSnowStyle: string;
   lblBtnSnowMode: string;
+  lblTogglePos: string;
   lblToggleVariant: string;
   lblToggleTheme: string;
+  optContrastAuto: string;
+  optContrastFalse: string;
+  optContrastTrue: string;
+  optAnimTwinkle: string;
+  optAnimWave: string;
+  optAnimSteady: string;
   optSchedOff: string;
   optSchedDecJan: string;
   optSchedOut: string;
@@ -30,6 +39,10 @@ export interface PlaygroundCopy {
   optSnowFluffy: string;
   optModeManual: string;
   optModeAll: string;
+  optPosBR: string;
+  optPosBL: string;
+  optPosTR: string;
+  optPosTL: string;
   optToggleIcon: string;
   optTogglePill: string;
   copy: string;
@@ -37,11 +50,11 @@ export interface PlaygroundCopy {
   copyError: string;
 }
 
-export const PLAYGROUND_COPY: Record<ResolvedLocale, PlaygroundCopy> = {
+export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
   es: {
     title: 'Efectos navideños ligeros para cualquier sitio web.',
     subtitle:
-      'TypeScript puro sin dependencias. Nieve en Canvas 2D, luces interactivas fijas arriba, explosión de nieve en botones, programación por fechas y control flotante en Shadow DOM.',
+      'TypeScript puro sin dependencias. Nieve en Canvas 2D interactiva, luces fijas arriba con animaciones, explosión de nieve en botones, fechas programables y botón ON/OFF en Shadow DOM.',
     themeAria: 'Cambiar tema claro u oscuro',
     btnMarked: 'Botón marcado (data-snowies-snow)',
     btnNormal: 'Botón normal',
@@ -49,19 +62,28 @@ export const PLAYGROUND_COPY: Record<ResolvedLocale, PlaygroundCopy> = {
     modules: 'Módulos',
     settings: 'Ajustes',
     modSnow: 'Nieve (Canvas 2D)',
-    modContrasting: 'Modo contrasting (fondos claros)',
+    modMouseWind: 'Brisa interactiva con el cursor',
     modLights: 'Luces fijas arriba',
     modBurst: 'Snow burst al hacer clic',
     modButtonSnow: 'Nieve encima de botones',
     modToggle: 'Botón flotante ON/OFF',
     lblDensity: 'Densidad de nieve',
+    lblContrasting: 'Contraste de nieve',
     lblPalette: 'Paleta de luces',
+    lblLightsAnim: 'Animación de luces',
     lblBackdrop: 'Fondo de luces',
     lblSchedule: 'Fechas activas',
     lblBtnSnowStyle: 'Estilo de nieve en botones',
     lblBtnSnowMode: 'Modo de nieve en botones',
+    lblTogglePos: 'Posición del botón',
     lblToggleVariant: 'Estilo del botón',
     lblToggleTheme: 'Tema del botón',
+    optContrastAuto: 'Automático (según fondo)',
+    optContrastFalse: 'Blanco (fondos oscuros)',
+    optContrastTrue: 'Azul hielo (fondos claros)',
+    optAnimTwinkle: 'Parpadeo suave (twinkle)',
+    optAnimWave: 'Ola de luz (wave)',
+    optAnimSteady: 'Encendidas fijas (steady)',
     optSchedOff: 'Siempre activo',
     optSchedDecJan: '12-01 a 01-06',
     optSchedOut: '07-01 a 07-15 (fuera)',
@@ -69,6 +91,10 @@ export const PLAYGROUND_COPY: Record<ResolvedLocale, PlaygroundCopy> = {
     optSnowFluffy: 'Esponjosa (fluffy)',
     optModeManual: 'Manual (data-snowies-snow)',
     optModeAll: 'Todos los botones (all)',
+    optPosBR: 'Abajo derecha',
+    optPosBL: 'Abajo izquierda',
+    optPosTR: 'Arriba derecha',
+    optPosTL: 'Arriba izquierda',
     optToggleIcon: 'Discreto (solo icono)',
     optTogglePill: 'Con etiqueta (pill)',
     copy: 'Copiar',
@@ -78,7 +104,7 @@ export const PLAYGROUND_COPY: Record<ResolvedLocale, PlaygroundCopy> = {
   en: {
     title: 'Lightweight Christmas effects for any website.',
     subtitle:
-      'Zero-dependency TypeScript. Canvas 2D snowfall, interactive fixed top lights, button snow bursts, date scheduling, and a customizable Shadow DOM toggle.',
+      'Zero-dependency TypeScript. Interactive Canvas 2D snowfall, animated fixed top lights, button snow bursts, date scheduling, and a customizable Shadow DOM toggle.',
     themeAria: 'Toggle light or dark theme',
     btnMarked: 'Tagged button (data-snowies-snow)',
     btnNormal: 'Regular button',
@@ -86,19 +112,28 @@ export const PLAYGROUND_COPY: Record<ResolvedLocale, PlaygroundCopy> = {
     modules: 'Modules',
     settings: 'Settings',
     modSnow: 'Snowfall (Canvas 2D)',
-    modContrasting: 'Contrasting mode (light backgrounds)',
+    modMouseWind: 'Interactive pointer breeze',
     modLights: 'Fixed top lights',
     modBurst: 'Click snow burst',
     modButtonSnow: 'Snow on top of buttons',
     modToggle: 'Floating ON/OFF toggle',
     lblDensity: 'Snow density',
+    lblContrasting: 'Snow contrast',
     lblPalette: 'Lights palette',
+    lblLightsAnim: 'Lights animation',
     lblBackdrop: 'Lights backdrop',
     lblSchedule: 'Active dates',
     lblBtnSnowStyle: 'Button snow style',
     lblBtnSnowMode: 'Button snow mode',
+    lblTogglePos: 'Toggle position',
     lblToggleVariant: 'Toggle style',
     lblToggleTheme: 'Toggle theme',
+    optContrastAuto: 'Auto (matches page bg)',
+    optContrastFalse: 'White (dark backgrounds)',
+    optContrastTrue: 'Ice blue (light backgrounds)',
+    optAnimTwinkle: 'Soft twinkle',
+    optAnimWave: 'Light wave',
+    optAnimSteady: 'Steady glow',
     optSchedOff: 'Always active',
     optSchedDecJan: '12-01 to 01-06',
     optSchedOut: '07-01 to 07-15 (inactive)',
@@ -106,6 +141,10 @@ export const PLAYGROUND_COPY: Record<ResolvedLocale, PlaygroundCopy> = {
     optSnowFluffy: 'Fluffy (fluffy)',
     optModeManual: 'Manual (data-snowies-snow)',
     optModeAll: 'All buttons (all)',
+    optPosBR: 'Bottom right',
+    optPosBL: 'Bottom left',
+    optPosTR: 'Top right',
+    optPosTL: 'Top left',
     optToggleIcon: 'Discreet (icon only)',
     optTogglePill: 'Labeled (pill)',
     copy: 'Copy',

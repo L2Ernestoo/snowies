@@ -127,21 +127,34 @@ describe('createSnowies', () => {
     expect(document.querySelector('style[data-snowies-button-snow]')).toBeNull();
   });
 
-  it('switches built-in UI labels between es and en locales', () => {
+  it('supports lights animation modes, toggle position, and custom text labels', () => {
     const controller = createSnowies({
       preset: 'classic',
-      locale: 'en',
-      toggleButton: { variant: 'pill', persist: false },
+      lights: { animation: 'wave' },
+      snow: { contrasting: 'auto', mouseWind: true },
+      toggleButton: {
+        position: 'bottom-left',
+        variant: 'pill',
+        textOn: 'Navidad',
+        textOff: 'Pausado',
+        persist: false,
+      },
     });
 
-    const toggleEn = document.querySelector('[data-snowies-toggle]');
-    expect(toggleEn?.shadowRoot?.textContent).toContain('Holiday');
-    expect(controller.getState().config.locale).toBe('en');
+    const lightsHost = document.querySelector('[data-snowies-lights]');
+    expect(lightsHost?.shadowRoot?.querySelector('.strip')?.getAttribute('data-animation')).toBe(
+      'wave',
+    );
 
-    controller.update({ locale: 'es', toggleButton: { variant: 'pill', persist: false } });
-    const toggleEs = document.querySelector('[data-snowies-toggle]');
-    expect(toggleEs?.shadowRoot?.textContent).toContain('Navidad');
-    expect(controller.getState().config.locale).toBe('es');
+    const toggleHost = document.querySelector<HTMLElement>('[data-snowies-toggle]');
+    expect(toggleHost?.style.left).toBe('16px');
+    expect(toggleHost?.shadowRoot?.textContent).toContain('Navidad');
+
+    controller.update({ lights: { animation: 'steady' }, toggleButton: { persist: false } });
+    const steadyStrip = document
+      .querySelector('[data-snowies-lights]')
+      ?.shadowRoot?.querySelector('.strip');
+    expect(steadyStrip?.getAttribute('data-animation')).toBe('steady');
 
     controller.destroy();
   });

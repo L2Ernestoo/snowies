@@ -1,14 +1,16 @@
 import {
   createSnowies,
-  type ResolvedLocale,
+  type LightsAnimation,
+  type SnowContrasting,
   type SnowiesOptions,
   type SnowiesPreset,
+  type ToggleButtonPosition,
 } from '../../src/index';
-import { PLAYGROUND_COPY, type PlaygroundCopy } from './i18n';
+import { PLAYGROUND_COPY, type PlaygroundCopy, type PlaygroundLang } from './i18n';
 
 const LANG_STORAGE_KEY = 'snowies:playground-lang';
 
-function detectInitialLang(): ResolvedLocale {
+function detectInitialLang(): PlaygroundLang {
   try {
     const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
     if (saved === 'es' || saved === 'en') return saved;
@@ -18,30 +20,32 @@ function detectInitialLang(): ResolvedLocale {
   return navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en';
 }
 
-let currentLang: ResolvedLocale = detectInitialLang();
+let currentLang: PlaygroundLang = detectInitialLang();
 let currentPreset: SnowiesPreset = 'classic';
 let activeTab: 'esm' | 'cdn' = 'esm';
 
 const snowies = createSnowies({
   preset: 'classic',
-  locale: currentLang,
   toggleButton: { persist: false },
 });
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const optSnow = el<HTMLInputElement>('opt-snow');
-const optContrasting = el<HTMLInputElement>('opt-contrasting');
+const optMouseWind = el<HTMLInputElement>('opt-mouse-wind');
 const optLights = el<HTMLInputElement>('opt-lights');
 const optBurst = el<HTMLInputElement>('opt-burst');
 const optButtonSnow = el<HTMLInputElement>('opt-button-snow');
 const optToggle = el<HTMLInputElement>('opt-toggle');
 const optDensity = el<HTMLSelectElement>('opt-density');
+const optContrasting = el<HTMLSelectElement>('opt-contrasting');
 const optPalette = el<HTMLSelectElement>('opt-palette');
+const optLightsAnim = el<HTMLSelectElement>('opt-lights-anim');
 const optBackdrop = el<HTMLSelectElement>('opt-backdrop');
 const optSchedule = el<HTMLSelectElement>('opt-schedule');
 const optButtonSnowStyle = el<HTMLSelectElement>('opt-button-snow-style');
 const optButtonSnowMode = el<HTMLSelectElement>('opt-button-snow-mode');
+const optTogglePos = el<HTMLSelectElement>('opt-toggle-pos');
 const optToggleVariant = el<HTMLSelectElement>('opt-toggle-variant');
 const optToggleTheme = el<HTMLSelectElement>('opt-toggle-theme');
 const codePreview = el<HTMLElement>('code-preview');
@@ -52,7 +56,13 @@ const presetContainer = el<HTMLDivElement>('preset-buttons');
 const codeTabs = el<HTMLDivElement>('code-tabs');
 const langSwitch = el<HTMLDivElement>('lang-switch');
 
-function applyLanguage(lang: ResolvedLocale) {
+function parseContrasting(val: string): SnowContrasting {
+  if (val === 'true') return true;
+  if (val === 'false') return false;
+  return 'auto';
+}
+
+function applyLanguage(lang: PlaygroundLang) {
   currentLang = lang;
   document.documentElement.lang = lang;
 
@@ -89,15 +99,16 @@ function buildOptions(): SnowiesOptions {
 
   return {
     preset: currentPreset,
-    locale: currentLang,
     snow: {
       enabled: optSnow.checked,
       density: optDensity.value as 'light' | 'medium' | 'heavy',
-      contrasting: optContrasting.checked,
+      contrasting: parseContrasting(optContrasting.value),
+      mouseWind: optMouseWind.checked,
     },
     lights: {
       enabled: optLights.checked,
       palette: optPalette.value as 'classic' | 'warm' | 'ice',
+      animation: optLightsAnim.value as LightsAnimation,
       backdrop: optBackdrop.value as 'pine' | 'transparent' | 'dark',
     },
     buttonBurst: {
@@ -110,6 +121,7 @@ function buildOptions(): SnowiesOptions {
     },
     toggleButton: {
       enabled: optToggle.checked,
+      position: optTogglePos.value as ToggleButtonPosition,
       variant: optToggleVariant.value as 'icon' | 'pill',
       theme: optToggleTheme.value as 'minimal' | 'dark' | 'light' | 'festive',
       persist: false,
@@ -120,12 +132,17 @@ function buildOptions(): SnowiesOptions {
 
 function renderCode(opts: SnowiesOptions) {
   if (activeTab === 'cdn') {
-    const attrs = [`data-preset="${opts.preset ?? 'classic'}"`, `data-locale="${currentLang}"`];
+    const attrs = [`data-preset="${opts.preset ?? 'classic'}"`];
     if (!optSnow.checked) attrs.push('data-snow="false"');
+    if (!optMouseWind.checked) attrs.push('data-mouse-wind="false"');
     if (!optLights.checked) attrs.push('data-lights="false"');
+    if (optLightsAnim.value !== 'twinkle') attrs.push(`data-lights-animation="${optLightsAnim.value}"`);
     if (!optBurst.checked) attrs.push('data-burst="false"');
     if (!optButtonSnow.checked) attrs.push('data-button-snow="false"');
     if (!optToggle.checked) attrs.push('data-toggle="false"');
+    if (optTogglePos.value !== 'bottom-right') {
+      attrs.push(`data-toggle-position="${optTogglePos.value}"`);
+    }
     if (opts.schedule && typeof opts.schedule === 'object') {
       attrs.push(`data-from="${opts.schedule.from}"`, `data-to="${opts.schedule.to}"`);
     }
@@ -145,16 +162,19 @@ function syncFromControls() {
 function syncControlsFromState() {
   const { config } = snowies.getState();
   optSnow.checked = config.snow.enabled;
-  optContrasting.checked = config.snow.contrasting;
+  optMouseWind.checked = config.snow.mouseWind;
+  optContrasting.value = String(config.snow.contrasting);
   optDensity.value = String(config.snow.density);
   optLights.checked = config.lights.enabled;
   optPalette.value = typeof config.lights.palette === 'string' ? config.lights.palette : 'classic';
+  optLightsAnim.value = config.lights.animation;
   optBackdrop.value = config.lights.backdrop;
   optBurst.checked = config.buttonBurst.enabled;
   optButtonSnow.checked = config.buttonSnow.enabled;
   optButtonSnowStyle.value = config.buttonSnow.style;
   optButtonSnowMode.value = config.buttonSnow.mode;
   optToggle.checked = config.toggleButton.enabled;
+  optTogglePos.value = config.toggleButton.position;
   optToggleVariant.value = config.toggleButton.variant;
   optToggleTheme.value = config.toggleButton.theme;
 }
@@ -162,9 +182,7 @@ function syncControlsFromState() {
 langSwitch.addEventListener('click', (event) => {
   const btn = (event.target as Element).closest<HTMLButtonElement>('[data-lang]');
   if (!btn) return;
-  const nextLang = btn.dataset.lang as ResolvedLocale;
-  applyLanguage(nextLang);
-  syncFromControls();
+  applyLanguage(btn.dataset.lang as PlaygroundLang);
 });
 
 presetContainer.addEventListener('click', (event) => {
@@ -183,7 +201,7 @@ presetContainer.addEventListener('click', (event) => {
     document.body.classList.remove('theme-light');
   }
 
-  snowies.update({ preset: currentPreset, locale: currentLang, toggleButton: { persist: false } });
+  snowies.update({ preset: currentPreset, toggleButton: { persist: false } });
   syncControlsFromState();
   renderCode(buildOptions());
 });
@@ -199,17 +217,20 @@ codeTabs.addEventListener('click', (event) => {
 
 [
   optSnow,
-  optContrasting,
+  optMouseWind,
   optLights,
   optBurst,
   optButtonSnow,
   optToggle,
   optDensity,
+  optContrasting,
   optPalette,
+  optLightsAnim,
   optBackdrop,
   optSchedule,
   optButtonSnowStyle,
   optButtonSnowMode,
+  optTogglePos,
   optToggleVariant,
   optToggleTheme,
 ].forEach((input) => input.addEventListener('change', syncFromControls));
@@ -217,7 +238,6 @@ codeTabs.addEventListener('click', (event) => {
 toggleBgBtn.addEventListener('click', () => {
   const isLight = document.body.classList.toggle('theme-light');
   document.body.classList.toggle('theme-dark', !isLight);
-  optContrasting.checked = isLight;
   optToggleTheme.value = isLight ? 'light' : 'minimal';
   syncFromControls();
 });

@@ -1,66 +1,76 @@
 # snowies
 
-Paquete navideño **cero dependencias**, escrito en **TypeScript puro** y optimizado para GPU/batería. Funciona en cualquier proyecto web (HTML, Vue, React, Astro, Next.js, Laravel, etc.).
+Zero-dependency, GPU-optimized Christmas effects package for the web written in pure TypeScript. Works with any stack (HTML, React, Vue, Svelte, Astro, Next.js, Laravel, etc.).
 
-## Características
+Live playground: https://l2ernestoo.github.io/snowies/
 
-- **Nieve en Canvas 2D**: 3 capas de profundidad, sprites pre-renderizados, pausa automática al cambiar de pestaña (`visibilitychange`) y modo `contrasting` para fondos claros.
-- **Luces navideñas fijas arriba**: cable SVG, focos con filamento y halo, balanceo suave, iluminación al pasar el mouse y destello al hacer clic (encapsulado en Shadow DOM).
-- **Snow Burst en botones**: explosión radial de nieve y cristales SVG al hacer clic en botones.
-- **Nieve encima de botones (`buttonSnow`)**: módulo independiente y desactivable con dos estilos orgánicos (`subtle` y `fluffy`) y dos modos: manual por defecto (`data-snowies-snow`) o automático (`mode: 'all'`, respetando `data-snowies-ignore`).
-- **Botón flotante ON/OFF discreto y personalizable**: encapsulado en Shadow DOM, modo solo icono por defecto (`variant: 'icon' | 'pill'`), tamaños, temas, icono SVG propio, estilos custom y persistencia en `localStorage`.
-- **Presets y programación por fechas**: activa Navidad automáticamente entre fechas (ej. `12-01` a `01-06`).
-- **Multi-idioma (`es` / `en`)**: detección automática (`locale: 'auto'`) según `<html lang>` o idioma del navegador, o explícito (`'es'` | `'en'`).
-- **Accesible**: respeta `prefers-reduced-motion: reduce`.
+## Features
 
-## Instalación
+- **Canvas 2D Snowfall**: 3 depth layers, pre-rendered sprites, automatic pause on hidden tabs (`visibilitychange`), interactive pointer breeze (`mouseWind`), and automatic light/dark background detection (`contrasting: 'auto'`).
+- **Animated Fixed Top Lights**: SVG wire, filament bulbs with halos, neighbor hover glow, click celebration burst, and 3 animation modes (`twinkle`, `wave`, `steady`) isolated in Shadow DOM.
+- **Button Snow Burst**: Radial snow + SVG crystal burst on button clicks via event delegation.
+- **Button Snow (`buttonSnow`)**: Independent decorative organic snow resting on top of buttons with 2 styles (`subtle` and `fluffy`) and 2 modes (`manual` via `data-snowies-snow` by default, or `all` with `data-snowies-ignore` opt-out).
+- **Discreet & Customizable Floating Toggle**: Shadow DOM button (`variant: 'icon' | 'pill'`, `position`, `size`, `theme`, custom SVG `icon`, custom labels, `style` overrides, and `localStorage` persistence).
+- **Presets & Date Scheduling**: Built-in presets (`classic`, `festive`, `minimal`, `light`, `lights-only`, `snow-only`) and optional active date window (`schedule: { from: '12-01', to: '01-06' }`).
+- **Accessible**: Respects `prefers-reduced-motion: reduce`.
+
+## Install
 
 ```bash
 npm install snowies
 ```
 
-## Uso rápido (ESM / TypeScript)
+## Quick Start (ESM / TypeScript)
 
 ```ts
 import { createSnowies } from 'snowies';
 
 const snowies = createSnowies({
-  preset: 'classic', // 'classic' | 'minimal' | 'festive' | 'light' | 'lights-only' | 'snow-only'
-  schedule: { from: '12-01', to: '01-06' },
+  preset: 'classic',
+  snow: { contrasting: 'auto', mouseWind: true },
+  lights: { animation: 'wave' },
+  buttonSnow: { enabled: true, mode: 'manual', style: 'subtle' },
   toggleButton: {
-    variant: 'icon', // 'icon' | 'pill'
-    size: 'sm', // 'sm' | 'md'
-    theme: 'minimal', // 'minimal' | 'dark' | 'light' | 'festive'
+    position: 'bottom-right',
+    variant: 'icon',
+    // Override any built-in text in your own language:
+    textOn: 'Holiday',
+    textOff: 'Paused',
+    labelOn: 'Disable Christmas effects',
+    labelOff: 'Enable Christmas effects',
   },
+  schedule: { from: '12-01', to: '01-06' },
 });
 
-// Control programático
+// Programmatic control
 snowies.toggle();
-snowies.update({ snow: { density: 'heavy', contrasting: true } });
+snowies.update({ snow: { density: 'heavy' } });
 snowies.destroy();
 ```
 
-## Uso directo por CDN
+## Direct CDN Usage
 
 ```html
 <script
   src="https://unpkg.com/snowies"
   data-preset="classic"
+  data-lights-animation="wave"
+  data-toggle-position="bottom-left"
   data-from="12-01"
   data-to="01-06"
   defer
 ></script>
 ```
 
-## Desarrollo local
+## Local Development
 
 ```bash
 npm install
-npm run dev       # Abre el playground interactivo
-npm run test      # Ejecuta los tests unitarios
-npm run build     # Genera dist/ (ESM, CJS, .d.ts y CDN global)
+npm run dev       # Start interactive playground
+npm run test      # Run unit tests
+npm run build     # Build dist/ (ESM, CJS, .d.ts, and CDN global)
 ```
 
-## Licencia
+## License
 
 MIT
