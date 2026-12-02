@@ -1,6 +1,6 @@
 {
   "name": "snowies",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency, GPU-optimized Christmas effects package for the web: Canvas snow, interactive fixed lights, button snow bursts, presets, date scheduling, and customizable Shadow DOM toggle.",
   "type": "module",
   "license": "MIT",
@@ -8,7 +8,7 @@
   "homepage": "https://l2ernestoo.github.io/snowies/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/L2Ernestoo/snowies.git"
+    "url": "git+https://github.com/L2Ernestoo/snowies.git"
   },
   "bugs": {
     "url": "https://github.com/L2Ernestoo/snowies/issues"
