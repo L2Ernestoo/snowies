@@ -1,0 +1,67 @@
+{
+  "name": "snowies",
+  "version": "0.1.0",
+  "description": "Zero-dependency, GPU-optimized Christmas effects package for the web: Canvas snow, interactive fixed lights, button snow bursts, SVG garland, presets, date scheduling, and Shadow DOM toggle.",
+  "type": "module",
+  "license": "MIT",
+  "author": "L2Ernestoo",
+  "homepage": "https://l2ernestoo.github.io/snowies/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/L2Ernestoo/snowies.git"
+  },
+  "bugs": {
+    "url": "https://github.com/L2Ernestoo/snowies/issues"
+  },
+  "keywords": [
+    "christmas",
+    "snow",
+    "snowfall",
+    "christmas-lights",
+    "holiday",
+    "canvas",
+    "effects",
+    "zero-dependency",
+    "typescript",
+    "festive"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "import": "./dist/auto.js",
+      "require": "./dist/auto.cjs"
+    }
+  },
+  "unpkg": "./dist/snowies.global.js",
+  "jsdelivr": "./dist/snowies.global.js",
+  "scripts": {
+    "dev": "vite playground",
+    "build": "tsup",
+    "build:playground": "vite build playground --base ./",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "happy-dom": "^20.0.11",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
