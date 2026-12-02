@@ -29,8 +29,21 @@ export function resolveConfig(
 ): ResolvedSnowiesConfig {
   const presetName: SnowiesPreset =
     options.preset ?? previous?.preset ?? DEFAULT_CONFIG.preset;
-  const presetDef = options.preset ? (PRESETS[presetName] ?? {}) : previous ? {} : (PRESETS[presetName] ?? {});
+  const presetDef = options.preset
+    ? (PRESETS[presetName] ?? {})
+    : previous
+      ? {}
+      : (PRESETS[presetName] ?? {});
   const base = previous && !options.preset ? previous : DEFAULT_CONFIG;
+
+  const toggleButton = mergeFeature(base.toggleButton, presetDef.toggleButton, options.toggleButton);
+  if (
+    typeof options.toggleButton === 'object' &&
+    options.toggleButton?.style &&
+    base.toggleButton.style
+  ) {
+    toggleButton.style = { ...base.toggleButton.style, ...options.toggleButton.style };
+  }
 
   return {
     preset: presetName,
@@ -40,8 +53,7 @@ export function resolveConfig(
     snow: mergeFeature(base.snow, presetDef.snow, options.snow),
     lights: mergeFeature(base.lights, presetDef.lights, options.lights),
     buttonBurst: mergeFeature(base.buttonBurst, presetDef.buttonBurst, options.buttonBurst),
-    garland: mergeFeature(base.garland, presetDef.garland, options.garland),
-    toggleButton: mergeFeature(base.toggleButton, presetDef.toggleButton, options.toggleButton),
+    toggleButton,
     onChange: options.onChange ?? base.onChange,
   };
 }

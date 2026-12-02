@@ -3,117 +3,174 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snowies — Playground Interactivo</title>
+    <title>snowies — Playground</title>
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body class="theme-dark">
-    <main class="container">
-      <header class="hero">
-        <span class="badge">❄️ Zero-Dependency • TypeScript • GPU Optimized</span>
-        <h1>snowies</h1>
-        <p class="subtitle">
-          Paquete navideño moderno para la web: nieve en Canvas 2D, luces interactivas fijas arriba,
-          explosión de nieve en botones, guirnalda SVG, presets, programación por fechas y botón ON/OFF en Shadow DOM.
+    <div class="shell">
+      <nav class="topbar">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17"/>
+            <path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>
+          </svg>
+          <span class="brand-name">snowies</span>
+          <span class="version">v0.1.0</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="toggle-bg-btn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <a class="icon-btn" href="https://github.com/L2Ernestoo/snowies" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+
+      <header class="intro">
+        <h1>Efectos navideños ligeros para cualquier sitio web.</h1>
+        <p>
+          TypeScript puro sin dependencias. Nieve en Canvas 2D, luces interactivas fijas arriba,
+          explosión de nieve en botones, programación por fechas y control flotante en Shadow DOM.
         </p>
 
-        <div class="hero-actions">
+        <div class="demo-actions">
           <button type="button" class="btn btn-primary" data-snowies-btn>
-            ✨ Haz clic para probar Snow Burst
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17"/>
+            </svg>
+            <span>Probar botón con nieve</span>
           </button>
-          <button type="button" class="btn btn-secondary" id="toggle-bg-btn">
-            🌗 Cambiar fondo (Oscuro / Claro)
+          <button type="button" class="btn btn-ghost">
+            <span>Probar burst simple</span>
           </button>
         </div>
       </header>
 
-      <section class="panel">
-        <div class="panel-group">
-          <h2>Presets rápidos</h2>
-          <div class="preset-grid" id="preset-buttons">
-            <button type="button" class="chip is-active" data-preset="classic">Classic</button>
-            <button type="button" class="chip" data-preset="festive">Festive</button>
-            <button type="button" class="chip" data-preset="minimal">Minimal</button>
-            <button type="button" class="chip" data-preset="light">Light BG</button>
-            <button type="button" class="chip" data-preset="lights-only">Lights Only</button>
-            <button type="button" class="chip" data-preset="snow-only">Snow Only</button>
+      <section class="workbench">
+        <div class="controls-col">
+          <div class="card">
+            <div class="card-title">Presets</div>
+            <div class="preset-row" id="preset-buttons">
+              <button type="button" class="pill is-active" data-preset="classic">Classic</button>
+              <button type="button" class="pill" data-preset="festive">Festive</button>
+              <button type="button" class="pill" data-preset="minimal">Minimal</button>
+              <button type="button" class="pill" data-preset="light">Light</button>
+              <button type="button" class="pill" data-preset="lights-only">Lights</button>
+              <button type="button" class="pill" data-preset="snow-only">Snow</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Módulos</div>
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span>Nieve (Canvas 2D)</span>
+                <input type="checkbox" id="opt-snow" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Modo contrasting (fondos claros)</span>
+                <input type="checkbox" id="opt-contrasting" />
+              </label>
+              <label class="toggle-row">
+                <span>Luces fijas arriba</span>
+                <input type="checkbox" id="opt-lights" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Snow burst al hacer clic</span>
+                <input type="checkbox" id="opt-burst" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Botón flotante ON/OFF</span>
+                <input type="checkbox" id="opt-toggle" checked />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Ajustes</div>
+            <div class="fields-grid">
+              <div class="field">
+                <label for="opt-density">Densidad de nieve</label>
+                <select id="opt-density">
+                  <option value="light">Light (48)</option>
+                  <option value="medium" selected>Medium (90)</option>
+                  <option value="heavy">Heavy (150)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-palette">Paleta de luces</label>
+                <select id="opt-palette">
+                  <option value="classic" selected>Classic</option>
+                  <option value="warm">Warm</option>
+                  <option value="ice">Ice</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-backdrop">Fondo de luces</label>
+                <select id="opt-backdrop">
+                  <option value="transparent" selected>Transparent</option>
+                  <option value="pine">Pine</option>
+                  <option value="dark">Dark fade</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-schedule">Fechas activas</label>
+                <select id="opt-schedule">
+                  <option value="off" selected>Siempre activo</option>
+                  <option value="dec-jan">12-01 a 01-06</option>
+                  <option value="out">07-01 a 07-15 (fuera)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-toggle-variant">Estilo del botón</label>
+                <select id="opt-toggle-variant">
+                  <option value="icon" selected>Discreto (solo icono)</option>
+                  <option value="pill">Con etiqueta (pill)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="opt-toggle-theme">Tema del botón</label>
+                <select id="opt-toggle-theme">
+                  <option value="minimal" selected>Minimal</option>
+                  <option value="dark">True Dark</option>
+                  <option value="light">Light</option>
+                  <option value="festive">Festive</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="panel-grid">
-          <div class="panel-group">
-            <h2>Módulos</h2>
-            <label class="switch">
-              <input type="checkbox" id="opt-snow" checked />
-              <span>Nieve (Canvas 2D)</span>
-            </label>
-            <label class="switch">
-              <input type="checkbox" id="opt-contrasting" />
-              <span>Modo contrasting (fondos claros)</span>
-            </label>
-            <label class="switch">
-              <input type="checkbox" id="opt-lights" checked />
-              <span>Luces fijas arriba (interactivas)</span>
-            </label>
-            <label class="switch">
-              <input type="checkbox" id="opt-burst" checked />
-              <span>Snow Burst al hacer clic en botones</span>
-            </label>
-            <label class="switch">
-              <input type="checkbox" id="opt-garland" />
-              <span>Guirnalda SVG superior</span>
-            </label>
-            <label class="switch">
-              <input type="checkbox" id="opt-toggle" checked />
-              <span>Botón flotante ON/OFF (Shadow DOM)</span>
-            </label>
+        <div class="code-col">
+          <div class="card code-card">
+            <div class="code-topbar">
+              <div class="tabs" id="code-tabs">
+                <button type="button" class="tab is-active" data-tab="esm">ESM</button>
+                <button type="button" class="tab" data-tab="cdn">CDN</button>
+              </div>
+              <button type="button" class="copy-btn" id="copy-code-btn">
+                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copy-label">Copiar</span>
+              </button>
+            </div>
+            <pre><code id="code-preview"></code></pre>
           </div>
-
-          <div class="panel-group">
-            <h2>Personalización</h2>
-            <div class="field">
-              <label for="opt-density">Densidad de nieve</label>
-              <select id="opt-density">
-                <option value="light">Light (48)</option>
-                <option value="medium" selected>Medium (90)</option>
-                <option value="heavy">Heavy (150)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="opt-palette">Paleta de luces</label>
-              <select id="opt-palette">
-                <option value="classic" selected>Classic (Multicolor)</option>
-                <option value="warm">Warm (Dorado cálido)</option>
-                <option value="ice">Ice (Azul hielo)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="opt-backdrop">Fondo de las luces</label>
-              <select id="opt-backdrop">
-                <option value="pine" selected>Pine (#0c2d25)</option>
-                <option value="transparent">Transparent</option>
-                <option value="dark">Dark fade</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="opt-schedule">Programación por fechas</label>
-              <select id="opt-schedule">
-                <option value="off" selected>Siempre activo</option>
-                <option value="dec-jan">12-01 a 01-06 (Navidad)</option>
-                <option value="out">07-01 a 07-15 (Fuera de rango)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel-group">
-          <div class="code-header">
-            <h2>Snippet generado</h2>
-            <button type="button" class="btn btn-small" id="copy-code-btn">Copiar código</button>
-          </div>
-          <pre><code id="code-preview"></code></pre>
         </div>
       </section>
-    </main>
+    </div>
 
     <script type="module" src="./src/main.ts"></script>
   </body>

@@ -1,4 +1,4 @@
-# ❄️ snowies
+# snowies
 
 Paquete navideño **cero dependencias**, escrito en **TypeScript puro** y optimizado para GPU/batería. Funciona en cualquier proyecto web (HTML, Vue, React, Astro, Next.js, Laravel, etc.).
 
@@ -6,10 +6,9 @@ Paquete navideño **cero dependencias**, escrito en **TypeScript puro** y optimi
 
 - **Nieve en Canvas 2D**: 3 capas de profundidad, sprites pre-renderizados, pausa automática al cambiar de pestaña (`visibilitychange`) y modo `contrasting` para fondos claros.
 - **Luces navideñas fijas arriba**: cable SVG, focos con filamento y halo, balanceo suave, iluminación al pasar el mouse y destello al hacer clic (encapsulado en Shadow DOM).
-- **Snow Burst en botones**: explosión radial de nieve y cristales `❄` al hacer clic en botones + gorrito de nieve opcional (`[data-snowies-btn]`).
-- **Guirnalda SVG opcional**: pino con luces cálidas y esferas.
-- **Botón flotante ON/OFF**: encapsulado en Shadow DOM (no lo rompe Tailwind/Bootstrap/Vuetify) con persistencia en `localStorage`.
-- **Presets + Programación por fechas**: activa Navidad automáticamente entre fechas (ej. `12-01` a `01-06`).
+- **Snow Burst en botones**: explosión radial de nieve y cristales SVG al hacer clic en botones + gorrito de nieve opcional en `[data-snowies-btn]`.
+- **Botón flotante ON/OFF discreto y personalizable**: encapsulado en Shadow DOM, modo solo icono por defecto (`variant: 'icon' | 'pill'`), tamaños, temas, icono SVG propio, estilos custom y persistencia en `localStorage`.
+- **Presets y programación por fechas**: activa Navidad automáticamente entre fechas (ej. `12-01` a `01-06`).
 - **Accesible**: respeta `prefers-reduced-motion: reduce`.
 
 ## Instalación
@@ -25,7 +24,12 @@ import { createSnowies } from 'snowies';
 
 const snowies = createSnowies({
   preset: 'classic', // 'classic' | 'minimal' | 'festive' | 'light' | 'lights-only' | 'snow-only'
-  schedule: { from: '12-01', to: '01-06' }, // opcional: activo solo en temporada
+  schedule: { from: '12-01', to: '01-06' },
+  toggleButton: {
+    variant: 'icon', // 'icon' | 'pill'
+    size: 'sm', // 'sm' | 'md'
+    theme: 'minimal', // 'minimal' | 'dark' | 'light' | 'festive'
+  },
 });
 
 // Control programático
@@ -34,7 +38,7 @@ snowies.update({ snow: { density: 'heavy', contrasting: true } });
 snowies.destroy();
 ```
 
-## Uso directo por CDN (`<script>`)
+## Uso directo por CDN
 
 ```html
 <script

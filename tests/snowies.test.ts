@@ -20,7 +20,6 @@ describe('createSnowies', () => {
     expect(document.querySelector('[data-snowies-lights]')).not.toBeNull();
     expect(document.querySelector('[data-snowies-burst-layer]')).not.toBeNull();
     expect(document.querySelector('[data-snowies-toggle]')).not.toBeNull();
-    expect(document.querySelector('[data-snowies-garland]')).toBeNull();
 
     controller.destroy();
 
@@ -42,12 +41,10 @@ describe('createSnowies', () => {
     expect(next).toBe(false);
     expect(window.localStorage.getItem('test:snowies')).toBe('false');
     expect(document.querySelector('[data-snowies-lights]')).toBeNull();
-    // Toggle button remains visible so user can re-enable
     expect(document.querySelector('[data-snowies-toggle]')).not.toBeNull();
 
     controller.destroy();
 
-    // New instance should respect persisted OFF state
     const second = createSnowies({
       preset: 'classic',
       toggleButton: { persist: true, storageKey: 'test:snowies' },
@@ -63,7 +60,7 @@ describe('createSnowies', () => {
       schedule: {
         from: '12-01',
         to: '01-06',
-        now: new Date(2026, 6, 15), // July 15
+        now: new Date(2026, 6, 15),
       },
     });
 
@@ -76,14 +73,23 @@ describe('createSnowies', () => {
     controller.destroy();
   });
 
-  it('supports runtime preset switching via update()', () => {
+  it('supports runtime preset switching and custom toggle button styles', () => {
     const controller = createSnowies({ preset: 'minimal', toggleButton: { persist: false } });
     expect(document.querySelector('[data-snowies-lights]')).toBeNull();
-    expect(document.querySelector('[data-snowies-garland]')).toBeNull();
 
-    controller.update({ preset: 'festive', toggleButton: { persist: false } });
+    controller.update({
+      preset: 'festive',
+      toggleButton: {
+        variant: 'pill',
+        textOn: 'Activo',
+        style: { borderRadius: '8px' },
+        persist: false,
+      },
+    });
+
     expect(document.querySelector('[data-snowies-lights]')).not.toBeNull();
-    expect(document.querySelector('[data-snowies-garland]')).not.toBeNull();
+    const toggleHost = document.querySelector('[data-snowies-toggle]');
+    expect(toggleHost?.shadowRoot?.textContent).toContain('Activo');
 
     controller.destroy();
   });

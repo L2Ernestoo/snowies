@@ -1,5 +1,4 @@
 import { createButtonBurst, type ButtonBurstModule } from './modules/buttonBurst';
-import { createGarland, type GarlandModule } from './modules/garland';
 import { createLights, type LightsModule } from './modules/lights';
 import { createSnow, type SnowModule } from './modules/snow';
 import { createToggleButton, type ToggleModule } from './modules/toggle';
@@ -26,7 +25,6 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
   let snowMod: SnowModule | null = null;
   let lightsMod: LightsModule | null = null;
   let burstMod: ButtonBurstModule | null = null;
-  let garlandMod: GarlandModule | null = null;
   let toggleMod: ToggleModule | null = null;
 
   const computeState = (): SnowiesState => {
@@ -59,8 +57,6 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
     lightsMod = null;
     burstMod?.destroy();
     burstMod = null;
-    garlandMod?.destroy();
-    garlandMod = null;
   };
 
   const destroyToggle = () => {
@@ -72,16 +68,13 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
     if (destroyed) return;
     const state = computeState();
 
-    // Always rebuild effect modules cleanly to reflect current config & active flag
     destroyEffects();
     if (state.active) {
       if (config.snow.enabled) snowMod = createSnow(config.snow);
       if (config.lights.enabled) lightsMod = createLights(config.lights);
-      if (config.garland.enabled) garlandMod = createGarland(config.garland);
       if (config.buttonBurst.enabled) burstMod = createButtonBurst(config.buttonBurst);
     }
 
-    // Mount or update toggle button only when within schedule & feature is enabled
     const shouldShowToggle = state.inSchedule && config.enabled && config.toggleButton.enabled;
     destroyToggle();
     if (shouldShowToggle) {
@@ -133,7 +126,6 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       if (burstMod) {
         burstMod.trigger(target);
       } else {
-        // Allow programmatic burst even if click delegation is off
         const temp = createButtonBurst({ ...config.buttonBurst, snowCap: false });
         temp.trigger(target);
         window.setTimeout(() => temp.destroy(), 1500);

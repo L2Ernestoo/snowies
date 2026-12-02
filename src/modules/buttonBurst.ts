@@ -9,12 +9,13 @@ const SNOW_CAP_SVG = encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 14" preserveAspectRatio="none"><path d="M0 10 Q10 2 22 7 T48 6 T76 8 T102 5 T120 9 L120 0 L0 0 Z" fill="#ffffff"/><path d="M0 10 Q10 2 22 7 T48 6 T76 8 T102 5 T120 9" fill="none" stroke="#d7edff" stroke-width="1.2"/></svg>`,
 );
 
+const CRYSTAL_SVG = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5v13M2.4 4.75l11.2 6.5M13.6 4.75l-11.2 6.5"/></svg>`;
+
 export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModule {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
     return { trigger() {}, destroy() {} };
   }
 
-  // Overlay host in Shadow DOM for isolated burst animations
   const overlayHost = document.createElement('div');
   overlayHost.setAttribute('data-snowies-burst-layer', '');
   overlayHost.setAttribute('aria-hidden', 'true');
@@ -46,14 +47,17 @@ export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModul
       animation: snow-burst cubic-bezier(.14, .65, .32, 1) both;
     }
     .p.is-crystal {
-      width: auto;
-      height: auto;
+      width: calc(var(--s) + 8px);
+      height: calc(var(--s) + 8px);
       color: #e8f7ff;
       background: transparent;
       box-shadow: none;
-      font-size: calc(var(--s) + 9px);
-      line-height: 1;
-      text-shadow: 0 0 7px #5caeff;
+      filter: drop-shadow(0 0 4px rgba(92, 174, 255, 0.85));
+    }
+    .p.is-crystal svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     @keyframes snow-burst {
       0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.3); }
@@ -65,7 +69,6 @@ export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModul
   shadow.appendChild(style);
   document.body.appendChild(overlayHost);
 
-  // Optional decorative snow cap CSS for explicitly marked buttons
   let snowCapStyleEl: HTMLStyleElement | null = null;
   if (options.snowCap && options.snowCapSelector) {
     snowCapStyleEl = document.createElement('style');
@@ -132,7 +135,7 @@ export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModul
       span.style.setProperty('--bf', `${(by + 100).toFixed(1)}px`);
       span.style.setProperty('--s', `${size}px`);
       span.style.animationDuration = `${duration}ms`;
-      if (isCrystal) span.textContent = '❄';
+      if (isCrystal) span.innerHTML = CRYSTAL_SVG;
       group.appendChild(span);
     }
 
@@ -148,7 +151,6 @@ export function createButtonBurst(options: ButtonBurstOptions): ButtonBurstModul
   const handleClick = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
-    // Ignore clicks coming from snowies internal controls
     if (target.closest('[data-snowies-toggle], [data-snowies-lights]')) return;
 
     const matched = target.closest<HTMLElement>(options.selector);

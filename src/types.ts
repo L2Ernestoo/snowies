@@ -55,9 +55,9 @@ export interface ButtonBurstOptions {
   selector: string;
   /** Particles per click burst. Default: 48. */
   particles: number;
-  /** Include ❄ crystal glyphs among snow dots. Default: true. */
+  /** Include SVG crystal shapes among snow dots. Default: true. */
   crystals: boolean;
-  /** Add decorative snow-cap styling to elements matching snowCapSelector. Default: false. */
+  /** Add decorative snow-cap styling to elements matching snowCapSelector. Default: true. */
   snowCap: boolean;
   /** CSS selector for snow-capped buttons. Default: '[data-snowies-btn], .snowies-btn'. */
   snowCapSelector: string;
@@ -65,34 +65,43 @@ export interface ButtonBurstOptions {
   zIndex: number;
 }
 
-export interface GarlandOptions {
-  enabled: boolean;
-  /** Positioning mode. Default: 'fixed'. */
-  position: 'fixed' | 'absolute';
-  /** Compact height mode (72px). Default: false. */
-  compact: boolean;
-  /** Render warm twinkling fairy lights along the pine garland. Default: true. */
-  showLights: boolean;
-  /** CSS z-index. Default: 9992. */
-  zIndex: number;
-  /** Optional target element or selector. */
-  container?: HTMLElement | string | null;
+export interface ToggleButtonStyle {
+  background?: string;
+  backgroundOff?: string;
+  color?: string;
+  borderColor?: string;
+  accentColor?: string;
+  borderRadius?: string;
 }
 
 export interface ToggleButtonOptions {
   enabled: boolean;
   /** Floating corner position. Default: 'bottom-right'. */
   position: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
+  /** Discreet icon-only button or labeled pill. Default: 'icon'. */
+  variant: 'icon' | 'pill';
+  /** Button scale. Default: 'sm'. */
+  size: 'sm' | 'md';
+  /** Visual preset for the floating button. Default: 'minimal'. */
+  theme: 'minimal' | 'dark' | 'light' | 'festive';
+  /** Distance from viewport edge in px. Default: 16. */
+  offset: number;
   /** Persist user ON/OFF choice in localStorage. Default: true. */
   persist: boolean;
   /** localStorage key used when persist is true. Default: 'snowies:enabled'. */
   storageKey: string;
-  /** Tooltip / aria-label when effects are active. */
+  /** Accessible label / tooltip when effects are active. */
   labelOn: string;
-  /** Tooltip / aria-label when effects are paused. */
+  /** Accessible label / tooltip when effects are paused. */
   labelOff: string;
-  /** Visual style of the floating button. Default: 'festive'. */
-  theme: 'festive' | 'dark' | 'light';
+  /** Visible text when variant is 'pill' and effects are active. Default: 'Nieve'. */
+  textOn: string;
+  /** Visible text when variant is 'pill' and effects are off. Default: 'Pausado'. */
+  textOff: string;
+  /** Optional custom SVG string to replace the default snowflake icon. */
+  icon?: string;
+  /** Optional custom CSS overrides for colors and border radius. */
+  style?: ToggleButtonStyle;
   /** CSS z-index. Default: 9999. */
   zIndex: number;
 }
@@ -117,7 +126,6 @@ export interface SnowiesOptions {
   snow?: boolean | Partial<SnowOptions>;
   lights?: boolean | Partial<LightsOptions>;
   buttonBurst?: boolean | Partial<ButtonBurstOptions>;
-  garland?: boolean | Partial<GarlandOptions>;
   toggleButton?: boolean | Partial<ToggleButtonOptions>;
   /** Callback fired whenever active state changes. */
   onChange?: (state: SnowiesState) => void;
@@ -131,7 +139,6 @@ export interface ResolvedSnowiesConfig {
   snow: SnowOptions;
   lights: LightsOptions;
   buttonBurst: ButtonBurstOptions;
-  garland: GarlandOptions;
   toggleButton: ToggleButtonOptions;
   onChange?: (state: SnowiesState) => void;
 }

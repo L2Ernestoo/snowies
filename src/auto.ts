@@ -29,9 +29,6 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   const lights = parseBoolAttr(el.getAttribute('data-lights'));
   if (lights !== undefined) options.lights = lights;
 
-  const garland = parseBoolAttr(el.getAttribute('data-garland'));
-  if (garland !== undefined) options.garland = garland;
-
   const burst = parseBoolAttr(el.getAttribute('data-burst'));
   if (burst !== undefined) options.buttonBurst = burst;
 
