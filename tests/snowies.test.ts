@@ -126,4 +126,23 @@ describe('createSnowies', () => {
     controller.destroy();
     expect(document.querySelector('style[data-snowies-button-snow]')).toBeNull();
   });
+
+  it('switches built-in UI labels between es and en locales', () => {
+    const controller = createSnowies({
+      preset: 'classic',
+      locale: 'en',
+      toggleButton: { variant: 'pill', persist: false },
+    });
+
+    const toggleEn = document.querySelector('[data-snowies-toggle]');
+    expect(toggleEn?.shadowRoot?.textContent).toContain('Holiday');
+    expect(controller.getState().config.locale).toBe('en');
+
+    controller.update({ locale: 'es', toggleButton: { variant: 'pill', persist: false } });
+    const toggleEs = document.querySelector('[data-snowies-toggle]');
+    expect(toggleEs?.shadowRoot?.textContent).toContain('Navidad');
+    expect(controller.getState().config.locale).toBe('es');
+
+    controller.destroy();
+  });
 });

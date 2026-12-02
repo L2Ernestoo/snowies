@@ -2,6 +2,7 @@ import type { ResolvedSnowiesConfig, SnowiesOptions, SnowiesPreset } from './typ
 
 export const DEFAULT_CONFIG: ResolvedSnowiesConfig = {
   preset: 'classic',
+  locale: 'en',
   enabled: true,
   respectReducedMotion: true,
   schedule: false,

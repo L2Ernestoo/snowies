@@ -1,7 +1,30 @@
-import { createSnowies, type SnowiesOptions, type SnowiesPreset } from '../../src/index';
+import {
+  createSnowies,
+  type ResolvedLocale,
+  type SnowiesOptions,
+  type SnowiesPreset,
+} from '../../src/index';
+import { PLAYGROUND_COPY, type PlaygroundCopy } from './i18n';
+
+const LANG_STORAGE_KEY = 'snowies:playground-lang';
+
+function detectInitialLang(): ResolvedLocale {
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'es' || saved === 'en') return saved;
+  } catch {
+    // ignore
+  }
+  return navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en';
+}
+
+let currentLang: ResolvedLocale = detectInitialLang();
+let currentPreset: SnowiesPreset = 'classic';
+let activeTab: 'esm' | 'cdn' = 'esm';
 
 const snowies = createSnowies({
   preset: 'classic',
+  locale: currentLang,
   toggleButton: { persist: false },
 });
 
@@ -27,9 +50,34 @@ const copyLabel = el<HTMLSpanElement>('copy-label');
 const toggleBgBtn = el<HTMLButtonElement>('toggle-bg-btn');
 const presetContainer = el<HTMLDivElement>('preset-buttons');
 const codeTabs = el<HTMLDivElement>('code-tabs');
+const langSwitch = el<HTMLDivElement>('lang-switch');
 
-let currentPreset: SnowiesPreset = 'classic';
-let activeTab: 'esm' | 'cdn' = 'esm';
+function applyLanguage(lang: ResolvedLocale) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  try {
+    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {
+    // ignore
+  }
+
+  const dict = PLAYGROUND_COPY[lang];
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
+    const key = node.dataset.i18n as keyof PlaygroundCopy | undefined;
+    if (key && dict[key]) {
+      node.textContent = dict[key];
+    }
+  });
+
+  toggleBgBtn.setAttribute('aria-label', dict.themeAria);
+  toggleBgBtn.setAttribute('title', dict.themeAria);
+  copyLabel.textContent = dict.copy;
+
+  langSwitch.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.lang === lang);
+  });
+}
 
 function buildOptions(): SnowiesOptions {
   const schedule =
@@ -41,6 +89,7 @@ function buildOptions(): SnowiesOptions {
 
   return {
     preset: currentPreset,
+    locale: currentLang,
     snow: {
       enabled: optSnow.checked,
       density: optDensity.value as 'light' | 'medium' | 'heavy',
@@ -71,7 +120,7 @@ function buildOptions(): SnowiesOptions {
 
 function renderCode(opts: SnowiesOptions) {
   if (activeTab === 'cdn') {
-    const attrs = [`data-preset="${opts.preset ?? 'classic'}"`];
+    const attrs = [`data-preset="${opts.preset ?? 'classic'}"`, `data-locale="${currentLang}"`];
     if (!optSnow.checked) attrs.push('data-snow="false"');
     if (!optLights.checked) attrs.push('data-lights="false"');
     if (!optBurst.checked) attrs.push('data-burst="false"');
@@ -110,6 +159,14 @@ function syncControlsFromState() {
   optToggleTheme.value = config.toggleButton.theme;
 }
 
+langSwitch.addEventListener('click', (event) => {
+  const btn = (event.target as Element).closest<HTMLButtonElement>('[data-lang]');
+  if (!btn) return;
+  const nextLang = btn.dataset.lang as ResolvedLocale;
+  applyLanguage(nextLang);
+  syncFromControls();
+});
+
 presetContainer.addEventListener('click', (event) => {
   const btn = (event.target as Element).closest<HTMLButtonElement>('[data-preset]');
   if (!btn) return;
@@ -126,7 +183,7 @@ presetContainer.addEventListener('click', (event) => {
     document.body.classList.remove('theme-light');
   }
 
-  snowies.update({ preset: currentPreset, toggleButton: { persist: false } });
+  snowies.update({ preset: currentPreset, locale: currentLang, toggleButton: { persist: false } });
   syncControlsFromState();
   renderCode(buildOptions());
 });
@@ -166,15 +223,17 @@ toggleBgBtn.addEventListener('click', () => {
 });
 
 copyBtn.addEventListener('click', async () => {
+  const dict = PLAYGROUND_COPY[currentLang];
   try {
     await navigator.clipboard.writeText(codePreview.textContent ?? '');
-    copyLabel.textContent = 'Copiado';
+    copyLabel.textContent = dict.copied;
     setTimeout(() => {
-      copyLabel.textContent = 'Copiar';
+      copyLabel.textContent = PLAYGROUND_COPY[currentLang].copy;
     }, 1500);
   } catch {
-    copyLabel.textContent = 'Error';
+    copyLabel.textContent = dict.copyError;
   }
 });
 
+applyLanguage(currentLang);
 renderCode(buildOptions());

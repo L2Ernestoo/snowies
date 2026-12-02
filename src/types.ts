@@ -6,6 +6,9 @@ export type SnowiesPreset =
   | 'lights-only'
   | 'snow-only';
 
+export type ResolvedLocale = 'es' | 'en';
+export type SnowiesLocale = 'auto' | ResolvedLocale;
+
 export type SnowDensity = 'light' | 'medium' | 'heavy' | number;
 
 export interface BulbColor {
@@ -45,6 +48,8 @@ export interface LightsOptions {
   pushBody: boolean;
   /** CSS z-index. Default: 9995. */
   zIndex: number;
+  /** Accessible label for the interactive lights strip. */
+  ariaLabel?: string;
   /** Optional target element or selector to mount into (defaults to document.body). */
   container?: HTMLElement | string | null;
 }
@@ -129,6 +134,8 @@ export interface ScheduleOptions {
 
 export interface SnowiesOptions {
   preset?: SnowiesPreset;
+  /** UI language for built-in labels ('auto' detects <html lang> / navigator.language). Default: 'auto'. */
+  locale?: SnowiesLocale;
   /** Initial active state (can be overridden by persisted user preference or schedule). Default: true. */
   enabled?: boolean;
   /** Automatically pause animations when prefers-reduced-motion: reduce is active. Default: true. */
@@ -146,6 +153,7 @@ export interface SnowiesOptions {
 
 export interface ResolvedSnowiesConfig {
   preset: SnowiesPreset;
+  locale: ResolvedLocale;
   enabled: boolean;
   respectReducedMotion: boolean;
   schedule: ScheduleOptions | false;

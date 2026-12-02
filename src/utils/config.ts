@@ -1,5 +1,6 @@
 import { DEFAULT_CONFIG, PRESETS } from '../presets';
 import type { ResolvedSnowiesConfig, SnowiesOptions, SnowiesPreset } from '../types';
+import { MESSAGES, resolveLocale } from './i18n';
 
 function mergeFeature<T extends { enabled: boolean }>(
   base: T,
@@ -36,22 +37,37 @@ export function resolveConfig(
       : (PRESETS[presetName] ?? {});
   const base = previous && !options.preset ? previous : DEFAULT_CONFIG;
 
+  const locale = resolveLocale(options.locale ?? previous?.locale ?? 'auto');
+  const msg = MESSAGES[locale];
+  const localeChanged = !previous || options.locale !== undefined || options.preset !== undefined;
+
+  const lights = mergeFeature(base.lights, presetDef.lights, options.lights);
+  const userLights = typeof options.lights === 'object' ? options.lights : undefined;
+  if (localeChanged && !userLights?.ariaLabel) {
+    lights.ariaLabel = msg.lightsAriaLabel;
+  }
+
   const toggleButton = mergeFeature(base.toggleButton, presetDef.toggleButton, options.toggleButton);
-  if (
-    typeof options.toggleButton === 'object' &&
-    options.toggleButton?.style &&
-    base.toggleButton.style
-  ) {
-    toggleButton.style = { ...base.toggleButton.style, ...options.toggleButton.style };
+  const userToggle = typeof options.toggleButton === 'object' ? options.toggleButton : undefined;
+  if (localeChanged) {
+    if (!userToggle?.labelOn) toggleButton.labelOn = msg.toggleLabelOn;
+    if (!userToggle?.labelOff) toggleButton.labelOff = msg.toggleLabelOff;
+    if (!userToggle?.textOn) toggleButton.textOn = msg.toggleTextOn;
+    if (!userToggle?.textOff) toggleButton.textOff = msg.toggleTextOff;
+  }
+
+  if (userToggle?.style && base.toggleButton.style) {
+    toggleButton.style = { ...base.toggleButton.style, ...userToggle.style };
   }
 
   return {
     preset: presetName,
+    locale,
     enabled: options.enabled ?? base.enabled,
     respectReducedMotion: options.respectReducedMotion ?? base.respectReducedMotion,
     schedule: options.schedule !== undefined ? options.schedule : base.schedule,
     snow: mergeFeature(base.snow, presetDef.snow, options.snow),
-    lights: mergeFeature(base.lights, presetDef.lights, options.lights),
+    lights,
     buttonBurst: mergeFeature(base.buttonBurst, presetDef.buttonBurst, options.buttonBurst),
     buttonSnow: mergeFeature(base.buttonSnow, presetDef.buttonSnow, options.buttonSnow),
     toggleButton,

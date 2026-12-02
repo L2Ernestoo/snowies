@@ -23,6 +23,11 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   const preset = el.getAttribute('data-preset') as SnowiesPreset | null;
   if (preset) options.preset = preset;
 
+  const locale = el.getAttribute('data-locale');
+  if (locale === 'es' || locale === 'en' || locale === 'auto') {
+    options.locale = locale;
+  }
+
   const snow = parseBoolAttr(el.getAttribute('data-snow'));
   if (snow !== undefined) options.snow = snow;
 

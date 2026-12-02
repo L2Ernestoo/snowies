@@ -10,6 +10,7 @@ Paquete navideño **cero dependencias**, escrito en **TypeScript puro** y optimi
 - **Nieve encima de botones (`buttonSnow`)**: módulo independiente y desactivable con dos estilos orgánicos (`subtle` y `fluffy`) y dos modos: manual por defecto (`data-snowies-snow`) o automático (`mode: 'all'`, respetando `data-snowies-ignore`).
 - **Botón flotante ON/OFF discreto y personalizable**: encapsulado en Shadow DOM, modo solo icono por defecto (`variant: 'icon' | 'pill'`), tamaños, temas, icono SVG propio, estilos custom y persistencia en `localStorage`.
 - **Presets y programación por fechas**: activa Navidad automáticamente entre fechas (ej. `12-01` a `01-06`).
+- **Multi-idioma (`es` / `en`)**: detección automática (`locale: 'auto'`) según `<html lang>` o idioma del navegador, o explícito (`'es'` | `'en'`).
 - **Accesible**: respeta `prefers-reduced-motion: reduce`.
 
 ## Instalación

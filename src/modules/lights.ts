@@ -223,7 +223,7 @@ export function createLights(options: LightsOptions): LightsModule {
   strip.className = 'strip';
   if (options.interactive) {
     strip.setAttribute('type', 'button');
-    strip.setAttribute('aria-label', 'Hacer brillar las luces navideñas');
+    strip.setAttribute('aria-label', options.ariaLabel ?? 'Illuminate Christmas lights');
   } else {
     strip.setAttribute('aria-hidden', 'true');
   }
