@@ -77,7 +77,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     title: 'Efectos navideños ligeros para cualquier sitio web.',
     subtitle:
       'Nieve en Canvas 2D interactiva, luces fijas arriba con animaciones, explosión de nieve en botones, programación por fechas y control ON/OFF aislado en Shadow DOM.',
-    meta: '0 dependencias · ~9.9 KB gzip · TypeScript · Shadow DOM',
+    meta: '0 dependencias · ~12.5 KB gzip · TypeScript · Shadow DOM',
     themeAria: 'Cambiar tema claro u oscuro',
     previewTitle: 'Prueba en vivo',
     previewHint:
@@ -153,7 +153,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     title: 'Lightweight Christmas effects for any website.',
     subtitle:
       'Interactive Canvas 2D snowfall, animated fixed top lights, button snow bursts, date scheduling, and an isolated Shadow DOM toggle.',
-    meta: '0 dependencies · ~9.9 KB gzip · TypeScript · Shadow DOM',
+    meta: '0 dependencies · ~12.5 KB gzip · TypeScript · Shadow DOM',
     themeAria: 'Toggle light or dark theme',
     previewTitle: 'Live preview',
     previewHint:

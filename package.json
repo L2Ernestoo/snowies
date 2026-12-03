@@ -1,6 +1,6 @@
 {
   "name": "snowies",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Zero-dependency, GPU-optimized Christmas effects package for the web: Canvas snow, interactive fixed lights, button snow bursts, presets, date scheduling, and customizable Shadow DOM toggle.",
   "type": "module",
   "license": "MIT",
