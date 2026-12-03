@@ -194,6 +194,14 @@
                   <option value="festive">Festive</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="opt-text-on" data-i18n="lblTextOn">Active text (pill)</label>
+                <input type="text" id="opt-text-on" placeholder="Holiday" />
+              </div>
+              <div class="field">
+                <label for="opt-text-off" data-i18n="lblTextOff">Paused text (pill)</label>
+                <input type="text" id="opt-text-off" placeholder="Paused" />
+              </div>
             </div>
           </div>
         </div>
@@ -204,6 +212,7 @@
               <div class="tabs" id="code-tabs">
                 <button type="button" class="tab is-active" data-tab="esm" data-snowies-ignore>ESM</button>
                 <button type="button" class="tab" data-tab="cdn" data-snowies-ignore>CDN</button>
+                <button type="button" class="tab" data-tab="prompt" data-snowies-ignore data-i18n="tabPrompt">AI Prompt</button>
               </div>
               <button type="button" class="copy-btn" id="copy-code-btn" data-snowies-ignore>
                 <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

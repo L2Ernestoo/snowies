@@ -335,7 +335,8 @@ body.theme-light .icon-sun {
   color: var(--muted);
 }
 
-.field select {
+.field select,
+.field input[type='text'] {
   height: 34px;
   padding: 0 10px;
   border-radius: 8px;
@@ -346,8 +347,14 @@ body.theme-light .icon-sun {
   outline: none;
 }
 
-.field select:focus {
+.field select:focus,
+.field input[type='text']:focus {
   border-color: var(--border-strong);
+}
+
+.field input[type='text']::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
 }
 
 .code-col {
@@ -423,6 +430,14 @@ pre {
   font-size: 12.5px;
   line-height: 1.6;
   overflow-x: auto;
+}
+
+pre.is-wrapped {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .docs {

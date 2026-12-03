@@ -26,6 +26,9 @@ export interface PlaygroundCopy {
   lblTogglePos: string;
   lblToggleVariant: string;
   lblToggleTheme: string;
+  lblTextOn: string;
+  lblTextOff: string;
+  tabPrompt: string;
   optContrastAuto: string;
   optContrastFalse: string;
   optContrastTrue: string;
@@ -87,6 +90,9 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     lblTogglePos: 'Posición del botón',
     lblToggleVariant: 'Estilo del botón',
     lblToggleTheme: 'Tema del botón',
+    lblTextOn: 'Texto activo (pill)',
+    lblTextOff: 'Texto pausado (pill)',
+    tabPrompt: 'AI Prompt',
     optContrastAuto: 'Automático (según fondo)',
     optContrastFalse: 'Blanco (fondos oscuros)',
     optContrastTrue: 'Azul hielo (fondos claros)',
@@ -149,6 +155,9 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     lblTogglePos: 'Toggle position',
     lblToggleVariant: 'Toggle style',
     lblToggleTheme: 'Toggle theme',
+    lblTextOn: 'Active text (pill)',
+    lblTextOff: 'Paused text (pill)',
+    tabPrompt: 'AI Prompt',
     optContrastAuto: 'Auto (matches page bg)',
     optContrastFalse: 'White (dark backgrounds)',
     optContrastTrue: 'Ice blue (light backgrounds)',

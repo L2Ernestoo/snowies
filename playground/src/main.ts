@@ -6,6 +6,12 @@ import {
   type SnowiesPreset,
   type ToggleButtonPosition,
 } from '../../src/index';
+import {
+  generateAiPrompt,
+  generateCdnSnippet,
+  generateEsmSnippet,
+  type PlaygroundState,
+} from './codegen';
 import { PLAYGROUND_COPY, type PlaygroundCopy, type PlaygroundLang } from './i18n';
 
 const LANG_STORAGE_KEY = 'snowies:playground-lang';
@@ -22,7 +28,7 @@ function detectInitialLang(): PlaygroundLang {
 
 let currentLang: PlaygroundLang = detectInitialLang();
 let currentPreset: SnowiesPreset = 'classic';
-let activeTab: 'esm' | 'cdn' = 'esm';
+let activeTab: 'esm' | 'cdn' | 'prompt' = 'esm';
 
 const snowies = createSnowies({
   preset: 'classic',
@@ -48,7 +54,10 @@ const optButtonSnowMode = el<HTMLSelectElement>('opt-button-snow-mode');
 const optTogglePos = el<HTMLSelectElement>('opt-toggle-pos');
 const optToggleVariant = el<HTMLSelectElement>('opt-toggle-variant');
 const optToggleTheme = el<HTMLSelectElement>('opt-toggle-theme');
+const optTextOn = el<HTMLInputElement>('opt-text-on');
+const optTextOff = el<HTMLInputElement>('opt-text-off');
 const codePreview = el<HTMLElement>('code-preview');
+const codePre = codePreview.parentElement as HTMLPreElement;
 const copyBtn = el<HTMLButtonElement>('copy-code-btn');
 const copyLabel = el<HTMLSpanElement>('copy-label');
 const copyInstallBtn = el<HTMLButtonElement>('copy-install-btn');
@@ -64,35 +73,7 @@ function parseContrasting(val: string): SnowContrasting {
   return 'auto';
 }
 
-function applyLanguage(lang: PlaygroundLang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-
-  try {
-    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
-  } catch {
-    // ignore
-  }
-
-  const dict = PLAYGROUND_COPY[lang];
-  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
-    const key = node.dataset.i18n as keyof PlaygroundCopy | undefined;
-    if (key && dict[key]) {
-      node.textContent = dict[key];
-    }
-  });
-
-  toggleBgBtn.setAttribute('aria-label', dict.themeAria);
-  toggleBgBtn.setAttribute('title', dict.themeAria);
-  copyLabel.textContent = dict.copy;
-  copyInstallLabel.textContent = dict.copy;
-
-  langSwitch.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.lang === lang);
-  });
-}
-
-function buildOptions(): SnowiesOptions {
+function readState(): PlaygroundState {
   const schedule =
     optSchedule.value === 'dec-jan'
       ? { from: '12-01', to: '01-06' }
@@ -127,39 +108,83 @@ function buildOptions(): SnowiesOptions {
       position: optTogglePos.value as ToggleButtonPosition,
       variant: optToggleVariant.value as 'icon' | 'pill',
       theme: optToggleTheme.value as 'minimal' | 'dark' | 'light' | 'festive',
-      persist: false,
+      textOn: optTextOn.value,
+      textOff: optTextOff.value,
     },
     schedule,
   };
 }
 
-function renderCode(opts: SnowiesOptions) {
+function toRuntimeOptions(state: PlaygroundState): SnowiesOptions {
+  return {
+    preset: state.preset,
+    snow: state.snow,
+    lights: state.lights,
+    buttonBurst: state.buttonBurst,
+    buttonSnow: state.buttonSnow,
+    toggleButton: {
+      enabled: state.toggleButton.enabled,
+      position: state.toggleButton.position,
+      variant: state.toggleButton.variant,
+      theme: state.toggleButton.theme,
+      ...(state.toggleButton.textOn.trim() ? { textOn: state.toggleButton.textOn.trim() } : {}),
+      ...(state.toggleButton.textOff.trim() ? { textOff: state.toggleButton.textOff.trim() } : {}),
+      persist: false,
+    },
+    schedule: state.schedule,
+  };
+}
+
+function renderCode(state: PlaygroundState) {
+  codePre.classList.toggle('is-wrapped', activeTab === 'prompt');
+
   if (activeTab === 'cdn') {
-    const attrs = [`data-preset="${opts.preset ?? 'classic'}"`];
-    if (!optSnow.checked) attrs.push('data-snow="false"');
-    if (!optMouseWind.checked) attrs.push('data-mouse-wind="false"');
-    if (!optLights.checked) attrs.push('data-lights="false"');
-    if (optLightsAnim.value !== 'twinkle') attrs.push(`data-lights-animation="${optLightsAnim.value}"`);
-    if (!optBurst.checked) attrs.push('data-burst="false"');
-    if (!optButtonSnow.checked) attrs.push('data-button-snow="false"');
-    if (!optToggle.checked) attrs.push('data-toggle="false"');
-    if (optTogglePos.value !== 'bottom-right') {
-      attrs.push(`data-toggle-position="${optTogglePos.value}"`);
-    }
-    if (opts.schedule && typeof opts.schedule === 'object') {
-      attrs.push(`data-from="${opts.schedule.from}"`, `data-to="${opts.schedule.to}"`);
-    }
-    codePreview.textContent = `<script\n  src="https://unpkg.com/snowies"\n  ${attrs.join('\n  ')}\n  defer\n></script>`;
+    codePreview.textContent = generateCdnSnippet(state);
     return;
   }
 
-  codePreview.textContent = `import { createSnowies } from 'snowies';\n\ncreateSnowies(${JSON.stringify(opts, null, 2)});`;
+  if (activeTab === 'prompt') {
+    codePreview.textContent = generateAiPrompt(state, currentLang);
+    return;
+  }
+
+  codePreview.textContent = generateEsmSnippet(state);
+}
+
+function applyLanguage(lang: PlaygroundLang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  try {
+    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {
+    // ignore
+  }
+
+  const dict = PLAYGROUND_COPY[lang];
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
+    const key = node.dataset.i18n as keyof PlaygroundCopy | undefined;
+    if (key && dict[key]) {
+      node.textContent = dict[key];
+    }
+  });
+
+  toggleBgBtn.setAttribute('aria-label', dict.themeAria);
+  toggleBgBtn.setAttribute('title', dict.themeAria);
+  copyLabel.textContent = dict.copy;
+  copyInstallLabel.textContent = dict.copy;
+
+  langSwitch.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.lang === lang);
+  });
+
+  renderCode(readState());
 }
 
 function syncFromControls() {
-  const opts = buildOptions();
-  snowies.update(opts);
-  renderCode(opts);
+  const state = readState();
+  snowies.update(toRuntimeOptions(state));
+  renderCode(state);
 }
 
 function syncControlsFromState() {
@@ -206,16 +231,16 @@ presetContainer.addEventListener('click', (event) => {
 
   snowies.update({ preset: currentPreset, toggleButton: { persist: false } });
   syncControlsFromState();
-  renderCode(buildOptions());
+  renderCode(readState());
 });
 
 codeTabs.addEventListener('click', (event) => {
   const tab = (event.target as Element).closest<HTMLButtonElement>('[data-tab]');
   if (!tab) return;
-  activeTab = tab.dataset.tab as 'esm' | 'cdn';
+  activeTab = tab.dataset.tab as 'esm' | 'cdn' | 'prompt';
   codeTabs.querySelectorAll('.tab').forEach((t) => t.classList.remove('is-active'));
   tab.classList.add('is-active');
-  renderCode(buildOptions());
+  renderCode(readState());
 });
 
 [
@@ -237,6 +262,8 @@ codeTabs.addEventListener('click', (event) => {
   optToggleVariant,
   optToggleTheme,
 ].forEach((input) => input.addEventListener('change', syncFromControls));
+
+[optTextOn, optTextOff].forEach((input) => input.addEventListener('input', syncFromControls));
 
 toggleBgBtn.addEventListener('click', () => {
   const isLight = document.body.classList.toggle('theme-light');
@@ -272,4 +299,3 @@ copyInstallBtn.addEventListener('click', async () => {
 });
 
 applyLanguage(currentLang);
-renderCode(buildOptions());
