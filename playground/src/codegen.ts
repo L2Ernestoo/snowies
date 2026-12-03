@@ -150,8 +150,14 @@ export function buildMinimalOptions(state: PlaygroundState): Record<string, unkn
     position: state.toggleButton.position,
     variant: state.toggleButton.variant,
     theme: state.toggleButton.theme,
-    textOn: state.toggleButton.textOn.trim() || defaults.toggleButton.textOn,
-    textOff: state.toggleButton.textOff.trim() || defaults.toggleButton.textOff,
+    textOn:
+      state.toggleButton.variant === 'pill'
+        ? state.toggleButton.textOn.trim().slice(0, 20) || defaults.toggleButton.textOn
+        : defaults.toggleButton.textOn,
+    textOff:
+      state.toggleButton.variant === 'pill'
+        ? state.toggleButton.textOff.trim().slice(0, 20) || defaults.toggleButton.textOff
+        : defaults.toggleButton.textOff,
   };
   const toggleDiff = diffModule(toggleCleaned, defaults.toggleButton);
   if (toggleDiff !== undefined) out.toggleButton = toggleDiff;
@@ -203,13 +209,15 @@ export function generateCdnSnippet(state: PlaygroundState): string {
     if (state.toggleButton.position !== defaults.toggleButton.position) {
       attrs.push(`data-toggle-position="${state.toggleButton.position}"`);
     }
-    const textOn = state.toggleButton.textOn.trim();
-    const textOff = state.toggleButton.textOff.trim();
-    if (textOn && textOn !== defaults.toggleButton.textOn) {
-      attrs.push(`data-text-on="${textOn.replace(/"/g, '&quot;')}"`);
-    }
-    if (textOff && textOff !== defaults.toggleButton.textOff) {
-      attrs.push(`data-text-off="${textOff.replace(/"/g, '&quot;')}"`);
+    if (state.toggleButton.variant === 'pill') {
+      const textOn = state.toggleButton.textOn.trim().slice(0, 20);
+      const textOff = state.toggleButton.textOff.trim().slice(0, 20);
+      if (textOn && textOn !== defaults.toggleButton.textOn) {
+        attrs.push(`data-text-on="${textOn.replace(/"/g, '&quot;')}"`);
+      }
+      if (textOff && textOff !== defaults.toggleButton.textOff) {
+        attrs.push(`data-text-off="${textOff.replace(/"/g, '&quot;')}"`);
+      }
     }
   }
   if (state.schedule) {

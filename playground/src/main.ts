@@ -12,9 +12,11 @@ import {
   generateEsmSnippet,
   type PlaygroundState,
 } from './codegen';
+import { highlightCode } from './highlight';
 import { PLAYGROUND_COPY, type PlaygroundCopy, type PlaygroundLang } from './i18n';
 
 const LANG_STORAGE_KEY = 'snowies:playground-lang';
+const MAX_LABEL_LEN = 20;
 
 function detectInitialLang(): PlaygroundLang {
   try {
@@ -29,6 +31,7 @@ function detectInitialLang(): PlaygroundLang {
 let currentLang: PlaygroundLang = detectInitialLang();
 let currentPreset: SnowiesPreset = 'classic';
 let activeTab: 'esm' | 'cdn' | 'prompt' = 'esm';
+let rawOutput = '';
 
 const snowies = createSnowies({
   preset: 'classic',
@@ -56,6 +59,13 @@ const optToggleVariant = el<HTMLSelectElement>('opt-toggle-variant');
 const optToggleTheme = el<HTMLSelectElement>('opt-toggle-theme');
 const optTextOn = el<HTMLInputElement>('opt-text-on');
 const optTextOff = el<HTMLInputElement>('opt-text-off');
+const countTextOn = el<HTMLSpanElement>('count-text-on');
+const countTextOff = el<HTMLSpanElement>('count-text-off');
+const pillTextFields = el<HTMLDivElement>('pill-text-fields');
+const secSnow = el<HTMLDivElement>('sec-snow');
+const secLights = el<HTMLDivElement>('sec-lights');
+const secButtons = el<HTMLDivElement>('sec-buttons');
+const secToggle = el<HTMLDivElement>('sec-toggle');
 const codePreview = el<HTMLElement>('code-preview');
 const codePre = codePreview.parentElement as HTMLPreElement;
 const copyBtn = el<HTMLButtonElement>('copy-code-btn');
@@ -108,14 +118,17 @@ function readState(): PlaygroundState {
       position: optTogglePos.value as ToggleButtonPosition,
       variant: optToggleVariant.value as 'icon' | 'pill',
       theme: optToggleTheme.value as 'minimal' | 'dark' | 'light' | 'festive',
-      textOn: optTextOn.value,
-      textOff: optTextOff.value,
+      textOn: optTextOn.value.slice(0, MAX_LABEL_LEN),
+      textOff: optTextOff.value.slice(0, MAX_LABEL_LEN),
     },
     schedule,
   };
 }
 
 function toRuntimeOptions(state: PlaygroundState): SnowiesOptions {
+  const textOn = state.toggleButton.textOn.trim();
+  const textOff = state.toggleButton.textOff.trim();
+
   return {
     preset: state.preset,
     snow: state.snow,
@@ -127,28 +140,42 @@ function toRuntimeOptions(state: PlaygroundState): SnowiesOptions {
       position: state.toggleButton.position,
       variant: state.toggleButton.variant,
       theme: state.toggleButton.theme,
-      ...(state.toggleButton.textOn.trim() ? { textOn: state.toggleButton.textOn.trim() } : {}),
-      ...(state.toggleButton.textOff.trim() ? { textOff: state.toggleButton.textOff.trim() } : {}),
+      ...(textOn ? { textOn } : {}),
+      ...(textOff ? { textOff } : {}),
       persist: false,
     },
     schedule: state.schedule,
   };
 }
 
+function syncUiVisibility(state: PlaygroundState) {
+  secSnow.classList.toggle('is-disabled', !state.snow.enabled);
+  secLights.classList.toggle('is-disabled', !state.lights.enabled);
+  secButtons.classList.toggle('is-disabled', !state.buttonSnow.enabled);
+  secToggle.classList.toggle('is-disabled', !state.toggleButton.enabled);
+
+  pillTextFields.hidden = state.toggleButton.variant !== 'pill';
+  countTextOn.textContent = `${optTextOn.value.length}/${MAX_LABEL_LEN}`;
+  countTextOff.textContent = `${optTextOff.value.length}/${MAX_LABEL_LEN}`;
+}
+
 function renderCode(state: PlaygroundState) {
   codePre.classList.toggle('is-wrapped', activeTab === 'prompt');
 
   if (activeTab === 'cdn') {
-    codePreview.textContent = generateCdnSnippet(state);
+    rawOutput = generateCdnSnippet(state);
+    codePreview.innerHTML = highlightCode(rawOutput, 'cdn');
     return;
   }
 
   if (activeTab === 'prompt') {
-    codePreview.textContent = generateAiPrompt(state, currentLang);
+    rawOutput = generateAiPrompt(state, currentLang);
+    codePreview.textContent = rawOutput;
     return;
   }
 
-  codePreview.textContent = generateEsmSnippet(state);
+  rawOutput = generateEsmSnippet(state);
+  codePreview.innerHTML = highlightCode(rawOutput, 'esm');
 }
 
 function applyLanguage(lang: PlaygroundLang) {
@@ -178,11 +205,14 @@ function applyLanguage(lang: PlaygroundLang) {
     btn.classList.toggle('is-active', btn.dataset.lang === lang);
   });
 
-  renderCode(readState());
+  const state = readState();
+  syncUiVisibility(state);
+  renderCode(state);
 }
 
 function syncFromControls() {
   const state = readState();
+  syncUiVisibility(state);
   snowies.update(toRuntimeOptions(state));
   renderCode(state);
 }
@@ -231,7 +261,9 @@ presetContainer.addEventListener('click', (event) => {
 
   snowies.update({ preset: currentPreset, toggleButton: { persist: false } });
   syncControlsFromState();
-  renderCode(readState());
+  const state = readState();
+  syncUiVisibility(state);
+  renderCode(state);
 });
 
 codeTabs.addEventListener('click', (event) => {
@@ -275,7 +307,7 @@ toggleBgBtn.addEventListener('click', () => {
 copyBtn.addEventListener('click', async () => {
   const dict = PLAYGROUND_COPY[currentLang];
   try {
-    await navigator.clipboard.writeText(codePreview.textContent ?? '');
+    await navigator.clipboard.writeText(rawOutput);
     copyLabel.textContent = dict.copied;
     setTimeout(() => {
       copyLabel.textContent = PLAYGROUND_COPY[currentLang].copy;
