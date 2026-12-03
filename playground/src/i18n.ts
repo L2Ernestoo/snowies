@@ -20,6 +20,7 @@ export interface PlaygroundCopy {
   modSnow: string;
   modMouseWind: string;
   modLights: string;
+  modLightsInteractive: string;
   modBurst: string;
   modButtonSnow: string;
   modToggle: string;
@@ -92,6 +93,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modSnow: 'Nieve (Canvas 2D)',
     modMouseWind: 'Brisa reactiva al cursor',
     modLights: 'Luces fijas arriba',
+    modLightsInteractive: 'Brillo de luces al pasar el cursor',
     modBurst: 'Snow burst al hacer clic',
     modButtonSnow: 'Nieve encima de botones',
     modToggle: 'Botón flotante ON/OFF',
@@ -165,6 +167,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modSnow: 'Snowfall (Canvas 2D)',
     modMouseWind: 'Interactive pointer breeze',
     modLights: 'Fixed top lights',
+    modLightsInteractive: 'Interactive lights hover glow',
     modBurst: 'Click snow burst',
     modButtonSnow: 'Snow on top of buttons',
     modToggle: 'Floating ON/OFF toggle',

@@ -42,6 +42,8 @@ const BACKDROP_STYLES: Record<LightsOptions['backdrop'], string> = {
 };
 
 const LIGHTS_HEIGHT = 42;
+const INTERACTIVE_TARGET_SELECTOR =
+  'a, button, input, select, textarea, label, summary, [role="button"], [role="link"], [contenteditable="true"]';
 
 export function createLights(options: LightsOptions): LightsModule {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -50,7 +52,9 @@ export function createLights(options: LightsOptions): LightsModule {
 
   const host = document.createElement('div');
   host.setAttribute('data-snowies-lights', '');
+  host.setAttribute('aria-hidden', 'true');
 
+  // Always click-through so fixed/sticky navbars underneath remain 100% clickable
   if (options.position === 'fixed') {
     Object.assign(host.style, {
       position: 'fixed',
@@ -58,7 +62,7 @@ export function createLights(options: LightsOptions): LightsModule {
       left: '0',
       right: '0',
       zIndex: String(options.zIndex),
-      pointerEvents: options.interactive ? 'auto' : 'none',
+      pointerEvents: 'none',
     });
   } else if (options.position === 'sticky') {
     Object.assign(host.style, {
@@ -67,14 +71,14 @@ export function createLights(options: LightsOptions): LightsModule {
       left: '0',
       right: '0',
       zIndex: String(options.zIndex),
-      pointerEvents: options.interactive ? 'auto' : 'none',
+      pointerEvents: 'none',
     });
   } else {
     Object.assign(host.style, {
       position: 'relative',
       width: '100%',
       zIndex: String(options.zIndex),
-      pointerEvents: options.interactive ? 'auto' : 'none',
+      pointerEvents: 'none',
     });
   }
 
@@ -108,7 +112,7 @@ export function createLights(options: LightsOptions): LightsModule {
 
   const style = document.createElement('style');
   style.textContent = `
-    :host { display: block; line-height: 0; }
+    :host { display: block; line-height: 0; pointer-events: none; }
     .strip {
       position: relative;
       isolation: isolate;
@@ -124,13 +128,8 @@ export function createLights(options: LightsOptions): LightsModule {
       overflow-x: clip;
       overflow-y: visible;
       background: ${bg};
-      cursor: ${options.interactive ? 'pointer' : 'default'};
-      -webkit-tap-highlight-color: transparent;
+      pointer-events: none;
       user-select: none;
-    }
-    .strip:focus-visible {
-      outline: 2px solid #ffe5a5;
-      outline-offset: -3px;
     }
     .wire {
       position: absolute;
@@ -243,15 +242,11 @@ export function createLights(options: LightsOptions): LightsModule {
     }
   `;
 
-  const strip = document.createElement(options.interactive ? 'button' : 'div');
+  const strip = document.createElement('div');
   strip.className = 'strip';
   strip.setAttribute('data-animation', animMode);
-  if (options.interactive) {
-    strip.setAttribute('type', 'button');
-    strip.setAttribute('aria-label', options.ariaLabel || 'Illuminate Christmas lights');
-  } else {
-    strip.setAttribute('aria-hidden', 'true');
-  }
+  strip.setAttribute('data-interactive', options.interactive ? 'true' : 'false');
+  strip.setAttribute('aria-hidden', 'true');
 
   strip.innerHTML = `
     <svg class="wire" viewBox="0 0 1240 10" preserveAspectRatio="none" focusable="false" aria-hidden="true">
@@ -287,6 +282,7 @@ export function createLights(options: LightsOptions): LightsModule {
   let hoveredIndex: number | null = null;
 
   const updateNear = (idx: number | null) => {
+    if (hoveredIndex === idx) return;
     hoveredIndex = idx;
     for (let i = 0; i < lamps.length; i++) {
       const near = hoveredIndex !== null && Math.abs(hoveredIndex - i) <= 1;
@@ -304,19 +300,52 @@ export function createLights(options: LightsOptions): LightsModule {
 
   const cleanups: Array<() => void> = [];
   if (options.interactive) {
-    lamps.forEach((lamp, i) => {
-      const onEnter = () => updateNear(i);
-      lamp.addEventListener('pointerenter', onEnter);
-      cleanups.push(() => lamp.removeEventListener('pointerenter', onEnter));
-    });
+    const onPointerMove = (event: PointerEvent) => {
+      const rect = strip.getBoundingClientRect();
+      if (
+        event.clientY >= rect.top - 4 &&
+        event.clientY <= rect.bottom + 8 &&
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        rect.width > 0
+      ) {
+        const visibleCount =
+          window.innerWidth <= 640 ? Math.min(bulbCount, mobileCutoff) : bulbCount;
+        const ratio = (event.clientX - rect.left) / rect.width;
+        const idx = Math.max(0, Math.min(visibleCount - 1, Math.floor(ratio * visibleCount)));
+        updateNear(idx);
+      } else if (hoveredIndex !== null) {
+        updateNear(null);
+      }
+    };
+
     const onLeave = () => updateNear(null);
-    strip.addEventListener('pointerleave', onLeave);
-    strip.addEventListener('blur', onLeave);
-    strip.addEventListener('click', handleCelebrate);
+
+    const onDocClick = (event: MouseEvent) => {
+      const rect = strip.getBoundingClientRect();
+      if (
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom ||
+        event.clientX < rect.left ||
+        event.clientX > rect.right
+      ) {
+        return;
+      }
+      // Never compete with actual interactive UI elements underneath the lights
+      if (event.target instanceof Element && event.target.closest(INTERACTIVE_TARGET_SELECTOR)) {
+        return;
+      }
+      handleCelebrate();
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave, { passive: true });
+    document.addEventListener('click', onDocClick, { passive: true });
+
     cleanups.push(() => {
-      strip.removeEventListener('pointerleave', onLeave);
-      strip.removeEventListener('blur', onLeave);
-      strip.removeEventListener('click', handleCelebrate);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('click', onDocClick);
     });
   }
 

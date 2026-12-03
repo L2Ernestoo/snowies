@@ -21,6 +21,7 @@ export interface PlaygroundState {
     palette: 'classic' | 'warm' | 'ice';
     animation: LightsAnimation;
     backdrop: 'pine' | 'transparent' | 'dark';
+    interactive: boolean;
   };
   buttonBurst: {
     enabled: boolean;
@@ -195,6 +196,9 @@ export function generateCdnSnippet(state: PlaygroundState): string {
   }
   if (state.lights.enabled && state.lights.animation !== defaults.lights.animation) {
     attrs.push(`data-lights-animation="${state.lights.animation}"`);
+  }
+  if (state.lights.enabled && state.lights.interactive !== defaults.lights.interactive) {
+    attrs.push(`data-lights-interactive="${state.lights.interactive}"`);
   }
   if (state.buttonBurst.enabled !== defaults.buttonBurst.enabled) {
     attrs.push(`data-burst="${state.buttonBurst.enabled}"`);

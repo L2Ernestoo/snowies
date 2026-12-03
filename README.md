@@ -7,7 +7,7 @@ Live playground: https://l2ernestoo.github.io/snowies/
 ## Features
 
 - **Canvas 2D Snowfall**: 3 depth layers, pre-rendered sprites, automatic pause on hidden tabs (`visibilitychange`), interactive pointer breeze (`mouseWind`), and automatic light/dark background detection (`contrasting: 'auto'`).
-- **Animated Fixed Top Lights**: SVG wire, filament bulbs with halos, neighbor hover glow, click celebration burst, and 3 animation modes (`twinkle`, `wave`, `steady`) isolated in Shadow DOM.
+- **Animated Fixed Top Lights**: SVG wire, filament bulbs with halos, 3 animation modes (`twinkle`, `wave`, `steady`), always **click-through (`pointer-events: none`)** so fixed/sticky navbars underneath remain 100% clickable, with optional passive pointer hover glow (`lights.interactive: true | false`).
 - **Button Snow Burst**: Radial snow + SVG crystal burst on button clicks via event delegation.
 - **Button Snow (`buttonSnow`)**: Independent decorative organic snow resting on top of buttons with 2 styles (`subtle` and `fluffy`) and 2 modes (`manual` via `data-snowies-snow` by default, or `all` with `data-snowies-ignore` opt-out).
 - **Discreet & Customizable Floating Toggle**: Shadow DOM button (`variant: 'icon' | 'pill'`, `position`, `size`, `theme`, custom SVG `icon`, custom labels, `style` overrides, and `localStorage` persistence).
@@ -28,7 +28,7 @@ import { createSnowies } from 'snowies';
 const snowies = createSnowies({
   preset: 'classic',
   snow: { contrasting: 'auto', mouseWind: true },
-  lights: { animation: 'wave' },
+  lights: { animation: 'wave', interactive: true },
   buttonSnow: { enabled: true, mode: 'manual', style: 'subtle' },
   toggleButton: {
     position: 'bottom-right',

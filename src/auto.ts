@@ -49,9 +49,15 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
 
   const lights = parseBoolAttr(el.getAttribute('data-lights'));
   const lightsAnim = el.getAttribute('data-lights-animation');
-  if (lights !== undefined || (lightsAnim && VALID_ANIMATIONS.has(lightsAnim))) {
+  const lightsInteractive = parseBoolAttr(el.getAttribute('data-lights-interactive'));
+  if (
+    lights !== undefined ||
+    lightsInteractive !== undefined ||
+    (lightsAnim && VALID_ANIMATIONS.has(lightsAnim))
+  ) {
     options.lights = {
       ...(lights !== undefined ? { enabled: lights } : {}),
+      ...(lightsInteractive !== undefined ? { interactive: lightsInteractive } : {}),
       ...(lightsAnim && VALID_ANIMATIONS.has(lightsAnim)
         ? { animation: lightsAnim as LightsAnimation }
         : {}),

@@ -141,20 +141,28 @@ describe('createSnowies', () => {
       },
     });
 
-    const lightsHost = document.querySelector('[data-snowies-lights]');
+    const lightsHost = document.querySelector<HTMLElement>('[data-snowies-lights]');
+    expect(lightsHost?.style.pointerEvents).toBe('none');
     expect(lightsHost?.shadowRoot?.querySelector('.strip')?.getAttribute('data-animation')).toBe(
       'wave',
+    );
+    expect(lightsHost?.shadowRoot?.querySelector('.strip')?.getAttribute('data-interactive')).toBe(
+      'true',
     );
 
     const toggleHost = document.querySelector<HTMLElement>('[data-snowies-toggle]');
     expect(toggleHost?.style.left).toBe('16px');
     expect(toggleHost?.shadowRoot?.textContent).toContain('Navidad');
 
-    controller.update({ lights: { animation: 'steady' }, toggleButton: { persist: false } });
+    controller.update({
+      lights: { animation: 'steady', interactive: false },
+      toggleButton: { persist: false },
+    });
     const steadyStrip = document
       .querySelector('[data-snowies-lights]')
       ?.shadowRoot?.querySelector('.strip');
     expect(steadyStrip?.getAttribute('data-animation')).toBe('steady');
+    expect(steadyStrip?.getAttribute('data-interactive')).toBe('false');
 
     controller.destroy();
   });

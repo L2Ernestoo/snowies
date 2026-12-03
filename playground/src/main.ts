@@ -43,6 +43,7 @@ const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as
 const optSnow = el<HTMLInputElement>('opt-snow');
 const optMouseWind = el<HTMLInputElement>('opt-mouse-wind');
 const optLights = el<HTMLInputElement>('opt-lights');
+const optLightsInteractive = el<HTMLInputElement>('opt-lights-interactive');
 const optBurst = el<HTMLInputElement>('opt-burst');
 const optButtonSnow = el<HTMLInputElement>('opt-button-snow');
 const optToggle = el<HTMLInputElement>('opt-toggle');
@@ -104,6 +105,7 @@ function readState(): PlaygroundState {
       palette: optPalette.value as 'classic' | 'warm' | 'ice',
       animation: optLightsAnim.value as LightsAnimation,
       backdrop: optBackdrop.value as 'pine' | 'transparent' | 'dark',
+      interactive: optLightsInteractive.checked,
     },
     buttonBurst: {
       enabled: optBurst.checked,
@@ -224,6 +226,7 @@ function syncControlsFromState() {
   optContrasting.value = String(config.snow.contrasting);
   optDensity.value = String(config.snow.density);
   optLights.checked = config.lights.enabled;
+  optLightsInteractive.checked = config.lights.interactive;
   optPalette.value = typeof config.lights.palette === 'string' ? config.lights.palette : 'classic';
   optLightsAnim.value = config.lights.animation;
   optBackdrop.value = config.lights.backdrop;
@@ -279,6 +282,7 @@ codeTabs.addEventListener('click', (event) => {
   optSnow,
   optMouseWind,
   optLights,
+  optLightsInteractive,
   optBurst,
   optButtonSnow,
   optToggle,
