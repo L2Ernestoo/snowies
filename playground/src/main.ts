@@ -51,6 +51,8 @@ const optToggleTheme = el<HTMLSelectElement>('opt-toggle-theme');
 const codePreview = el<HTMLElement>('code-preview');
 const copyBtn = el<HTMLButtonElement>('copy-code-btn');
 const copyLabel = el<HTMLSpanElement>('copy-label');
+const copyInstallBtn = el<HTMLButtonElement>('copy-install-btn');
+const copyInstallLabel = el<HTMLSpanElement>('copy-install-label');
 const toggleBgBtn = el<HTMLButtonElement>('toggle-bg-btn');
 const presetContainer = el<HTMLDivElement>('preset-buttons');
 const codeTabs = el<HTMLDivElement>('code-tabs');
@@ -83,6 +85,7 @@ function applyLanguage(lang: PlaygroundLang) {
   toggleBgBtn.setAttribute('aria-label', dict.themeAria);
   toggleBgBtn.setAttribute('title', dict.themeAria);
   copyLabel.textContent = dict.copy;
+  copyInstallLabel.textContent = dict.copy;
 
   langSwitch.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.lang === lang);
@@ -252,6 +255,19 @@ copyBtn.addEventListener('click', async () => {
     }, 1500);
   } catch {
     copyLabel.textContent = dict.copyError;
+  }
+});
+
+copyInstallBtn.addEventListener('click', async () => {
+  const dict = PLAYGROUND_COPY[currentLang];
+  try {
+    await navigator.clipboard.writeText('npm install snowies');
+    copyInstallLabel.textContent = dict.copied;
+    setTimeout(() => {
+      copyInstallLabel.textContent = PLAYGROUND_COPY[currentLang].copy;
+    }, 1500);
+  } catch {
+    copyInstallLabel.textContent = dict.copyError;
   }
 });
 

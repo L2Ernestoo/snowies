@@ -121,7 +121,8 @@ export function createLights(options: LightsOptions): LightsModule {
       margin: 0;
       border: 0;
       box-sizing: border-box;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       background: ${bg};
       cursor: ${options.interactive ? 'pointer' : 'default'};
       -webkit-tap-highlight-color: transparent;
@@ -191,12 +192,12 @@ export function createLights(options: LightsOptions): LightsModule {
     .halo {
       position: absolute;
       z-index: 0;
-      top: 2px;
+      top: -2px;
       left: 50%;
-      width: 50px;
-      height: 44px;
+      width: 58px;
+      height: 58px;
       transform: translateX(-50%);
-      background: radial-gradient(ellipse, var(--bulb-color), transparent 70%);
+      background: radial-gradient(ellipse at 50% 44%, var(--bulb-color) 0%, transparent 66%);
       opacity: 0.2;
       pointer-events: none;
       will-change: opacity;

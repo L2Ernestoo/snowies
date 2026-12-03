@@ -48,6 +48,15 @@ export interface PlaygroundCopy {
   copy: string;
   copied: string;
   copyError: string;
+  docsHeading: string;
+  docsInstallTitle: string;
+  docsInstallDesc: string;
+  docsButtonsTitle: string;
+  docsButtonsDesc: string;
+  docsPersistTitle: string;
+  docsPersistDesc: string;
+  docsApiTitle: string;
+  docsApiDesc: string;
 }
 
 export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
@@ -100,6 +109,18 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     copy: 'Copiar',
     copied: 'Copiado',
     copyError: 'Error',
+    docsHeading: 'Guía rápida',
+    docsInstallTitle: '1. Instalación',
+    docsInstallDesc: 'Instala el paquete desde npm o cárgalo directo vía CDN sin bundler.',
+    docsButtonsTitle: '2. Nieve en botones',
+    docsButtonsDesc:
+      'Por defecto es manual: agrega data-snowies-snow a tus botones principales. Si activas mode: "all", usa data-snowies-ignore para excluir botones pequeños.',
+    docsPersistTitle: '3. Persistencia y fechas',
+    docsPersistDesc:
+      'El botón ON/OFF guarda la preferencia del visitante en localStorage (snowies:enabled) automáticamente. Puedes desactivarlo con persist: false o limitar fechas con schedule.',
+    docsApiTitle: '4. Textos y API',
+    docsApiDesc:
+      'Personaliza cualquier etiqueta en tu idioma desde toggleButton y controla la instancia en tiempo real con toggle(), update() o destroy().',
   },
   en: {
     title: 'Lightweight Christmas effects for any website.',
@@ -150,5 +171,17 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     copy: 'Copy',
     copied: 'Copied',
     copyError: 'Error',
+    docsHeading: 'Quick Guide',
+    docsInstallTitle: '1. Install',
+    docsInstallDesc: 'Install via npm or load directly from a CDN with zero build step.',
+    docsButtonsTitle: '2. Button snow',
+    docsButtonsDesc:
+      'Manual by default: add data-snowies-snow to your primary buttons. When using mode: "all", add data-snowies-ignore to exclude utility or icon buttons.',
+    docsPersistTitle: '3. Persistence & schedule',
+    docsPersistDesc:
+      'The ON/OFF toggle automatically saves the visitor preference in localStorage (snowies:enabled). Disable it with persist: false or restrict active dates with schedule.',
+    docsApiTitle: '4. Custom labels & API',
+    docsApiDesc:
+      'Override any built-in label in your own language via toggleButton and control the instance programmatically with toggle(), update(), or destroy().',
   },
 };

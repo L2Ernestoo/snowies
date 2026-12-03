@@ -15,7 +15,7 @@
             <path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>
           </svg>
           <span class="brand-name">snowies</span>
-          <span class="version">v0.4.0</span>
+          <span class="version">v0.4.1</span>
         </div>
 
         <div class="topbar-actions">
@@ -215,6 +215,55 @@
             </div>
             <pre><code id="code-preview"></code></pre>
           </div>
+        </div>
+      </section>
+
+      <section class="docs">
+        <div class="docs-header">
+          <h2 data-i18n="docsHeading">Quick Guide</h2>
+        </div>
+
+        <div class="docs-grid">
+          <article class="card doc-card">
+            <h3 data-i18n="docsInstallTitle">1. Install</h3>
+            <p data-i18n="docsInstallDesc">Install via npm or load directly from a CDN with zero build step.</p>
+            <div class="cmd-row">
+              <code>npm install snowies</code>
+              <button type="button" class="copy-btn" id="copy-install-btn" data-snowies-ignore>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copy-install-label">Copy</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card doc-card">
+            <h3 data-i18n="docsButtonsTitle">2. Button snow</h3>
+            <p data-i18n="docsButtonsDesc">Manual by default: add data-snowies-snow to your primary buttons. When using mode: "all", add data-snowies-ignore to exclude utility or icon buttons.</p>
+            <pre class="doc-code"><code>&lt;button data-snowies-snow&gt;Book now&lt;/button&gt;
+&lt;button data-snowies-ignore&gt;Close&lt;/button&gt;</code></pre>
+          </article>
+
+          <article class="card doc-card">
+            <h3 data-i18n="docsPersistTitle">3. Persistence &amp; schedule</h3>
+            <p data-i18n="docsPersistDesc">The ON/OFF toggle automatically saves the visitor preference in localStorage (snowies:enabled). Disable it with persist: false or restrict active dates with schedule.</p>
+            <pre class="doc-code"><code>createSnowies({
+  schedule: { from: '12-01', to: '01-06' },
+  toggleButton: { persist: true, storageKey: 'snowies:enabled' }
+});</code></pre>
+          </article>
+
+          <article class="card doc-card">
+            <h3 data-i18n="docsApiTitle">4. Custom labels &amp; API</h3>
+            <p data-i18n="docsApiDesc">Override any built-in label in your own language via toggleButton and control the instance programmatically with toggle(), update(), or destroy().</p>
+            <pre class="doc-code"><code>const snow = createSnowies({
+  toggleButton: { textOn: 'Navidad', textOff: 'Pausado' }
+});
+snow.toggle();
+snow.destroy();</code></pre>
+          </article>
         </div>
       </section>
     </div>
