@@ -71,6 +71,10 @@ npm run test      # Run unit tests
 npm run build     # Build dist/ (ESM, CJS, .d.ts, and CDN global)
 ```
 
+## Support
+
+If `snowies` saved you time or brought holiday joy to your project, you can support its maintenance via [GitHub Sponsors](https://github.com/sponsors/L2Ernestoo).
+
 ## License
 
 MIT

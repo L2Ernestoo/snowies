@@ -70,6 +70,7 @@ export interface PlaygroundCopy {
   docsPersistDesc: string;
   docsApiTitle: string;
   docsApiDesc: string;
+  sponsor: string;
 }
 
 export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
@@ -148,6 +149,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     docsApiTitle: '4. Textos y API',
     docsApiDesc:
       'Cambia cualquier etiqueta a tu idioma desde toggleButton y controla el ciclo de vida con toggle(), update() o destroy().',
+    sponsor: 'Patrocinar',
   },
   en: {
     title: 'Lightweight Christmas effects for any website.',
@@ -224,5 +226,6 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     docsApiTitle: '4. Custom labels & API',
     docsApiDesc:
       'Override any built-in label in your language via toggleButton and control the lifecycle with toggle(), update(), or destroy().',
+    sponsor: 'Sponsor',
   },
 };

@@ -734,10 +734,14 @@ pre.is-wrapped {
 
 .footer-links {
   display: inline-flex;
+  align-items: center;
   gap: 16px;
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.15s ease;
@@ -745,4 +749,9 @@ pre.is-wrapped {
 
 .footer-links a:hover {
   color: var(--text);
+}
+
+.sponsor-link svg {
+  width: 13px;
+  height: 13px;
 }

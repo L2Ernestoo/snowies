@@ -13,6 +13,10 @@
   "bugs": {
     "url": "https://github.com/L2Ernestoo/snowies/issues"
   },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/L2Ernestoo"
+  },
   "keywords": [
     "christmas",
     "snow",
