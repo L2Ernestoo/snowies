@@ -12,7 +12,43 @@ import type {
 import { resolveConfig } from './utils/config';
 import { prefersReducedMotion, subscribeReducedMotion } from './utils/motion';
 import { isWithinSchedule } from './utils/schedule';
-import { readPersistedEnabled, writePersistedEnabled } from './utils/storage';
+import {
+  readPersistedEnabled,
+  readPersistedPrefs,
+  writePersistedEnabled,
+  writePersistedPrefs,
+  type UserPreferences,
+} from './utils/storage';
+
+function applyUserPrefs(
+  base: ResolvedSnowiesConfig,
+  prefs: UserPreferences | null,
+): ResolvedSnowiesConfig {
+  if (!prefs) return base;
+  return {
+    ...base,
+    snow: {
+      ...base.snow,
+      ...(prefs.snowEnabled !== undefined ? { enabled: prefs.snowEnabled } : {}),
+      ...(prefs.snowDensity !== undefined ? { density: prefs.snowDensity } : {}),
+    },
+    lights: {
+      ...base.lights,
+      ...(prefs.lightsEnabled !== undefined ? { enabled: prefs.lightsEnabled } : {}),
+      ...(prefs.lightsAnimation !== undefined ? { animation: prefs.lightsAnimation } : {}),
+      ...(prefs.lightsPalette !== undefined ? { palette: prefs.lightsPalette } : {}),
+    },
+    buttonBurst: {
+      ...base.buttonBurst,
+      ...(prefs.buttonBurstEnabled !== undefined ? { enabled: prefs.buttonBurstEnabled } : {}),
+    },
+    buttonSnow: {
+      ...base.buttonSnow,
+      ...(prefs.buttonSnowEnabled !== undefined ? { enabled: prefs.buttonSnowEnabled } : {}),
+      ...(prefs.buttonSnowStyle !== undefined ? { style: prefs.buttonSnowStyle } : {}),
+    },
+  };
+}
 
 export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
   let config: ResolvedSnowiesConfig = resolveConfig(options);
@@ -22,12 +58,18 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
   let userOverride: boolean | null = config.toggleButton.persist
     ? readPersistedEnabled(config.toggleButton.storageKey)
     : null;
+  let userPrefs: UserPreferences | null = config.toggleButton.persist
+    ? readPersistedPrefs(config.toggleButton.storageKey)
+    : null;
 
   let snowMod: SnowModule | null = null;
   let lightsMod: LightsModule | null = null;
   let burstMod: ButtonBurstModule | null = null;
   let buttonSnowMod: ButtonSnowModule | null = null;
   let toggleMod: ToggleModule | null = null;
+  let toggleKey = '';
+
+  const getEffectiveConfig = (): ResolvedSnowiesConfig => applyUserPrefs(config, userPrefs);
 
   const computeState = (): SnowiesState => {
     const inSchedule = isWithinSchedule(config.schedule);
@@ -48,7 +90,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       inSchedule,
       reducedMotion,
       userDisabled: userOverride === false,
-      config,
+      config: getEffectiveConfig(),
     };
   };
 
@@ -66,26 +108,72 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
   const destroyToggle = () => {
     toggleMod?.destroy();
     toggleMod = null;
+    toggleKey = '';
   };
 
-  const sync = (notify = true) => {
+  const patchUserPrefs = (patch: UserPreferences) => {
+    if (destroyed) return;
+    userPrefs = { ...(userPrefs ?? {}), ...patch };
+
+    // If user explicitly enabled a feature via menu while globally OFF, turn effects ON
+    const turnedSomethingOn =
+      patch.snowEnabled === true ||
+      patch.lightsEnabled === true ||
+      patch.buttonBurstEnabled === true ||
+      patch.buttonSnowEnabled === true;
+
+    if (turnedSomethingOn && !computeState().active) {
+      userOverride = true;
+      if (config.toggleButton.persist) {
+        writePersistedEnabled(config.toggleButton.storageKey, true);
+      }
+    }
+
+    if (config.toggleButton.persist) {
+      writePersistedPrefs(config.toggleButton.storageKey, userPrefs);
+    }
+    sync(true, false);
+  };
+
+  const resetUserPrefs = () => {
+    if (destroyed) return;
+    userPrefs = null;
+    userOverride = true;
+    if (config.toggleButton.persist) {
+      writePersistedPrefs(config.toggleButton.storageKey, null);
+      writePersistedEnabled(config.toggleButton.storageKey, true);
+    }
+    sync(true, false);
+  };
+
+  const sync = (notify = true, rebuildToggle = true) => {
     if (destroyed) return;
     const state = computeState();
+    const effective = state.config;
 
     destroyEffects();
     if (state.active) {
-      if (config.snow.enabled) snowMod = createSnow(config.snow);
-      if (config.lights.enabled) lightsMod = createLights(config.lights);
-      if (config.buttonBurst.enabled) burstMod = createButtonBurst(config.buttonBurst);
-      if (config.buttonSnow.enabled) buttonSnowMod = createButtonSnow(config.buttonSnow);
+      if (effective.snow.enabled) snowMod = createSnow(effective.snow);
+      if (effective.lights.enabled) lightsMod = createLights(effective.lights);
+      if (effective.buttonBurst.enabled) burstMod = createButtonBurst(effective.buttonBurst);
+      if (effective.buttonSnow.enabled) buttonSnowMod = createButtonSnow(effective.buttonSnow);
     }
 
     const shouldShowToggle = state.inSchedule && config.enabled && config.toggleButton.enabled;
-    destroyToggle();
-    if (shouldShowToggle) {
-      toggleMod = createToggleButton(config.toggleButton, state.active, () => {
-        controller.toggle();
+    const nextToggleKey = shouldShowToggle ? JSON.stringify(config.toggleButton) : '';
+
+    if (!shouldShowToggle) {
+      destroyToggle();
+    } else if (!toggleMod || (rebuildToggle && nextToggleKey !== toggleKey)) {
+      destroyToggle();
+      toggleKey = nextToggleKey;
+      toggleMod = createToggleButton(config.toggleButton, state.active, effective, {
+        onToggle: () => controller.toggle(),
+        onPatchPrefs: patchUserPrefs,
+        onResetPrefs: resetUserPrefs,
       });
+    } else {
+      toggleMod.updateState(state.active, effective);
     }
 
     if (notify && config.onChange) {
@@ -96,7 +184,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
   const unsubMotion = subscribeReducedMotion((isReduced) => {
     reducedMotion = isReduced;
     if (userOverride === null) {
-      sync(true);
+      sync(true, false);
     }
   });
 
@@ -107,7 +195,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       if (config.toggleButton.persist) {
         writePersistedEnabled(config.toggleButton.storageKey, true);
       }
-      sync(true);
+      sync(true, false);
     },
 
     disable() {
@@ -116,7 +204,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       if (config.toggleButton.persist) {
         writePersistedEnabled(config.toggleButton.storageKey, false);
       }
-      sync(true);
+      sync(true, false);
     },
 
     toggle() {
@@ -131,7 +219,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       if (burstMod) {
         burstMod.trigger(target);
       } else {
-        const temp = createButtonBurst(config.buttonBurst);
+        const temp = createButtonBurst(getEffectiveConfig().buttonBurst);
         temp.trigger(target);
         window.setTimeout(() => temp.destroy(), 1500);
       }
@@ -140,7 +228,9 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
     update(nextOptions) {
       if (destroyed) return;
       config = resolveConfig(nextOptions, config);
-      sync(true);
+      // Clear local menu overrides when the host app explicitly updates config
+      userPrefs = null;
+      sync(true, true);
     },
 
     getState() {
@@ -156,6 +246,6 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
     },
   };
 
-  sync(false);
+  sync(false, true);
   return controller;
 }

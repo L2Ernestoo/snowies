@@ -33,6 +33,7 @@ export interface PlaygroundState {
   };
   toggleButton: {
     enabled: boolean;
+    menu: boolean;
     position: ToggleButtonPosition;
     variant: 'icon' | 'pill';
     theme: 'minimal' | 'dark' | 'light' | 'festive';
@@ -148,6 +149,7 @@ export function buildMinimalOptions(state: PlaygroundState): Record<string, unkn
 
   const toggleCleaned = {
     enabled: state.toggleButton.enabled,
+    menu: state.toggleButton.menu,
     position: state.toggleButton.position,
     variant: state.toggleButton.variant,
     theme: state.toggleButton.theme,
@@ -210,6 +212,9 @@ export function generateCdnSnippet(state: PlaygroundState): string {
     attrs.push(`data-toggle="${state.toggleButton.enabled}"`);
   }
   if (state.toggleButton.enabled) {
+    if (state.toggleButton.menu !== defaults.toggleButton.menu) {
+      attrs.push(`data-toggle-menu="${state.toggleButton.menu}"`);
+    }
     if (state.toggleButton.position !== defaults.toggleButton.position) {
       attrs.push(`data-toggle-position="${state.toggleButton.position}"`);
     }

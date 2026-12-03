@@ -166,4 +166,45 @@ describe('createSnowies', () => {
 
     controller.destroy();
   });
+
+  it('opens right-click settings menu, applies & persists user prefs, and resets cleanly', () => {
+    const controller = createSnowies({
+      preset: 'classic',
+      toggleButton: { menu: true, persist: true, storageKey: 'test:menu' },
+    });
+
+    const toggleHost = document.querySelector('[data-snowies-toggle]');
+    const shadow = toggleHost?.shadowRoot;
+    const trigger = shadow?.querySelector<HTMLButtonElement>('.trigger');
+    const menu = shadow?.querySelector<HTMLDivElement>('.menu');
+
+    expect(menu).not.toBeNull();
+    expect(menu?.classList.contains('is-open')).toBe(false);
+
+    // Right-click opens menu
+    trigger?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+    expect(menu?.classList.contains('is-open')).toBe(true);
+
+    // Change lights palette to 'ice' and button snow style to 'fluffy'
+    shadow?.querySelector<HTMLButtonElement>('[data-seg="lightsPalette"] button[data-val="ice"]')?.click();
+    shadow?.querySelector<HTMLButtonElement>('[data-seg="buttonSnowStyle"] button[data-val="fluffy"]')?.click();
+
+    // Menu stays open while tweaking preferences
+    expect(menu?.classList.contains('is-open')).toBe(true);
+    expect(controller.getState().config.lights.palette).toBe('ice');
+    expect(controller.getState().config.buttonSnow.style).toBe('fluffy');
+    expect(window.localStorage.getItem('test:menu:prefs')).toContain('"lightsPalette":"ice"');
+
+    // Reset restores defaults and clears stored prefs
+    shadow?.querySelector<HTMLButtonElement>('[data-action="reset"]')?.click();
+    expect(controller.getState().config.lights.palette).toBe('classic');
+    expect(controller.getState().config.buttonSnow.style).toBe('subtle');
+    expect(window.localStorage.getItem('test:menu:prefs')).toBeNull();
+
+    // Disabling menu removes popover element
+    controller.update({ toggleButton: { menu: false, persist: false } });
+    expect(document.querySelector('[data-snowies-toggle]')?.shadowRoot?.querySelector('.menu')).toBeNull();
+
+    controller.destroy();
+  });
 });

@@ -47,6 +47,7 @@ export const DEFAULT_CONFIG: ResolvedSnowiesConfig = {
     size: 'sm',
     theme: 'minimal',
     offset: 16,
+    menu: true,
     persist: true,
     storageKey: 'snowies:enabled',
     labelOn: 'Disable Christmas effects',

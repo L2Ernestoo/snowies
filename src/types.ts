@@ -111,7 +111,9 @@ export interface ToggleButtonOptions {
   theme: 'minimal' | 'dark' | 'light' | 'festive';
   /** Distance from viewport edge in px. Default: 16. */
   offset: number;
-  /** Persist user ON/OFF choice in localStorage. Default: true. */
+  /** Enable right-click (and mobile long-press) settings popover for end users. Default: true. */
+  menu: boolean;
+  /** Persist user ON/OFF choice and menu preferences in localStorage. Default: true. */
   persist: boolean;
   /** localStorage key used when persist is true. Default: 'snowies:enabled'. */
   storageKey: string;

@@ -71,17 +71,20 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   if (buttonSnow !== undefined) options.buttonSnow = buttonSnow;
 
   const toggle = parseBoolAttr(el.getAttribute('data-toggle'));
+  const toggleMenu = parseBoolAttr(el.getAttribute('data-toggle-menu'));
   const togglePos = el.getAttribute('data-toggle-position');
   const textOn = el.getAttribute('data-text-on');
   const textOff = el.getAttribute('data-text-off');
   if (
     toggle !== undefined ||
+    toggleMenu !== undefined ||
     (togglePos && VALID_POSITIONS.has(togglePos)) ||
     textOn ||
     textOff
   ) {
     options.toggleButton = {
       ...(toggle !== undefined ? { enabled: toggle } : {}),
+      ...(toggleMenu !== undefined ? { menu: toggleMenu } : {}),
       ...(togglePos && VALID_POSITIONS.has(togglePos)
         ? { position: togglePos as ToggleButtonPosition }
         : {}),

@@ -24,6 +24,7 @@ export interface PlaygroundCopy {
   modBurst: string;
   modButtonSnow: string;
   modToggle: string;
+  modToggleMenu: string;
   lblDensity: string;
   lblContrasting: string;
   lblPalette: string;
@@ -79,7 +80,8 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     meta: '0 dependencias · ~9.9 KB gzip · TypeScript · Shadow DOM',
     themeAria: 'Cambiar tema claro u oscuro',
     previewTitle: 'Prueba en vivo',
-    previewHint: 'Haz clic en los botones para probar el burst o pasa el cursor sobre las luces.',
+    previewHint:
+      'Haz clic en los botones para el burst o clic derecho en el botón flotante para abrir sus ajustes.',
     btnMarked: 'Botón con nieve',
     btnNormal: 'Botón normal',
     presets: 'Presets',
@@ -97,6 +99,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modBurst: 'Snow burst al hacer clic',
     modButtonSnow: 'Nieve encima de botones',
     modToggle: 'Botón flotante ON/OFF',
+    modToggleMenu: 'Menú de ajustes (clic derecho)',
     lblDensity: 'Densidad',
     lblContrasting: 'Contraste',
     lblPalette: 'Paleta',
@@ -153,7 +156,8 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     meta: '0 dependencies · ~9.9 KB gzip · TypeScript · Shadow DOM',
     themeAria: 'Toggle light or dark theme',
     previewTitle: 'Live preview',
-    previewHint: 'Click buttons to trigger snow bursts or hover the lights above.',
+    previewHint:
+      'Click buttons for snow bursts, or right-click the floating toggle button to open user settings.',
     btnMarked: 'Snow-capped button',
     btnNormal: 'Regular button',
     presets: 'Presets',
@@ -171,6 +175,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modBurst: 'Click snow burst',
     modButtonSnow: 'Snow on top of buttons',
     modToggle: 'Floating ON/OFF toggle',
+    modToggleMenu: 'Right-click settings menu',
     lblDensity: 'Density',
     lblContrasting: 'Contrast',
     lblPalette: 'Palette',

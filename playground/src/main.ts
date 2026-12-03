@@ -47,6 +47,7 @@ const optLightsInteractive = el<HTMLInputElement>('opt-lights-interactive');
 const optBurst = el<HTMLInputElement>('opt-burst');
 const optButtonSnow = el<HTMLInputElement>('opt-button-snow');
 const optToggle = el<HTMLInputElement>('opt-toggle');
+const optToggleMenu = el<HTMLInputElement>('opt-toggle-menu');
 const optDensity = el<HTMLSelectElement>('opt-density');
 const optContrasting = el<HTMLSelectElement>('opt-contrasting');
 const optPalette = el<HTMLSelectElement>('opt-palette');
@@ -117,6 +118,7 @@ function readState(): PlaygroundState {
     },
     toggleButton: {
       enabled: optToggle.checked,
+      menu: optToggleMenu.checked,
       position: optTogglePos.value as ToggleButtonPosition,
       variant: optToggleVariant.value as 'icon' | 'pill',
       theme: optToggleTheme.value as 'minimal' | 'dark' | 'light' | 'festive',
@@ -139,6 +141,7 @@ function toRuntimeOptions(state: PlaygroundState): SnowiesOptions {
     buttonSnow: state.buttonSnow,
     toggleButton: {
       enabled: state.toggleButton.enabled,
+      menu: state.toggleButton.menu,
       position: state.toggleButton.position,
       variant: state.toggleButton.variant,
       theme: state.toggleButton.theme,
@@ -235,6 +238,7 @@ function syncControlsFromState() {
   optButtonSnowStyle.value = config.buttonSnow.style;
   optButtonSnowMode.value = config.buttonSnow.mode;
   optToggle.checked = config.toggleButton.enabled;
+  optToggleMenu.checked = config.toggleButton.menu;
   optTogglePos.value = config.toggleButton.position;
   optToggleVariant.value = config.toggleButton.variant;
   optToggleTheme.value = config.toggleButton.theme;
@@ -286,6 +290,7 @@ codeTabs.addEventListener('click', (event) => {
   optBurst,
   optButtonSnow,
   optToggle,
+  optToggleMenu,
   optDensity,
   optContrasting,
   optPalette,

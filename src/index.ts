@@ -7,7 +7,11 @@ export { createSnow, type SnowModule } from './modules/snow';
 export { createLights, type LightsModule } from './modules/lights';
 export { createButtonBurst, type ButtonBurstModule } from './modules/buttonBurst';
 export { createButtonSnow, type ButtonSnowModule } from './modules/buttonSnow';
-export { createToggleButton, type ToggleModule } from './modules/toggle';
+export {
+  createToggleButton,
+  type ToggleMenuCallbacks,
+  type ToggleModule,
+} from './modules/toggle';
 
 // Types
 export type {

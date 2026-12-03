@@ -10,7 +10,7 @@ Live playground: https://l2ernestoo.github.io/snowies/
 - **Animated Fixed Top Lights**: SVG wire, filament bulbs with halos, 3 animation modes (`twinkle`, `wave`, `steady`), always **click-through (`pointer-events: none`)** so fixed/sticky navbars underneath remain 100% clickable, with optional passive pointer hover glow (`lights.interactive: true | false`).
 - **Button Snow Burst**: Radial snow + SVG crystal burst on button clicks via event delegation.
 - **Button Snow (`buttonSnow`)**: Independent decorative organic snow resting on top of buttons with 2 styles (`subtle` and `fluffy`) and 2 modes (`manual` via `data-snowies-snow` by default, or `all` with `data-snowies-ignore` opt-out).
-- **Discreet & Customizable Floating Toggle**: Shadow DOM button (`variant: 'icon' | 'pill'`, `position`, `size`, `theme`, custom SVG `icon`, custom labels, `style` overrides, and `localStorage` persistence).
+- **Discreet & Customizable Floating Toggle + Right-Click Settings Menu**: Shadow DOM button (`variant: 'icon' | 'pill'`, `position`, `size`, `theme`, custom SVG `icon`, custom labels, `style` overrides) with a built-in **right-click / mobile long-press settings popover** (`menu: true` by default) letting visitors toggle snow/lights/bursts/button-snow, adjust density/animation/palette/style, or reset — persisted automatically in `localStorage`.
 - **Presets & Date Scheduling**: Built-in presets (`classic`, `festive`, `minimal`, `light`, `lights-only`, `snow-only`) and optional active date window (`schedule: { from: '12-01', to: '01-06' }`).
 - **Accessible**: Respects `prefers-reduced-motion: reduce`.
 
