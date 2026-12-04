@@ -271,11 +271,11 @@ export function generateAiPrompt(state: PlaygroundState, lang: PlaygroundLang): 
 
     if (state.toggleButton.enabled && !hasCustomText) {
       steps.push(
-        `${stepNum}. Adapta los textos internos al idioma de mi aplicación pasando \`textOn\`, \`textOff\`, \`labelOn\` y \`labelOff\` en \`toggleButton\` (y \`ariaLabel\` en \`lights\` si aplica).`,
+        `${stepNum}. Si mi proyecto está en español (o pt/fr/de), importa el locale desde \`snowies/locales/es\` (o \`pt\`, \`fr\`, \`de\`) y pásalo en \`labels\`. Si es multi-idioma, actualiza con \`snowies.update({ labels })\` al cambiar de idioma.`,
       );
     } else if (state.toggleButton.enabled) {
       steps.push(
-        `${stepNum}. Mantén los textos personalizados configurados en \`toggleButton\` y ajusta \`labelOn\`, \`labelOff\` y \`lights.ariaLabel\` al mismo idioma del proyecto.`,
+        `${stepNum}. Mantén los textos personalizados configurados en \`toggleButton\` y, si necesitas traducir el menú de clic derecho, pasa \`labels\` (o importa \`snowies/locales/es\`).`,
       );
     }
 
@@ -310,11 +310,11 @@ export function generateAiPrompt(state: PlaygroundState, lang: PlaygroundLang): 
 
   if (state.toggleButton.enabled && !hasCustomText) {
     steps.push(
-      `${stepNum}. Match the built-in labels to this app's language by setting \`textOn\`, \`textOff\`, \`labelOn\`, and \`labelOff\` inside \`toggleButton\` (and \`lights.ariaLabel\` if needed).`,
+      `${stepNum}. If the app is in Spanish, Portuguese, French, or German, import the tree-shakeable locale from \`snowies/locales/es\` (or \`pt\`, \`fr\`, \`de\`) and pass it to \`labels\`. For multi-language apps, call \`snowies.update({ labels })\` when the language changes.`,
     );
   } else if (state.toggleButton.enabled) {
     steps.push(
-      `${stepNum}. Keep the custom \`toggleButton\` labels above and align \`labelOn\`, \`labelOff\`, and \`lights.ariaLabel\` with the same language.`,
+      `${stepNum}. Keep the custom \`toggleButton\` labels above and optionally pass \`labels\` (or a built-in locale from \`snowies/locales/*\`) to localize the right-click menu.`,
     );
   }
 

@@ -48,6 +48,31 @@
       "types": "./dist/auto.d.ts",
       "import": "./dist/auto.js",
       "require": "./dist/auto.cjs"
+    },
+    "./locales": {
+      "types": "./dist/locales/index.d.ts",
+      "import": "./dist/locales/index.js",
+      "require": "./dist/locales/index.cjs"
+    },
+    "./locales/es": {
+      "types": "./dist/locales/es.d.ts",
+      "import": "./dist/locales/es.js",
+      "require": "./dist/locales/es.cjs"
+    },
+    "./locales/pt": {
+      "types": "./dist/locales/pt.d.ts",
+      "import": "./dist/locales/pt.js",
+      "require": "./dist/locales/pt.cjs"
+    },
+    "./locales/fr": {
+      "types": "./dist/locales/fr.d.ts",
+      "import": "./dist/locales/fr.js",
+      "require": "./dist/locales/fr.cjs"
+    },
+    "./locales/de": {
+      "types": "./dist/locales/de.d.ts",
+      "import": "./dist/locales/de.js",
+      "require": "./dist/locales/de.cjs"
     }
   },
   "unpkg": "./dist/snowies.global.js",

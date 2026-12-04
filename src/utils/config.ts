@@ -1,4 +1,4 @@
-import { DEFAULT_CONFIG, PRESETS } from '../presets';
+import { DEFAULT_CONFIG, DEFAULT_LABELS, PRESETS } from '../presets';
 import type { ResolvedSnowiesConfig, SnowiesOptions, SnowiesPreset } from '../types';
 
 function mergeFeature<T extends { enabled: boolean }>(
@@ -36,14 +36,28 @@ export function resolveConfig(
       : (PRESETS[presetName] ?? {});
   const base = previous && !options.preset ? previous : DEFAULT_CONFIG;
 
+  const hasLabelsProp = 'labels' in options;
+  const labels = hasLabelsProp
+    ? { ...DEFAULT_LABELS, ...(options.labels ?? {}) }
+    : { ...(previous?.labels ?? DEFAULT_LABELS) };
+
   const toggleButton = mergeFeature(base.toggleButton, presetDef.toggleButton, options.toggleButton);
   const userToggle = typeof options.toggleButton === 'object' ? options.toggleButton : undefined;
+
+  if (hasLabelsProp || !previous) {
+    if (!userToggle?.labelOn) toggleButton.labelOn = labels.toggleLabelOn;
+    if (!userToggle?.labelOff) toggleButton.labelOff = labels.toggleLabelOff;
+    if (!userToggle?.textOn) toggleButton.textOn = labels.toggleTextOn;
+    if (!userToggle?.textOff) toggleButton.textOff = labels.toggleTextOff;
+  }
+
   if (userToggle?.style && base.toggleButton.style) {
     toggleButton.style = { ...base.toggleButton.style, ...userToggle.style };
   }
 
   return {
     preset: presetName,
+    labels,
     enabled: options.enabled ?? base.enabled,
     respectReducedMotion: options.respectReducedMotion ?? base.respectReducedMotion,
     schedule: options.schedule !== undefined ? options.schedule : base.schedule,

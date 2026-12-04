@@ -146,9 +146,9 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     docsPersistTitle: '3. Persistencia y fechas',
     docsPersistDesc:
       'El botón ON/OFF recuerda la elección del visitante en localStorage (snowies:enabled). Puedes desactivarlo con persist: false o usar schedule.',
-    docsApiTitle: '4. Textos y API',
+    docsApiTitle: '4. Idiomas y API',
     docsApiDesc:
-      'Cambia cualquier etiqueta a tu idioma desde toggleButton y controla el ciclo de vida con toggle(), update() o destroy().',
+      'Inglés por defecto. Importa locales tree-shakeables (es, pt, fr, de) o pasa labels personalizados; cambia de idioma en vivo con update({ labels }).',
     sponsor: 'Patrocinar',
   },
   en: {
@@ -223,9 +223,9 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     docsPersistTitle: '3. Persistence & schedule',
     docsPersistDesc:
       'The ON/OFF toggle saves the visitor preference in localStorage (snowies:enabled). Disable with persist: false or restrict dates with schedule.',
-    docsApiTitle: '4. Custom labels & API',
+    docsApiTitle: '4. Locales & API',
     docsApiDesc:
-      'Override any built-in label in your language via toggleButton and control the lifecycle with toggle(), update(), or destroy().',
+      'English by default. Import tree-shakeable locales (es, pt, fr, de) or pass custom labels; switch languages at runtime with update({ labels }).',
     sponsor: 'Sponsor',
   },
 };

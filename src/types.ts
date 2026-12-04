@@ -133,6 +133,31 @@ export interface ToggleButtonOptions {
   zIndex: number;
 }
 
+export interface SnowiesLabels {
+  toggleLabelOn: string;
+  toggleLabelOff: string;
+  toggleTextOn: string;
+  toggleTextOff: string;
+  toggleMenuHint: string;
+  menuTitle: string;
+  reset: string;
+  snow: string;
+  densityLight: string;
+  densityMedium: string;
+  densityHeavy: string;
+  lights: string;
+  animTwinkle: string;
+  animWave: string;
+  animSteady: string;
+  paletteClassic: string;
+  paletteWarm: string;
+  paletteIce: string;
+  buttonBurst: string;
+  buttonSnow: string;
+  styleSubtle: string;
+  styleFluffy: string;
+}
+
 export interface ScheduleOptions {
   /** Start date in 'MM-DD' (recurring yearly) or 'YYYY-MM-DD' format. */
   from: string;
@@ -144,6 +169,8 @@ export interface ScheduleOptions {
 
 export interface SnowiesOptions {
   preset?: SnowiesPreset;
+  /** Optional UI labels override (defaults to English). Import ready-made locales from 'snowies/locales/es', etc. */
+  labels?: Partial<SnowiesLabels>;
   /** Initial active state (can be overridden by persisted user preference or schedule). Default: true. */
   enabled?: boolean;
   /** Automatically pause animations when prefers-reduced-motion: reduce is active. Default: true. */
@@ -161,6 +188,7 @@ export interface SnowiesOptions {
 
 export interface ResolvedSnowiesConfig {
   preset: SnowiesPreset;
+  labels: SnowiesLabels;
   enabled: boolean;
   respectReducedMotion: boolean;
   schedule: ScheduleOptions | false;

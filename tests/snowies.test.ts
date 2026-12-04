@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createSnowies } from '../src/index';
+import { de, es, fr, pt } from '../src/locales';
 
 describe('createSnowies', () => {
   beforeEach(() => {
@@ -204,6 +205,43 @@ describe('createSnowies', () => {
     // Disabling menu removes popover element
     controller.update({ toggleButton: { menu: false, persist: false } });
     expect(document.querySelector('[data-snowies-toggle]')?.shadowRoot?.querySelector('.menu')).toBeNull();
+
+    controller.destroy();
+  });
+
+  it('supports tree-shakeable locales (es, pt, fr, de) and runtime language switching', () => {
+    const controller = createSnowies({
+      preset: 'classic',
+      labels: es,
+      toggleButton: { menu: true, variant: 'pill', persist: false },
+    });
+
+    const getMenuText = () =>
+      document.querySelector('[data-snowies-toggle]')?.shadowRoot?.textContent ?? '';
+
+    expect(getMenuText()).toContain('Navidad');
+    expect(getMenuText()).toContain('Restablecer');
+    expect(getMenuText()).toContain('Luces');
+
+    controller.update({ labels: pt, toggleButton: { menu: true, variant: 'pill', persist: false } });
+    expect(getMenuText()).toContain('Natal');
+    expect(getMenuText()).toContain('Redefinir');
+
+    controller.update({ labels: fr, toggleButton: { menu: true, variant: 'pill', persist: false } });
+    expect(getMenuText()).toContain('Noël');
+    expect(getMenuText()).toContain('Réinitialiser');
+
+    controller.update({ labels: de, toggleButton: { menu: true, variant: 'pill', persist: false } });
+    expect(getMenuText()).toContain('Festlich');
+    expect(getMenuText()).toContain('Zurücksetzen');
+
+    // Passing undefined resets back to English defaults
+    controller.update({
+      labels: undefined,
+      toggleButton: { menu: true, variant: 'pill', persist: false },
+    });
+    expect(getMenuText()).toContain('Holiday');
+    expect(getMenuText()).toContain('Reset');
 
     controller.destroy();
   });

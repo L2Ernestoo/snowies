@@ -48,6 +48,24 @@ snowies.update({ snow: { density: 'heavy' } });
 snowies.destroy();
 ```
 
+## Localization (Tree-Shakeable Locales)
+
+English is the default in the core bundle (0 extra bytes). Ready-made locales (`es`, `pt`, `fr`, `de`) are available as separate subpaths so they are only bundled when imported:
+
+```ts
+import { createSnowies } from 'snowies';
+import { es } from 'snowies/locales/es'; // also: pt, fr, de
+
+const snowies = createSnowies({
+  preset: 'classic',
+  labels: es,
+});
+
+// Multi-language apps: switch language at runtime
+snowies.update({ labels: undefined }); // back to English
+snowies.update({ labels: { snow: 'Neige', reset: 'Réinitialiser' } }); // partial override
+```
+
 ## Direct CDN Usage
 
 ```html

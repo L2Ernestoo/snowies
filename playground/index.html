@@ -318,13 +318,13 @@
           </article>
 
           <article class="card doc-card">
-            <h3 data-i18n="docsApiTitle">4. Custom labels &amp; API</h3>
-            <p data-i18n="docsApiDesc">Override any built-in label in your language via toggleButton and control the lifecycle with toggle(), update(), or destroy().</p>
-            <pre class="doc-code"><code>const snow = createSnowies({
-  toggleButton: { textOn: 'Navidad', textOff: 'Pausado' }
-});
-snow.toggle();
-snow.destroy();</code></pre>
+            <h3 data-i18n="docsApiTitle">4. Locales &amp; API</h3>
+            <p data-i18n="docsApiDesc">English by default. Import tree-shakeable locales (es, pt, fr, de) or pass custom labels; switch languages at runtime with update({ labels }).</p>
+            <pre class="doc-code"><code>import { createSnowies } from 'snowies';
+import { es } from 'snowies/locales/es';
+
+const snow = createSnowies({ labels: es });
+snow.update({ labels: undefined }); // back to EN</code></pre>
           </article>
         </div>
       </section>

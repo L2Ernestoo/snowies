@@ -6,6 +6,7 @@ import {
   type SnowiesPreset,
   type ToggleButtonPosition,
 } from '../../src/index';
+import { es } from '../../src/locales/es';
 import {
   generateAiPrompt,
   generateCdnSnippet,
@@ -35,6 +36,7 @@ let rawOutput = '';
 
 const snowies = createSnowies({
   preset: 'classic',
+  labels: currentLang === 'es' ? es : undefined,
   toggleButton: { persist: false },
 });
 
@@ -135,6 +137,7 @@ function toRuntimeOptions(state: PlaygroundState): SnowiesOptions {
 
   return {
     preset: state.preset,
+    labels: currentLang === 'es' ? es : undefined,
     snow: state.snow,
     lights: state.lights,
     buttonBurst: state.buttonBurst,
@@ -248,6 +251,7 @@ langSwitch.addEventListener('click', (event) => {
   const btn = (event.target as Element).closest<HTMLButtonElement>('[data-lang]');
   if (!btn) return;
   applyLanguage(btn.dataset.lang as PlaygroundLang);
+  snowies.update(toRuntimeOptions(readState()));
 });
 
 presetContainer.addEventListener('click', (event) => {
@@ -266,7 +270,11 @@ presetContainer.addEventListener('click', (event) => {
     document.body.classList.remove('theme-light');
   }
 
-  snowies.update({ preset: currentPreset, toggleButton: { persist: false } });
+  snowies.update({
+    preset: currentPreset,
+    labels: currentLang === 'es' ? es : undefined,
+    toggleButton: { persist: false },
+  });
   syncControlsFromState();
   const state = readState();
   syncUiVisibility(state);

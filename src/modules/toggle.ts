@@ -394,68 +394,72 @@ export function createToggleButton(
   };
 
   if (options.menu) {
+    const L = initialConfig.labels;
+    const esc = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-expanded', 'false');
 
     menuEl = document.createElement('div');
     menuEl.className = 'menu';
     menuEl.setAttribute('role', 'dialog');
-    menuEl.setAttribute('aria-label', 'Snowies settings');
+    menuEl.setAttribute('aria-label', L.menuTitle);
     menuEl.innerHTML = `
       <div class="menu-head">
-        <span class="menu-title">Snowies</span>
-        <button type="button" class="reset-btn" data-action="reset">Reset</button>
+        <span class="menu-title">${esc(L.menuTitle)}</span>
+        <button type="button" class="reset-btn" data-action="reset">${esc(L.reset)}</button>
       </div>
 
       <div class="group">
         <label class="row">
-          <span>Snow</span>
+          <span>${esc(L.snow)}</span>
           <input type="checkbox" class="sw" data-field="snowEnabled" />
         </label>
         <div class="sub-row" data-sub="snow">
           <div class="seg" data-seg="snowDensity">
-            <button type="button" data-val="light">Light</button>
-            <button type="button" data-val="medium">Med</button>
-            <button type="button" data-val="heavy">Heavy</button>
+            <button type="button" data-val="light">${esc(L.densityLight)}</button>
+            <button type="button" data-val="medium">${esc(L.densityMedium)}</button>
+            <button type="button" data-val="heavy">${esc(L.densityHeavy)}</button>
           </div>
         </div>
       </div>
 
       <div class="group">
         <label class="row">
-          <span>Lights</span>
+          <span>${esc(L.lights)}</span>
           <input type="checkbox" class="sw" data-field="lightsEnabled" />
         </label>
         <div class="sub-row" data-sub="lights">
           <div class="seg" data-seg="lightsAnimation">
-            <button type="button" data-val="twinkle">Twinkle</button>
-            <button type="button" data-val="wave">Wave</button>
-            <button type="button" data-val="steady">Steady</button>
+            <button type="button" data-val="twinkle">${esc(L.animTwinkle)}</button>
+            <button type="button" data-val="wave">${esc(L.animWave)}</button>
+            <button type="button" data-val="steady">${esc(L.animSteady)}</button>
           </div>
           <div class="seg" data-seg="lightsPalette">
-            <button type="button" data-val="classic">Classic</button>
-            <button type="button" data-val="warm">Warm</button>
-            <button type="button" data-val="ice">Ice</button>
+            <button type="button" data-val="classic">${esc(L.paletteClassic)}</button>
+            <button type="button" data-val="warm">${esc(L.paletteWarm)}</button>
+            <button type="button" data-val="ice">${esc(L.paletteIce)}</button>
           </div>
         </div>
       </div>
 
       <div class="group">
         <label class="row">
-          <span>Button burst</span>
+          <span>${esc(L.buttonBurst)}</span>
           <input type="checkbox" class="sw" data-field="buttonBurstEnabled" />
         </label>
       </div>
 
       <div class="group">
         <label class="row">
-          <span>Button snow</span>
+          <span>${esc(L.buttonSnow)}</span>
           <input type="checkbox" class="sw" data-field="buttonSnowEnabled" />
         </label>
         <div class="sub-row" data-sub="buttonSnow">
           <div class="seg cols-2" data-seg="buttonSnowStyle">
-            <button type="button" data-val="subtle">Subtle</button>
-            <button type="button" data-val="fluffy">Fluffy</button>
+            <button type="button" data-val="subtle">${esc(L.styleSubtle)}</button>
+            <button type="button" data-val="fluffy">${esc(L.styleFluffy)}</button>
           </div>
         </div>
       </div>
@@ -538,7 +542,7 @@ export function createToggleButton(
     button.setAttribute('aria-label', baseLabel);
     button.setAttribute(
       'title',
-      options.menu ? `${baseLabel} (Right-click for options)` : baseLabel,
+      options.menu ? `${baseLabel} (${cfg.labels.toggleMenuHint})` : baseLabel,
     );
     if (textEl) {
       textEl.textContent = active ? options.textOn : options.textOff;

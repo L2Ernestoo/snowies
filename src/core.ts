@@ -160,7 +160,9 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
     }
 
     const shouldShowToggle = state.inSchedule && config.enabled && config.toggleButton.enabled;
-    const nextToggleKey = shouldShowToggle ? JSON.stringify(config.toggleButton) : '';
+    const nextToggleKey = shouldShowToggle
+      ? JSON.stringify({ t: config.toggleButton, l: config.labels })
+      : '';
 
     if (!shouldShowToggle) {
       destroyToggle();

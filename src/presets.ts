@@ -1,7 +1,38 @@
-import type { ResolvedSnowiesConfig, SnowiesOptions, SnowiesPreset } from './types';
+import type {
+  ResolvedSnowiesConfig,
+  SnowiesLabels,
+  SnowiesOptions,
+  SnowiesPreset,
+} from './types';
+
+export const DEFAULT_LABELS: SnowiesLabels = {
+  toggleLabelOn: 'Disable Christmas effects',
+  toggleLabelOff: 'Enable Christmas effects',
+  toggleTextOn: 'Holiday',
+  toggleTextOff: 'Paused',
+  toggleMenuHint: 'Right-click for options',
+  menuTitle: 'Snowies',
+  reset: 'Reset',
+  snow: 'Snow',
+  densityLight: 'Light',
+  densityMedium: 'Med',
+  densityHeavy: 'Heavy',
+  lights: 'Lights',
+  animTwinkle: 'Twinkle',
+  animWave: 'Wave',
+  animSteady: 'Steady',
+  paletteClassic: 'Classic',
+  paletteWarm: 'Warm',
+  paletteIce: 'Ice',
+  buttonBurst: 'Button burst',
+  buttonSnow: 'Button snow',
+  styleSubtle: 'Subtle',
+  styleFluffy: 'Fluffy',
+};
 
 export const DEFAULT_CONFIG: ResolvedSnowiesConfig = {
   preset: 'classic',
+  labels: DEFAULT_LABELS,
   enabled: true,
   respectReducedMotion: true,
   schedule: false,

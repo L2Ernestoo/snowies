@@ -1,5 +1,5 @@
 export { createSnowies } from './core';
-export { DEFAULT_CONFIG, PRESETS } from './presets';
+export { DEFAULT_CONFIG, DEFAULT_LABELS, PRESETS } from './presets';
 export { isWithinSchedule } from './utils/schedule';
 
 // Tree-shakeable standalone modules
@@ -29,6 +29,7 @@ export type {
   SnowDensity,
   SnowOptions,
   SnowiesController,
+  SnowiesLabels,
   SnowiesOptions,
   SnowiesPreset,
   SnowiesState,

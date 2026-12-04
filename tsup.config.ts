@@ -1,11 +1,16 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig([
-  // Library builds (ESM + CJS + .d.ts)
+  // Library builds (ESM + CJS + .d.ts) including tree-shakeable locale subpaths
   {
     entry: {
       index: 'src/index.ts',
       auto: 'src/auto.ts',
+      'locales/index': 'src/locales/index.ts',
+      'locales/es': 'src/locales/es.ts',
+      'locales/pt': 'src/locales/pt.ts',
+      'locales/fr': 'src/locales/fr.ts',
+      'locales/de': 'src/locales/de.ts',
     },
     format: ['esm', 'cjs'],
     dts: true,
