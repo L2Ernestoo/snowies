@@ -13,6 +13,8 @@ export const de: SnowiesLabels = {
   densityMedium: 'Mittel',
   densityHeavy: 'Stark',
   lights: 'Lichter',
+  lightsClassic: 'Birnen',
+  lightsMinimal: 'Minimal',
   animTwinkle: 'Funkeln',
   animWave: 'Welle',
   animSteady: 'Ruhig',

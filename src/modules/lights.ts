@@ -41,7 +41,8 @@ const BACKDROP_STYLES: Record<LightsOptions['backdrop'], string> = {
   transparent: 'transparent',
 };
 
-const LIGHTS_HEIGHT = 42;
+const CLASSIC_HEIGHT = 42;
+const MINIMAL_HEIGHT = 20;
 const INTERACTIVE_TARGET_SELECTOR =
   'a, button, input, select, textarea, label, summary, [role="button"], [role="link"], [contenteditable="true"]';
 
@@ -49,6 +50,9 @@ export function createLights(options: LightsOptions): LightsModule {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
     return { destroy() {} };
   }
+
+  const isMinimal = options.style === 'minimal';
+  const stripHeight = isMinimal ? MINIMAL_HEIGHT : CLASSIC_HEIGHT;
 
   const host = document.createElement('div');
   host.setAttribute('data-snowies-lights', '');
@@ -86,7 +90,7 @@ export function createLights(options: LightsOptions): LightsModule {
   if (options.position === 'fixed' && options.pushBody) {
     prevBodyPaddingTop = document.body.style.paddingTop;
     const currentPx = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
-    document.body.style.paddingTop = `${currentPx + LIGHTS_HEIGHT}px`;
+    document.body.style.paddingTop = `${currentPx + stripHeight}px`;
   }
 
   const shadow = host.attachShadow({ mode: 'open' });
@@ -110,6 +114,13 @@ export function createLights(options: LightsOptions): LightsModule {
         ? 'animation: halo-wave 2.4s ease-in-out var(--wave-delay) infinite;'
         : 'animation: halo-glow var(--bulb-duration) ease-in-out var(--bulb-delay) infinite alternate;';
 
+  const glintAnimCss =
+    animMode === 'steady'
+      ? 'opacity: 0.35; transform: translate(-50%, -50%) scale(0.78);'
+      : animMode === 'wave'
+        ? 'animation: glint-wave 2.4s ease-in-out var(--wave-delay) infinite;'
+        : 'animation: glint-twinkle var(--bulb-duration) ease-in-out var(--bulb-delay) infinite alternate;';
+
   const style = document.createElement('style');
   style.textContent = `
     :host { display: block; line-height: 0; pointer-events: none; }
@@ -120,8 +131,8 @@ export function createLights(options: LightsOptions): LightsModule {
       align-items: flex-start;
       justify-content: space-around;
       width: 100%;
-      height: ${LIGHTS_HEIGHT}px;
-      padding: 0 5px;
+      height: ${stripHeight}px;
+      padding: 0 6px;
       margin: 0;
       border: 0;
       box-sizing: border-box;
@@ -135,7 +146,7 @@ export function createLights(options: LightsOptions): LightsModule {
       position: absolute;
       inset: 0 0 auto;
       width: 100%;
-      height: 10px;
+      height: ${isMinimal ? 7 : 10}px;
       pointer-events: none;
     }
     .lamp {
@@ -145,10 +156,10 @@ export function createLights(options: LightsOptions): LightsModule {
       min-width: 0;
       flex-direction: column;
       align-items: center;
-      padding-top: 3px;
+      padding-top: ${isMinimal ? '2px' : '3px'};
       transform-origin: 50% 2px;
       will-change: transform;
-      animation: lamp-sway var(--bulb-duration) ease-in-out var(--bulb-delay) infinite alternate;
+      ${isMinimal ? '' : 'animation: lamp-sway var(--bulb-duration) ease-in-out var(--bulb-delay) infinite alternate;'}
     }
     .cord {
       z-index: 1;
@@ -203,11 +214,74 @@ export function createLights(options: LightsOptions): LightsModule {
       ${haloAnimCss}
       transition: opacity 0.25s ease;
     }
+
+    /* Minimal micro-LED fairy lights */
+    .strip--minimal .lamp {
+      padding-top: var(--dot-drop);
+    }
+    .dot {
+      position: relative;
+      z-index: 2;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 15%, var(--bulb-core) 48%, var(--bulb-color) 100%);
+      box-shadow: 0 0 4px var(--bulb-color), 0 0 9px var(--bulb-color);
+      will-change: opacity, transform;
+      ${glassAnimCss}
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .glint {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+      will-change: opacity, transform;
+      ${glintAnimCss}
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .glint::before,
+    .glint::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, var(--bulb-core) 38%, #ffffff 50%, var(--bulb-core) 62%, transparent 100%);
+    }
+    .glint::before {
+      width: 16px;
+      height: 1.2px;
+    }
+    .glint::after {
+      width: 1.2px;
+      height: 16px;
+      background: linear-gradient(180deg, transparent 0%, var(--bulb-core) 38%, #ffffff 50%, var(--bulb-core) 62%, transparent 100%);
+    }
+    .strip--minimal .halo {
+      top: -6px;
+      width: 26px;
+      height: 26px;
+      background: radial-gradient(circle, var(--bulb-color) 0%, transparent 68%);
+    }
+
     .lamp.is-near .glass,
-    .strip.is-celebrating .glass {
+    .strip.is-celebrating .glass,
+    .lamp.is-near .dot,
+    .strip.is-celebrating .dot {
       animation: none;
       opacity: 1;
-      transform: scale(1.16);
+      transform: scale(1.22);
+    }
+    .lamp.is-near .glint,
+    .strip.is-celebrating .glint {
+      animation: none;
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.25);
     }
     .lamp.is-near .halo,
     .strip.is-celebrating .halo {
@@ -219,41 +293,56 @@ export function createLights(options: LightsOptions): LightsModule {
       to { transform: rotate(calc(var(--bulb-tilt) * -1)); }
     }
     @keyframes glass-glow {
-      from { opacity: 0.72; }
+      from { opacity: 0.62; }
       to { opacity: 1; }
     }
     @keyframes halo-glow {
-      from { opacity: 0.12; }
+      from { opacity: 0.1; }
       to { opacity: 0.34; }
     }
     @keyframes glass-wave {
-      0%, 58%, 100% { opacity: 0.58; transform: scale(0.97); }
-      22% { opacity: 1; transform: scale(1.1); }
+      0%, 58%, 100% { opacity: 0.45; transform: scale(0.92); }
+      22% { opacity: 1; transform: scale(1.14); }
     }
     @keyframes halo-wave {
-      0%, 58%, 100% { opacity: 0.08; }
-      22% { opacity: 0.52; }
+      0%, 58%, 100% { opacity: 0.06; }
+      22% { opacity: 0.54; }
+    }
+    @keyframes glint-twinkle {
+      0%, 45% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+      100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+    }
+    @keyframes glint-wave {
+      0%, 52%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+      22% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
     }
     @media (max-width: 640px) {
       .lamp:nth-of-type(n + ${mobileCutoff + 1}) { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .lamp, .glass, .halo { animation: none; transition: none; }
+      .lamp, .glass, .dot, .glint, .halo { animation: none; transition: none; }
     }
   `;
 
   const strip = document.createElement('div');
-  strip.className = 'strip';
+  strip.className = isMinimal ? 'strip strip--minimal' : 'strip';
+  strip.setAttribute('data-style', isMinimal ? 'minimal' : 'classic');
   strip.setAttribute('data-animation', animMode);
   strip.setAttribute('data-interactive', options.interactive ? 'true' : 'false');
   strip.setAttribute('aria-hidden', 'true');
 
-  strip.innerHTML = `
-    <svg class="wire" viewBox="0 0 1240 10" preserveAspectRatio="none" focusable="false" aria-hidden="true">
-      <path d="M-10 1 Q145 11 300 2 T610 2 T920 2 T1250 1" fill="none" stroke="#071c17" stroke-width="3" />
-      <path d="M-10 1 Q145 11 300 2 T610 2 T920 2 T1250 1" fill="none" stroke="#829070" stroke-width=".65" opacity=".7" />
-    </svg>
-  `;
+  strip.innerHTML = isMinimal
+    ? `
+      <svg class="wire" viewBox="0 0 1240 7" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+        <path d="M-10 1 Q150 6.5 310 2 T620 2 T930 2 T1250 1" fill="none" stroke="rgba(148, 163, 184, 0.36)" stroke-width="0.9" />
+      </svg>
+    `
+    : `
+      <svg class="wire" viewBox="0 0 1240 10" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+        <path d="M-10 1 Q145 11 300 2 T610 2 T920 2 T1250 1" fill="none" stroke="#071c17" stroke-width="3" />
+        <path d="M-10 1 Q145 11 300 2 T610 2 T920 2 T1250 1" fill="none" stroke="#829070" stroke-width=".65" opacity=".7" />
+      </svg>
+    `;
 
   const lamps: HTMLSpanElement[] = [];
   for (let i = 0; i < bulbCount; i++) {
@@ -263,17 +352,27 @@ export function createLights(options: LightsOptions): LightsModule {
     lamp.setAttribute('aria-hidden', 'true');
     lamp.style.setProperty('--bulb-color', c.color);
     lamp.style.setProperty('--bulb-core', c.core);
-    lamp.style.setProperty('--bulb-delay', `${i * -0.43}s`);
-    lamp.style.setProperty('--wave-delay', `${(i * -0.1).toFixed(2)}s`);
-    lamp.style.setProperty('--bulb-duration', `${3.4 + (i % 5) * 0.35}s`);
-    lamp.style.setProperty('--bulb-cord', `${4 + (i % 3) * 2}px`);
-    lamp.style.setProperty('--bulb-tilt', `${i % 2 ? 5 : -5}deg`);
-    lamp.innerHTML = `
-      <span class="cord"></span>
-      <span class="socket"></span>
-      <span class="glass"><span class="filament"></span></span>
-      <span class="halo"></span>
-    `;
+    lamp.style.setProperty('--bulb-delay', `${i * (isMinimal ? -0.37 : -0.43)}s`);
+    lamp.style.setProperty('--wave-delay', `${(i * -0.09).toFixed(2)}s`);
+    lamp.style.setProperty('--bulb-duration', `${(isMinimal ? 2.4 : 3.4) + (i % 5) * 0.35}s`);
+
+    if (isMinimal) {
+      lamp.style.setProperty('--dot-drop', `${2 + (i % 3) * 2}px`);
+      lamp.innerHTML = `
+        <span class="dot"><span class="glint"></span></span>
+        <span class="halo"></span>
+      `;
+    } else {
+      lamp.style.setProperty('--bulb-cord', `${4 + (i % 3) * 2}px`);
+      lamp.style.setProperty('--bulb-tilt', `${i % 2 ? 5 : -5}deg`);
+      lamp.innerHTML = `
+        <span class="cord"></span>
+        <span class="socket"></span>
+        <span class="glass"><span class="filament"></span></span>
+        <span class="halo"></span>
+      `;
+    }
+
     strip.appendChild(lamp);
     lamps.push(lamp);
   }
@@ -331,7 +430,6 @@ export function createLights(options: LightsOptions): LightsModule {
       ) {
         return;
       }
-      // Never compete with actual interactive UI elements underneath the lights
       if (event.target instanceof Element && event.target.closest(INTERACTIVE_TARGET_SELECTOR)) {
         return;
       }

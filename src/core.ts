@@ -35,6 +35,7 @@ function applyUserPrefs(
     lights: {
       ...base.lights,
       ...(prefs.lightsEnabled !== undefined ? { enabled: prefs.lightsEnabled } : {}),
+      ...(prefs.lightsStyle !== undefined ? { style: prefs.lightsStyle } : {}),
       ...(prefs.lightsAnimation !== undefined ? { animation: prefs.lightsAnimation } : {}),
       ...(prefs.lightsPalette !== undefined ? { palette: prefs.lightsPalette } : {}),
     },

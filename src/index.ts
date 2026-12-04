@@ -23,6 +23,7 @@ export type {
   LightsAnimation,
   LightsOptions,
   LightsPalette,
+  LightsStyle,
   ResolvedSnowiesConfig,
   ScheduleOptions,
   SnowContrasting,

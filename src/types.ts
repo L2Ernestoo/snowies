@@ -16,6 +16,7 @@ export interface BulbColor {
 
 export type LightsPalette = 'classic' | 'warm' | 'ice' | BulbColor[];
 export type LightsAnimation = 'twinkle' | 'wave' | 'steady';
+export type LightsStyle = 'classic' | 'minimal';
 
 export interface SnowOptions {
   enabled: boolean;
@@ -46,6 +47,8 @@ export interface LightsOptions {
   bulbs: number;
   /** Bulb color palette. Default: 'classic'. */
   palette: LightsPalette;
+  /** Visual style: hanging vintage bulbs ('classic') or slim top-edge sparkling micro-LEDs ('minimal'). Default: 'classic'. */
+  style: LightsStyle;
   /** Glow animation style. Default: 'twinkle'. */
   animation: LightsAnimation;
   /** Hover neighbor highlight and click celebration glow. Default: true. */
@@ -146,6 +149,8 @@ export interface SnowiesLabels {
   densityMedium: string;
   densityHeavy: string;
   lights: string;
+  lightsClassic: string;
+  lightsMinimal: string;
   animTwinkle: string;
   animWave: string;
   animSteady: string;

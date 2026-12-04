@@ -1,6 +1,7 @@
 import type {
   ButtonSnowStyle,
   LightsAnimation,
+  LightsStyle,
   ResolvedSnowiesConfig,
   ToggleButtonOptions,
 } from '../types';
@@ -431,6 +432,10 @@ export function createToggleButton(
           <input type="checkbox" class="sw" data-field="lightsEnabled" />
         </label>
         <div class="sub-row" data-sub="lights">
+          <div class="seg cols-2" data-seg="lightsStyle">
+            <button type="button" data-val="classic">${esc(L.lightsClassic)}</button>
+            <button type="button" data-val="minimal">${esc(L.lightsMinimal)}</button>
+          </div>
           <div class="seg" data-seg="lightsAnimation">
             <button type="button" data-val="twinkle">${esc(L.animTwinkle)}</button>
             <button type="button" data-val="wave">${esc(L.animWave)}</button>
@@ -489,6 +494,8 @@ export function createToggleButton(
 
       if (key === 'snowDensity') {
         callbacks.onPatchPrefs({ snowDensity: val as 'light' | 'medium' | 'heavy' });
+      } else if (key === 'lightsStyle') {
+        callbacks.onPatchPrefs({ lightsStyle: val as LightsStyle });
       } else if (key === 'lightsAnimation') {
         callbacks.onPatchPrefs({ lightsAnimation: val as LightsAnimation });
       } else if (key === 'lightsPalette') {
@@ -528,6 +535,7 @@ export function createToggleButton(
     menuEl.querySelector('[data-sub="buttonSnow"]')?.classList.toggle('is-dim', !btnSnowOn);
 
     setSeg('snowDensity', typeof cfg.snow.density === 'string' ? cfg.snow.density : 'medium');
+    setSeg('lightsStyle', cfg.lights.style);
     setSeg('lightsAnimation', cfg.lights.animation);
     setSeg(
       'lightsPalette',

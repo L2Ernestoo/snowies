@@ -1,6 +1,7 @@
 import { createSnowies } from './core';
 import type {
   LightsAnimation,
+  LightsStyle,
   SnowiesController,
   SnowiesOptions,
   SnowiesPreset,
@@ -22,6 +23,7 @@ const VALID_POSITIONS: ReadonlySet<string> = new Set([
 ]);
 
 const VALID_ANIMATIONS: ReadonlySet<string> = new Set(['twinkle', 'wave', 'steady']);
+const VALID_LIGHT_STYLES: ReadonlySet<string> = new Set(['classic', 'minimal']);
 
 export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesController | null {
   if (typeof document === 'undefined') return null;
@@ -49,17 +51,22 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
 
   const lights = parseBoolAttr(el.getAttribute('data-lights'));
   const lightsAnim = el.getAttribute('data-lights-animation');
+  const lightsStyle = el.getAttribute('data-lights-style');
   const lightsInteractive = parseBoolAttr(el.getAttribute('data-lights-interactive'));
   if (
     lights !== undefined ||
     lightsInteractive !== undefined ||
-    (lightsAnim && VALID_ANIMATIONS.has(lightsAnim))
+    (lightsAnim && VALID_ANIMATIONS.has(lightsAnim)) ||
+    (lightsStyle && VALID_LIGHT_STYLES.has(lightsStyle))
   ) {
     options.lights = {
       ...(lights !== undefined ? { enabled: lights } : {}),
       ...(lightsInteractive !== undefined ? { interactive: lightsInteractive } : {}),
       ...(lightsAnim && VALID_ANIMATIONS.has(lightsAnim)
         ? { animation: lightsAnim as LightsAnimation }
+        : {}),
+      ...(lightsStyle && VALID_LIGHT_STYLES.has(lightsStyle)
+        ? { style: lightsStyle as LightsStyle }
         : {}),
     };
   }

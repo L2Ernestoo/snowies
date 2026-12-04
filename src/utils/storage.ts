@@ -1,6 +1,7 @@
 import type {
   ButtonSnowStyle,
   LightsAnimation,
+  LightsStyle,
   SnowDensity,
 } from '../types';
 
@@ -8,6 +9,7 @@ export interface UserPreferences {
   snowEnabled?: boolean;
   snowDensity?: SnowDensity;
   lightsEnabled?: boolean;
+  lightsStyle?: LightsStyle;
   lightsAnimation?: LightsAnimation;
   lightsPalette?: 'classic' | 'warm' | 'ice';
   buttonBurstEnabled?: boolean;

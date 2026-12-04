@@ -27,6 +27,7 @@ export interface PlaygroundCopy {
   modToggleMenu: string;
   lblDensity: string;
   lblContrasting: string;
+  lblLightsStyle: string;
   lblPalette: string;
   lblLightsAnim: string;
   lblBackdrop: string;
@@ -42,6 +43,8 @@ export interface PlaygroundCopy {
   optContrastAuto: string;
   optContrastFalse: string;
   optContrastTrue: string;
+  optLightsClassic: string;
+  optLightsMinimal: string;
   optAnimTwinkle: string;
   optAnimWave: string;
   optAnimSteady: string;
@@ -103,6 +106,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modToggleMenu: 'Menú de ajustes (clic derecho)',
     lblDensity: 'Densidad',
     lblContrasting: 'Contraste',
+    lblLightsStyle: 'Estilo',
     lblPalette: 'Paleta',
     lblLightsAnim: 'Animación',
     lblBackdrop: 'Fondo',
@@ -118,6 +122,8 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     optContrastAuto: 'Automático',
     optContrastFalse: 'Blanco (oscuro)',
     optContrastTrue: 'Azul hielo (claro)',
+    optLightsClassic: 'Focos clásicos',
+    optLightsMinimal: 'Micro-LEDs minimal',
     optAnimTwinkle: 'Parpadeo',
     optAnimWave: 'Ola de luz',
     optAnimSteady: 'Fijas',
@@ -180,6 +186,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modToggleMenu: 'Right-click settings menu',
     lblDensity: 'Density',
     lblContrasting: 'Contrast',
+    lblLightsStyle: 'Style',
     lblPalette: 'Palette',
     lblLightsAnim: 'Animation',
     lblBackdrop: 'Backdrop',
@@ -195,6 +202,8 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     optContrastAuto: 'Auto',
     optContrastFalse: 'White (dark bg)',
     optContrastTrue: 'Ice blue (light bg)',
+    optLightsClassic: 'Classic bulbs',
+    optLightsMinimal: 'Minimal micro-LEDs',
     optAnimTwinkle: 'Twinkle',
     optAnimWave: 'Wave',
     optAnimSteady: 'Steady',

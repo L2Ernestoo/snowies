@@ -2,6 +2,7 @@ import {
   DEFAULT_CONFIG,
   PRESETS,
   type LightsAnimation,
+  type LightsStyle,
   type SnowContrasting,
   type SnowiesPreset,
   type ToggleButtonPosition,
@@ -18,6 +19,7 @@ export interface PlaygroundState {
   };
   lights: {
     enabled: boolean;
+    style: LightsStyle;
     palette: 'classic' | 'warm' | 'ice';
     animation: LightsAnimation;
     backdrop: 'pine' | 'transparent' | 'dark';
@@ -195,6 +197,9 @@ export function generateCdnSnippet(state: PlaygroundState): string {
   }
   if (state.lights.enabled !== defaults.lights.enabled) {
     attrs.push(`data-lights="${state.lights.enabled}"`);
+  }
+  if (state.lights.enabled && state.lights.style !== defaults.lights.style) {
+    attrs.push(`data-lights-style="${state.lights.style}"`);
   }
   if (state.lights.enabled && state.lights.animation !== defaults.lights.animation) {
     attrs.push(`data-lights-animation="${state.lights.animation}"`);

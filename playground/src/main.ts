@@ -1,6 +1,7 @@
 import {
   createSnowies,
   type LightsAnimation,
+  type LightsStyle,
   type SnowContrasting,
   type SnowiesOptions,
   type SnowiesPreset,
@@ -52,6 +53,7 @@ const optToggle = el<HTMLInputElement>('opt-toggle');
 const optToggleMenu = el<HTMLInputElement>('opt-toggle-menu');
 const optDensity = el<HTMLSelectElement>('opt-density');
 const optContrasting = el<HTMLSelectElement>('opt-contrasting');
+const optLightsStyle = el<HTMLSelectElement>('opt-lights-style');
 const optPalette = el<HTMLSelectElement>('opt-palette');
 const optLightsAnim = el<HTMLSelectElement>('opt-lights-anim');
 const optBackdrop = el<HTMLSelectElement>('opt-backdrop');
@@ -105,6 +107,7 @@ function readState(): PlaygroundState {
     },
     lights: {
       enabled: optLights.checked,
+      style: optLightsStyle.value as LightsStyle,
       palette: optPalette.value as 'classic' | 'warm' | 'ice',
       animation: optLightsAnim.value as LightsAnimation,
       backdrop: optBackdrop.value as 'pine' | 'transparent' | 'dark',
@@ -233,6 +236,7 @@ function syncControlsFromState() {
   optDensity.value = String(config.snow.density);
   optLights.checked = config.lights.enabled;
   optLightsInteractive.checked = config.lights.interactive;
+  optLightsStyle.value = config.lights.style;
   optPalette.value = typeof config.lights.palette === 'string' ? config.lights.palette : 'classic';
   optLightsAnim.value = config.lights.animation;
   optBackdrop.value = config.lights.backdrop;
@@ -301,6 +305,7 @@ codeTabs.addEventListener('click', (event) => {
   optToggleMenu,
   optDensity,
   optContrasting,
+  optLightsStyle,
   optPalette,
   optLightsAnim,
   optBackdrop,

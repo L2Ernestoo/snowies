@@ -75,11 +75,11 @@ describe('createSnowies', () => {
   });
 
   it('supports runtime preset switching and custom toggle button styles', () => {
-    const controller = createSnowies({ preset: 'minimal', toggleButton: { persist: false } });
+    const controller = createSnowies({ preset: 'snow-only', toggleButton: { persist: false } });
     expect(document.querySelector('[data-snowies-lights]')).toBeNull();
 
     controller.update({
-      preset: 'festive',
+      preset: 'minimal',
       toggleButton: {
         variant: 'pill',
         textOn: 'Activo',
@@ -88,7 +88,13 @@ describe('createSnowies', () => {
       },
     });
 
-    expect(document.querySelector('[data-snowies-lights]')).not.toBeNull();
+    const lightsStrip = document
+      .querySelector('[data-snowies-lights]')
+      ?.shadowRoot?.querySelector('.strip');
+    expect(lightsStrip?.getAttribute('data-style')).toBe('minimal');
+    expect(lightsStrip?.querySelectorAll('.dot').length).toBeGreaterThan(0);
+    expect(lightsStrip?.querySelectorAll('.glint').length).toBeGreaterThan(0);
+
     const toggleHost = document.querySelector('[data-snowies-toggle]');
     expect(toggleHost?.shadowRoot?.textContent).toContain('Activo');
 
