@@ -18,6 +18,7 @@ export interface PlaygroundState {
     density: 'light' | 'medium' | 'heavy';
     contrasting: SnowContrasting;
     mouseWind: boolean;
+    accumulate: boolean;
   };
   lights: {
     enabled: boolean;
@@ -199,6 +200,9 @@ export function generateCdnSnippet(state: PlaygroundState): string {
   }
   if (state.snow.enabled && state.snow.mouseWind !== defaults.snow.mouseWind) {
     attrs.push(`data-mouse-wind="${state.snow.mouseWind}"`);
+  }
+  if (state.snow.enabled && state.snow.accumulate !== defaults.snow.accumulate) {
+    attrs.push(`data-snow-accumulate="${state.snow.accumulate}"`);
   }
   if (state.lights.enabled !== defaults.lights.enabled) {
     attrs.push(`data-lights="${state.lights.enabled}"`);

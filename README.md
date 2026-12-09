@@ -6,7 +6,7 @@ Live playground: https://l2ernestoo.github.io/snowies/
 
 ## Features
 
-- **Canvas 2D Snowfall**: 4 distinct styles (`classic` bokeh, `fine` delicate dust, `crystals` rotating 6-point sprites, `shimmer` twinkling flakes), pre-rendered offscreen sprites, automatic pause on hidden tabs (`visibilitychange`), interactive pointer breeze (`mouseWind`), and automatic light/dark background detection (`contrasting: 'auto'`).
+- **Canvas 2D Snowfall**: 4 distinct styles (`classic` bokeh, `fine` delicate dust, `crystals` rotating 6-point sprites, `shimmer` twinkling flakes), optional **interactive bottom snow accumulation** (`accumulate: true` — drifts build up along the bottom edge and scatter like wind when swept with the cursor), automatic pause on hidden tabs (`visibilitychange`), interactive pointer breeze (`mouseWind`), and automatic light/dark background detection (`contrasting: 'auto'`).
 - **Animated Fixed Top Lights**: Choose between hanging vintage bulbs (`style: 'classic'`) or slim top-edge sparkling micro-LED fairy lights (`style: 'minimal'`), with 3 animation modes (`twinkle`, `wave`, `steady`), always **click-through (`pointer-events: none`)** so fixed/sticky navbars underneath remain 100% clickable, with optional passive pointer hover glow (`lights.interactive: true | false`).
 - **Button Snow Burst**: Radial snow + SVG crystal burst on button clicks via event delegation.
 - **Button Snow (`buttonSnow`)**: Independent decorative organic snow resting on top of buttons with 2 styles (`subtle` and `fluffy`) and 2 modes (`manual` via `data-snowies-snow` by default, or `all` with `data-snowies-ignore` opt-out).

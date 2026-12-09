@@ -18,6 +18,7 @@ export interface PlaygroundCopy {
   secToggle: string;
   secSchedule: string;
   modSnow: string;
+  modSnowAccumulate: string;
   modMouseWind: string;
   modLights: string;
   modLightsInteractive: string;
@@ -102,6 +103,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     secToggle: 'Botón flotante',
     secSchedule: 'Programación por fechas',
     modSnow: 'Nieve (Canvas 2D)',
+    modSnowAccumulate: 'Acumular nieve abajo (interactiva)',
     modMouseWind: 'Brisa reactiva al cursor',
     modLights: 'Luces fijas arriba',
     modLightsInteractive: 'Brillo de luces al pasar el cursor',
@@ -187,6 +189,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     secToggle: 'Floating toggle',
     secSchedule: 'Date schedule',
     modSnow: 'Snowfall (Canvas 2D)',
+    modSnowAccumulate: 'Accumulate snow at bottom (interactive)',
     modMouseWind: 'Interactive pointer breeze',
     modLights: 'Fixed top lights',
     modLightsInteractive: 'Interactive lights hover glow',

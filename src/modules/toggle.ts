@@ -430,6 +430,10 @@ export function createToggleButton(
             <button type="button" data-val="medium">${esc(L.densityMedium)}</button>
             <button type="button" data-val="heavy">${esc(L.densityHeavy)}</button>
           </div>
+          <label class="row" style="font-size:11.5px;opacity:.88;padding-top:2px;">
+            <span>${esc(L.snowAccumulate)}</span>
+            <input type="checkbox" class="sw" data-field="snowAccumulate" />
+          </label>
         </div>
       </div>
 
@@ -535,6 +539,7 @@ export function createToggleButton(
     };
 
     setCheck('snowEnabled', snowOn);
+    setCheck('snowAccumulate', snowOn && cfg.snow.accumulate);
     setCheck('lightsEnabled', lightsOn);
     setCheck('buttonBurstEnabled', burstOn);
     setCheck('buttonSnowEnabled', btnSnowOn);

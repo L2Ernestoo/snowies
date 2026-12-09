@@ -13,6 +13,7 @@ export const es: SnowiesLabels = {
   snowFine: 'Fina',
   snowCrystals: 'Cristales',
   snowShimmer: 'Destello',
+  snowAccumulate: 'Acumular abajo',
   densityLight: 'Suave',
   densityMedium: 'Media',
   densityHeavy: 'Alta',

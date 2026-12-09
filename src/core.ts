@@ -32,6 +32,7 @@ function applyUserPrefs(
       ...(prefs.snowEnabled !== undefined ? { enabled: prefs.snowEnabled } : {}),
       ...(prefs.snowStyle !== undefined ? { style: prefs.snowStyle } : {}),
       ...(prefs.snowDensity !== undefined ? { density: prefs.snowDensity } : {}),
+      ...(prefs.snowAccumulate !== undefined ? { accumulate: prefs.snowAccumulate } : {}),
     },
     lights: {
       ...base.lights,

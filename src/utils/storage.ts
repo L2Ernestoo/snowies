@@ -10,6 +10,7 @@ export interface UserPreferences {
   snowEnabled?: boolean;
   snowStyle?: SnowStyle;
   snowDensity?: SnowDensity;
+  snowAccumulate?: boolean;
   lightsEnabled?: boolean;
   lightsStyle?: LightsStyle;
   lightsAnimation?: LightsAnimation;

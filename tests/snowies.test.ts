@@ -192,23 +192,30 @@ describe('createSnowies', () => {
     trigger?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
     expect(menu?.classList.contains('is-open')).toBe(true);
 
-    // Change lights palette to 'ice', button snow style to 'fluffy', and snow style to 'crystals'
+    // Change lights palette to 'ice', button snow style to 'fluffy', snow style to 'crystals', and enable floor snow accumulation
     shadow?.querySelector<HTMLButtonElement>('[data-seg="lightsPalette"] button[data-val="ice"]')?.click();
     shadow?.querySelector<HTMLButtonElement>('[data-seg="buttonSnowStyle"] button[data-val="fluffy"]')?.click();
     shadow?.querySelector<HTMLButtonElement>('[data-seg="snowStyle"] button[data-val="crystals"]')?.click();
+    const accInput = shadow?.querySelector<HTMLInputElement>('input[data-field="snowAccumulate"]');
+    if (accInput) {
+      accInput.checked = true;
+      accInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
 
     // Menu stays open while tweaking preferences
     expect(menu?.classList.contains('is-open')).toBe(true);
     expect(controller.getState().config.lights.palette).toBe('ice');
     expect(controller.getState().config.buttonSnow.style).toBe('fluffy');
     expect(controller.getState().config.snow.style).toBe('crystals');
-    expect(window.localStorage.getItem('test:menu:prefs')).toContain('"snowStyle":"crystals"');
+    expect(controller.getState().config.snow.accumulate).toBe(true);
+    expect(window.localStorage.getItem('test:menu:prefs')).toContain('"snowAccumulate":true');
 
     // Reset restores defaults and clears stored prefs
     shadow?.querySelector<HTMLButtonElement>('[data-action="reset"]')?.click();
     expect(controller.getState().config.lights.palette).toBe('classic');
     expect(controller.getState().config.buttonSnow.style).toBe('subtle');
     expect(controller.getState().config.snow.style).toBe('classic');
+    expect(controller.getState().config.snow.accumulate).toBe(false);
     expect(window.localStorage.getItem('test:menu:prefs')).toBeNull();
 
     // Disabling menu removes popover element

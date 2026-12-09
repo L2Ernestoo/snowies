@@ -45,6 +45,7 @@ const snowies = createSnowies({
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const optSnow = el<HTMLInputElement>('opt-snow');
+const optSnowAccumulate = el<HTMLInputElement>('opt-snow-accumulate');
 const optMouseWind = el<HTMLInputElement>('opt-mouse-wind');
 const optLights = el<HTMLInputElement>('opt-lights');
 const optLightsInteractive = el<HTMLInputElement>('opt-lights-interactive');
@@ -107,6 +108,7 @@ function readState(): PlaygroundState {
       density: optDensity.value as 'light' | 'medium' | 'heavy',
       contrasting: parseContrasting(optContrasting.value),
       mouseWind: optMouseWind.checked,
+      accumulate: optSnowAccumulate.checked,
     },
     lights: {
       enabled: optLights.checked,
@@ -234,6 +236,7 @@ function syncFromControls() {
 function syncControlsFromState() {
   const { config } = snowies.getState();
   optSnow.checked = config.snow.enabled;
+  optSnowAccumulate.checked = config.snow.accumulate;
   optMouseWind.checked = config.snow.mouseWind;
   optSnowStyle.value = config.snow.style;
   optContrasting.value = String(config.snow.contrasting);
@@ -300,6 +303,7 @@ codeTabs.addEventListener('click', (event) => {
 
 [
   optSnow,
+  optSnowAccumulate,
   optMouseWind,
   optLights,
   optLightsInteractive,

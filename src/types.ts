@@ -36,6 +36,10 @@ export interface SnowOptions {
   wind: boolean;
   /** Subtle breeze reacting to pointer movement. Default: true. */
   mouseWind: boolean;
+  /** Accumulate organic snow drifts along the bottom edge of the viewport with interactive mouse sweep. Default: false. */
+  accumulate: boolean;
+  /** Maximum height in px of the accumulated bottom snow bank. Default: 36. */
+  maxPileHeight: number;
   /** CSS z-index for the snow canvas. Default: 9990. */
   zIndex: number;
 }
@@ -152,6 +156,7 @@ export interface SnowiesLabels {
   snowFine: string;
   snowCrystals: string;
   snowShimmer: string;
+  snowAccumulate: string;
   densityLight: string;
   densityMedium: string;
   densityHeavy: string;

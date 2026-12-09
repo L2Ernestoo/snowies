@@ -45,14 +45,17 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   const snow = parseBoolAttr(el.getAttribute('data-snow'));
   const snowStyle = el.getAttribute('data-snow-style');
   const mouseWind = parseBoolAttr(el.getAttribute('data-mouse-wind'));
+  const snowAccumulate = parseBoolAttr(el.getAttribute('data-snow-accumulate'));
   if (
     snow !== undefined ||
     mouseWind !== undefined ||
+    snowAccumulate !== undefined ||
     (snowStyle && VALID_SNOW_STYLES.has(snowStyle))
   ) {
     options.snow = {
       ...(snow !== undefined ? { enabled: snow } : {}),
       ...(mouseWind !== undefined ? { mouseWind } : {}),
+      ...(snowAccumulate !== undefined ? { accumulate: snowAccumulate } : {}),
       ...(snowStyle && VALID_SNOW_STYLES.has(snowStyle)
         ? { style: snowStyle as SnowStyle }
         : {}),
