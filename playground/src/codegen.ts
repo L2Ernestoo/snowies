@@ -4,6 +4,7 @@ import {
   type LightsAnimation,
   type LightsStyle,
   type SnowContrasting,
+  type SnowStyle,
   type SnowiesPreset,
   type ToggleButtonPosition,
 } from '../../src/index';
@@ -13,6 +14,7 @@ export interface PlaygroundState {
   preset: SnowiesPreset;
   snow: {
     enabled: boolean;
+    style: SnowStyle;
     density: 'light' | 'medium' | 'heavy';
     contrasting: SnowContrasting;
     mouseWind: boolean;
@@ -191,6 +193,9 @@ export function generateCdnSnippet(state: PlaygroundState): string {
 
   if (state.snow.enabled !== defaults.snow.enabled) {
     attrs.push(`data-snow="${state.snow.enabled}"`);
+  }
+  if (state.snow.enabled && state.snow.style !== defaults.snow.style) {
+    attrs.push(`data-snow-style="${state.snow.style}"`);
   }
   if (state.snow.enabled && state.snow.mouseWind !== defaults.snow.mouseWind) {
     attrs.push(`data-mouse-wind="${state.snow.mouseWind}"`);

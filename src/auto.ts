@@ -2,6 +2,7 @@ import { createSnowies } from './core';
 import type {
   LightsAnimation,
   LightsStyle,
+  SnowStyle,
   SnowiesController,
   SnowiesOptions,
   SnowiesPreset,
@@ -24,6 +25,7 @@ const VALID_POSITIONS: ReadonlySet<string> = new Set([
 
 const VALID_ANIMATIONS: ReadonlySet<string> = new Set(['twinkle', 'wave', 'steady']);
 const VALID_LIGHT_STYLES: ReadonlySet<string> = new Set(['classic', 'minimal']);
+const VALID_SNOW_STYLES: ReadonlySet<string> = new Set(['classic', 'fine', 'crystals', 'shimmer']);
 
 export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesController | null {
   if (typeof document === 'undefined') return null;
@@ -41,11 +43,19 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   if (preset) options.preset = preset;
 
   const snow = parseBoolAttr(el.getAttribute('data-snow'));
+  const snowStyle = el.getAttribute('data-snow-style');
   const mouseWind = parseBoolAttr(el.getAttribute('data-mouse-wind'));
-  if (snow !== undefined || mouseWind !== undefined) {
+  if (
+    snow !== undefined ||
+    mouseWind !== undefined ||
+    (snowStyle && VALID_SNOW_STYLES.has(snowStyle))
+  ) {
     options.snow = {
       ...(snow !== undefined ? { enabled: snow } : {}),
       ...(mouseWind !== undefined ? { mouseWind } : {}),
+      ...(snowStyle && VALID_SNOW_STYLES.has(snowStyle)
+        ? { style: snowStyle as SnowStyle }
+        : {}),
     };
   }
 

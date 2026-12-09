@@ -14,6 +14,10 @@ export const DEFAULT_LABELS: SnowiesLabels = {
   menuTitle: 'Snowies',
   reset: 'Reset',
   snow: 'Snow',
+  snowClassic: 'Classic',
+  snowFine: 'Fine',
+  snowCrystals: 'Crystals',
+  snowShimmer: 'Shimmer',
   densityLight: 'Light',
   densityMedium: 'Med',
   densityHeavy: 'Heavy',
@@ -40,6 +44,7 @@ export const DEFAULT_CONFIG: ResolvedSnowiesConfig = {
   schedule: false,
   snow: {
     enabled: true,
+    style: 'classic',
     density: 'medium',
     contrasting: 'auto',
     speed: 1,
@@ -107,7 +112,14 @@ export const PRESETS: Record<SnowiesPreset, Partial<SnowiesOptions>> = {
     toggleButton: { enabled: true, variant: 'icon', theme: 'minimal' },
   },
   minimal: {
-    snow: { enabled: true, density: 'light', contrasting: 'auto', speed: 0.85, mouseWind: false },
+    snow: {
+      enabled: true,
+      style: 'fine',
+      density: 'light',
+      contrasting: 'auto',
+      speed: 0.85,
+      mouseWind: false,
+    },
     lights: {
       enabled: true,
       position: 'fixed',

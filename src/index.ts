@@ -29,6 +29,7 @@ export type {
   SnowContrasting,
   SnowDensity,
   SnowOptions,
+  SnowStyle,
   SnowiesController,
   SnowiesLabels,
   SnowiesOptions,

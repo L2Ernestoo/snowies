@@ -25,6 +25,7 @@ export interface PlaygroundCopy {
   modButtonSnow: string;
   modToggle: string;
   modToggleMenu: string;
+  lblSnowStyle: string;
   lblDensity: string;
   lblContrasting: string;
   lblLightsStyle: string;
@@ -40,6 +41,10 @@ export interface PlaygroundCopy {
   lblTextOn: string;
   lblTextOff: string;
   tabPrompt: string;
+  optSnowClassic: string;
+  optSnowFine: string;
+  optSnowCrystals: string;
+  optSnowShimmer: string;
   optContrastAuto: string;
   optContrastFalse: string;
   optContrastTrue: string;
@@ -104,6 +109,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modButtonSnow: 'Nieve encima de botones',
     modToggle: 'Botón flotante ON/OFF',
     modToggleMenu: 'Menú de ajustes (clic derecho)',
+    lblSnowStyle: 'Estilo',
     lblDensity: 'Densidad',
     lblContrasting: 'Contraste',
     lblLightsStyle: 'Estilo',
@@ -119,6 +125,10 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     lblTextOn: 'Texto activo',
     lblTextOff: 'Texto pausado',
     tabPrompt: 'AI Prompt',
+    optSnowClassic: 'Clásica',
+    optSnowFine: 'Polvo fino (fine)',
+    optSnowCrystals: 'Cristales (crystals)',
+    optSnowShimmer: 'Destello (shimmer)',
     optContrastAuto: 'Automático',
     optContrastFalse: 'Blanco (oscuro)',
     optContrastTrue: 'Azul hielo (claro)',
@@ -184,6 +194,7 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modButtonSnow: 'Snow on top of buttons',
     modToggle: 'Floating ON/OFF toggle',
     modToggleMenu: 'Right-click settings menu',
+    lblSnowStyle: 'Style',
     lblDensity: 'Density',
     lblContrasting: 'Contrast',
     lblLightsStyle: 'Style',
@@ -199,6 +210,10 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     lblTextOn: 'Active label',
     lblTextOff: 'Paused label',
     tabPrompt: 'AI Prompt',
+    optSnowClassic: 'Classic',
+    optSnowFine: 'Fine dust',
+    optSnowCrystals: 'Crystals',
+    optSnowShimmer: 'Shimmer',
     optContrastAuto: 'Auto',
     optContrastFalse: 'White (dark bg)',
     optContrastTrue: 'Ice blue (light bg)',

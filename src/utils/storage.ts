@@ -3,10 +3,12 @@ import type {
   LightsAnimation,
   LightsStyle,
   SnowDensity,
+  SnowStyle,
 } from '../types';
 
 export interface UserPreferences {
   snowEnabled?: boolean;
+  snowStyle?: SnowStyle;
   snowDensity?: SnowDensity;
   lightsEnabled?: boolean;
   lightsStyle?: LightsStyle;

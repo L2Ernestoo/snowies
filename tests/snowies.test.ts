@@ -192,20 +192,23 @@ describe('createSnowies', () => {
     trigger?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
     expect(menu?.classList.contains('is-open')).toBe(true);
 
-    // Change lights palette to 'ice' and button snow style to 'fluffy'
+    // Change lights palette to 'ice', button snow style to 'fluffy', and snow style to 'crystals'
     shadow?.querySelector<HTMLButtonElement>('[data-seg="lightsPalette"] button[data-val="ice"]')?.click();
     shadow?.querySelector<HTMLButtonElement>('[data-seg="buttonSnowStyle"] button[data-val="fluffy"]')?.click();
+    shadow?.querySelector<HTMLButtonElement>('[data-seg="snowStyle"] button[data-val="crystals"]')?.click();
 
     // Menu stays open while tweaking preferences
     expect(menu?.classList.contains('is-open')).toBe(true);
     expect(controller.getState().config.lights.palette).toBe('ice');
     expect(controller.getState().config.buttonSnow.style).toBe('fluffy');
-    expect(window.localStorage.getItem('test:menu:prefs')).toContain('"lightsPalette":"ice"');
+    expect(controller.getState().config.snow.style).toBe('crystals');
+    expect(window.localStorage.getItem('test:menu:prefs')).toContain('"snowStyle":"crystals"');
 
     // Reset restores defaults and clears stored prefs
     shadow?.querySelector<HTMLButtonElement>('[data-action="reset"]')?.click();
     expect(controller.getState().config.lights.palette).toBe('classic');
     expect(controller.getState().config.buttonSnow.style).toBe('subtle');
+    expect(controller.getState().config.snow.style).toBe('classic');
     expect(window.localStorage.getItem('test:menu:prefs')).toBeNull();
 
     // Disabling menu removes popover element

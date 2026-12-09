@@ -8,6 +8,7 @@ export type SnowiesPreset =
 
 export type SnowDensity = 'light' | 'medium' | 'heavy' | number;
 export type SnowContrasting = boolean | 'auto';
+export type SnowStyle = 'classic' | 'fine' | 'crystals' | 'shimmer';
 
 export interface BulbColor {
   color: string;
@@ -20,6 +21,8 @@ export type LightsStyle = 'classic' | 'minimal';
 
 export interface SnowOptions {
   enabled: boolean;
+  /** Visual snow style: 'classic' (bokeh), 'fine' (delicate dust), 'crystals' (rotating 6-point), 'shimmer' (sparkling). Default: 'classic'. */
+  style: SnowStyle;
   /** Number of flakes or named density preset. Default: 'medium' (90 desktop / 48 mobile). */
   density: SnowDensity;
   /**
@@ -145,6 +148,10 @@ export interface SnowiesLabels {
   menuTitle: string;
   reset: string;
   snow: string;
+  snowClassic: string;
+  snowFine: string;
+  snowCrystals: string;
+  snowShimmer: string;
   densityLight: string;
   densityMedium: string;
   densityHeavy: string;

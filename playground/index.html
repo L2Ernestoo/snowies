@@ -15,7 +15,7 @@
             <path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>
           </svg>
           <span class="brand-name">snowies</span>
-          <span class="version">v0.7.0</span>
+          <span class="version">v0.8.0</span>
         </div>
 
         <div class="topbar-actions">
@@ -110,7 +110,16 @@
 
             <div class="settings-section" id="sec-snow">
               <div class="section-label" data-i18n="secSnow">Snowfall</div>
-              <div class="fields-2">
+              <div class="fields-3">
+                <div class="field">
+                  <label for="opt-snow-style" data-i18n="lblSnowStyle">Style</label>
+                  <select id="opt-snow-style">
+                    <option value="classic" selected data-i18n="optSnowClassic">Classic</option>
+                    <option value="fine" data-i18n="optSnowFine">Fine dust</option>
+                    <option value="crystals" data-i18n="optSnowCrystals">Crystals</option>
+                    <option value="shimmer" data-i18n="optSnowShimmer">Shimmer</option>
+                  </select>
+                </div>
                 <div class="field">
                   <label for="opt-density" data-i18n="lblDensity">Density</label>
                   <select id="opt-density">

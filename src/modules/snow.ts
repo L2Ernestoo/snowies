@@ -1,4 +1,4 @@
-import type { SnowContrasting, SnowDensity, SnowOptions } from '../types';
+import type { SnowContrasting, SnowDensity, SnowOptions, SnowStyle } from '../types';
 
 export interface SnowModule {
   destroy(): void;
@@ -12,8 +12,12 @@ interface Flake {
   driftAmp: number;
   driftFreq: number;
   phase: number;
+  twinkleFreq: number;
+  rot: number;
+  rotSpeed: number;
   opacity: number;
   layer: 0 | 1 | 2;
+  isCrystal: boolean;
 }
 
 const DENSITY_MAP: Record<'light' | 'medium' | 'heavy', number> = {
@@ -22,12 +26,14 @@ const DENSITY_MAP: Record<'light' | 'medium' | 'heavy', number> = {
   heavy: 150,
 };
 
-function resolveCount(density: SnowDensity, viewportWidth: number): number {
+function resolveCount(density: SnowDensity, viewportWidth: number, style: SnowStyle): number {
   const base =
     typeof density === 'number'
       ? Math.max(0, Math.min(400, Math.round(density)))
       : (DENSITY_MAP[density] ?? 90);
-  return viewportWidth <= 640 ? Math.max(12, Math.round(base * 0.53)) : base;
+  const styleMult = style === 'fine' ? 1.25 : style === 'crystals' ? 0.85 : 1;
+  const adjusted = Math.round(base * styleMult);
+  return viewportWidth <= 640 ? Math.max(12, Math.round(adjusted * 0.53)) : adjusted;
 }
 
 function createPrng(initialSeed = 202611): () => number {
@@ -90,9 +96,9 @@ function createFlakeSprite(contrasting: boolean, soft: boolean): HTMLCanvasEleme
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
 
   if (contrasting) {
-    grad.addColorStop(0, 'rgba(215, 237, 255, 1)');
-    grad.addColorStop(soft ? 0.45 : 0.6, 'rgba(176, 217, 250, 0.9)');
-    grad.addColorStop(soft ? 0.78 : 0.85, 'rgba(71, 130, 180, 0.35)');
+    grad.addColorStop(0, 'rgba(200, 230, 255, 1)');
+    grad.addColorStop(soft ? 0.45 : 0.6, 'rgba(148, 200, 245, 0.9)');
+    grad.addColorStop(soft ? 0.78 : 0.85, 'rgba(71, 130, 180, 0.32)');
     grad.addColorStop(1, 'rgba(71, 130, 180, 0)');
   } else {
     grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
@@ -106,13 +112,58 @@ function createFlakeSprite(contrasting: boolean, soft: boolean): HTMLCanvasEleme
   return sprite;
 }
 
+function createCrystalSprite(contrasting: boolean): HTMLCanvasElement | null {
+  if (typeof document === 'undefined') return null;
+  const size = 28;
+  const sprite = document.createElement('canvas');
+  sprite.width = size;
+  sprite.height = size;
+  const ctx = sprite.getContext('2d');
+  if (!ctx) return null;
+
+  const half = size / 2;
+  const r = half - 2.5;
+
+  ctx.translate(half, half);
+  ctx.strokeStyle = contrasting ? '#5b9bd5' : '#ffffff';
+  ctx.lineWidth = 1.35;
+  ctx.lineCap = 'round';
+
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(-r, 0);
+    ctx.lineTo(r, 0);
+    ctx.stroke();
+
+    const b = r * 0.56;
+    const arm = r * 0.28;
+    ctx.beginPath();
+    ctx.moveTo(b, 0);
+    ctx.lineTo(b + arm * 0.72, arm * 0.72);
+    ctx.moveTo(b, 0);
+    ctx.lineTo(b + arm * 0.72, -arm * 0.72);
+    ctx.moveTo(-b, 0);
+    ctx.lineTo(-b - arm * 0.72, arm * 0.72);
+    ctx.moveTo(-b, 0);
+    ctx.lineTo(-b - arm * 0.72, -arm * 0.72);
+    ctx.stroke();
+
+    ctx.rotate(Math.PI / 3);
+  }
+
+  return sprite;
+}
+
 export function createSnow(options: SnowOptions): SnowModule {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
     return { destroy() {} };
   }
 
+  const snowStyle: SnowStyle = options.style ?? 'classic';
+
   const canvas = document.createElement('canvas');
   canvas.setAttribute('data-snowies-snow', '');
+  canvas.setAttribute('data-style', snowStyle);
   canvas.setAttribute('aria-hidden', 'true');
   Object.assign(canvas.style, {
     position: 'fixed',
@@ -133,6 +184,7 @@ export function createSnow(options: SnowOptions): SnowModule {
   let isContrasting = resolveContrasting(options.contrasting);
   let sharpSprite = createFlakeSprite(isContrasting, false);
   let softSprite = createFlakeSprite(isContrasting, true);
+  let crystalSprite = snowStyle === 'crystals' ? createCrystalSprite(isContrasting) : null;
 
   const refreshContrasting = () => {
     if (options.contrasting !== 'auto') return;
@@ -141,6 +193,9 @@ export function createSnow(options: SnowOptions): SnowModule {
       isContrasting = next;
       sharpSprite = createFlakeSprite(isContrasting, false);
       softSprite = createFlakeSprite(isContrasting, true);
+      if (snowStyle === 'crystals') {
+        crystalSprite = createCrystalSprite(isContrasting);
+      }
     }
   };
 
@@ -152,26 +207,56 @@ export function createSnow(options: SnowOptions): SnowModule {
   let paused = document.visibilityState === 'hidden';
   let destroyed = false;
 
-  // Smooth interactive pointer breeze
   let targetWind = 0;
   let currentWind = 0;
 
   const initFlakes = () => {
     const random = createPrng(202611);
-    const count = resolveCount(options.density, width);
+    const count = resolveCount(options.density, width, snowStyle);
     const speedMult = Math.max(0.1, options.speed);
 
     flakes = Array.from({ length: count }, (_, index) => {
       const depth = index % 9;
       const layer: 0 | 1 | 2 = depth < 4 ? 0 : depth < 7 ? 1 : 2;
-      const radius =
-        layer === 0
-          ? 1.4 + (index % 2) * 0.7
-          : layer === 1
-            ? 2.4 + (index % 3) * 0.8
-            : 4.0 + (index % 4) * 1.0;
+      let radius: number;
+      let durationSec: number;
+      let opacity: number;
+      let isCrystal = false;
 
-      const durationSec = (layer === 0 ? 16 : layer === 1 ? 11 : 8) + random() * 6;
+      if (snowStyle === 'fine') {
+        radius =
+          layer === 0
+            ? 0.65 + random() * 0.45
+            : layer === 1
+              ? 1.1 + random() * 0.55
+              : 1.65 + random() * 0.6;
+        durationSec = (layer === 0 ? 22 : layer === 1 ? 16 : 12) + random() * 7;
+        opacity = layer === 0 ? 0.3 : layer === 1 ? 0.54 : 0.78;
+      } else if (snowStyle === 'crystals') {
+        isCrystal = index % 3 === 0;
+        radius = isCrystal ? 3.2 + random() * 2.6 : 0.8 + random() * 0.9;
+        durationSec = (isCrystal ? 14 : 18) + random() * 8;
+        opacity = isCrystal ? 0.42 + random() * 0.36 : 0.32 + random() * 0.34;
+      } else if (snowStyle === 'shimmer') {
+        radius =
+          layer === 0
+            ? 0.8 + random() * 0.45
+            : layer === 1
+              ? 1.35 + random() * 0.6
+              : 2.0 + random() * 0.7;
+        durationSec = (layer === 0 ? 20 : layer === 1 ? 15 : 11) + random() * 6;
+        opacity = layer === 0 ? 0.35 : layer === 1 ? 0.62 : 0.86;
+      } else {
+        radius =
+          layer === 0
+            ? 1.4 + (index % 2) * 0.7
+            : layer === 1
+              ? 2.4 + (index % 3) * 0.8
+              : 4.0 + (index % 4) * 1.0;
+        durationSec = (layer === 0 ? 16 : layer === 1 ? 11 : 8) + random() * 6;
+        opacity = layer === 0 ? 0.38 : layer === 1 ? 0.68 : 0.84;
+      }
+
       const speedY = ((height + 40) / durationSec) * speedMult;
 
       return {
@@ -179,11 +264,17 @@ export function createSnow(options: SnowOptions): SnowModule {
         y: random() * (height + 40) - 20,
         radius,
         speedY,
-        driftAmp: options.wind ? (18 + random() * 44) * (layer === 2 ? 1.25 : 0.85) : 0,
-        driftFreq: 0.35 + random() * 0.55,
+        driftAmp: options.wind
+          ? (16 + random() * 38) * (snowStyle === 'fine' ? 0.7 : layer === 2 ? 1.2 : 0.85)
+          : 0,
+        driftFreq: 0.32 + random() * 0.52,
         phase: random() * Math.PI * 2,
-        opacity: layer === 0 ? 0.38 : layer === 1 ? 0.68 : 0.84,
+        twinkleFreq: 1.4 + random() * 2.4,
+        rot: random() * Math.PI,
+        rotSpeed: (random() - 0.5) * 0.45,
+        opacity,
         layer,
+        isCrystal,
       };
     });
   };
@@ -215,6 +306,7 @@ export function createSnow(options: SnowOptions): SnowModule {
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       f.y += f.speedY * dt;
+      if (f.isCrystal) f.rot += f.rotSpeed * dt;
 
       if (options.mouseWind && Math.abs(currentWind) > 0.002) {
         f.x += currentWind * 58 * (0.45 + f.layer * 0.42) * dt;
@@ -234,17 +326,50 @@ export function createSnow(options: SnowOptions): SnowModule {
       if (f.y < 36) edgeFade = Math.max(0, (f.y + 12) / 48);
       else if (f.y > height - 60) edgeFade = Math.max(0, (height - f.y) / 60);
 
-      ctx.globalAlpha = f.opacity * edgeFade;
+      let alpha = f.opacity * edgeFade;
+      if (snowStyle === 'shimmer') {
+        const pulse = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(t * f.twinkleFreq + f.phase));
+        alpha *= pulse;
+      }
 
-      const sprite = f.layer === 2 ? softSprite : sharpSprite;
-      if (sprite) {
-        const drawSize = f.radius * (f.layer === 2 ? 3.2 : 2.5);
-        ctx.drawImage(sprite, drawX - drawSize / 2, f.y - drawSize / 2, drawSize, drawSize);
+      ctx.globalAlpha = alpha;
+
+      if (snowStyle === 'crystals' && f.isCrystal && crystalSprite) {
+        const drawSize = f.radius * 2.2;
+        ctx.save();
+        ctx.translate(drawX, f.y);
+        ctx.rotate(f.rot);
+        ctx.drawImage(crystalSprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+        ctx.restore();
+      } else if (snowStyle === 'fine' || snowStyle === 'shimmer') {
+        if (sharpSprite) {
+          const drawSize = f.radius * 2.4;
+          ctx.drawImage(sharpSprite, drawX - drawSize / 2, f.y - drawSize / 2, drawSize, drawSize);
+        }
+        if (snowStyle === 'shimmer' && f.layer === 2 && alpha > 0.58) {
+          ctx.strokeStyle = isContrasting
+            ? 'rgba(91, 155, 213, 0.75)'
+            : 'rgba(255, 255, 255, 0.85)';
+          ctx.lineWidth = 0.7;
+          const arm = f.radius * 2.1;
+          ctx.beginPath();
+          ctx.moveTo(drawX - arm, f.y);
+          ctx.lineTo(drawX + arm, f.y);
+          ctx.moveTo(drawX, f.y - arm);
+          ctx.lineTo(drawX, f.y + arm);
+          ctx.stroke();
+        }
       } else {
-        ctx.fillStyle = isContrasting ? '#d7edff' : '#ffffff';
-        ctx.beginPath();
-        ctx.arc(drawX, f.y, f.radius, 0, Math.PI * 2);
-        ctx.fill();
+        const sprite = f.layer === 2 ? softSprite : sharpSprite;
+        if (sprite) {
+          const drawSize = f.radius * (f.layer === 2 ? 3.2 : 2.5);
+          ctx.drawImage(sprite, drawX - drawSize / 2, f.y - drawSize / 2, drawSize, drawSize);
+        } else {
+          ctx.fillStyle = isContrasting ? '#d7edff' : '#ffffff';
+          ctx.beginPath();
+          ctx.arc(drawX, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
 

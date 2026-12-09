@@ -3,6 +3,7 @@ import {
   type LightsAnimation,
   type LightsStyle,
   type SnowContrasting,
+  type SnowStyle,
   type SnowiesOptions,
   type SnowiesPreset,
   type ToggleButtonPosition,
@@ -51,6 +52,7 @@ const optBurst = el<HTMLInputElement>('opt-burst');
 const optButtonSnow = el<HTMLInputElement>('opt-button-snow');
 const optToggle = el<HTMLInputElement>('opt-toggle');
 const optToggleMenu = el<HTMLInputElement>('opt-toggle-menu');
+const optSnowStyle = el<HTMLSelectElement>('opt-snow-style');
 const optDensity = el<HTMLSelectElement>('opt-density');
 const optContrasting = el<HTMLSelectElement>('opt-contrasting');
 const optLightsStyle = el<HTMLSelectElement>('opt-lights-style');
@@ -101,6 +103,7 @@ function readState(): PlaygroundState {
     preset: currentPreset,
     snow: {
       enabled: optSnow.checked,
+      style: optSnowStyle.value as SnowStyle,
       density: optDensity.value as 'light' | 'medium' | 'heavy',
       contrasting: parseContrasting(optContrasting.value),
       mouseWind: optMouseWind.checked,
@@ -232,6 +235,7 @@ function syncControlsFromState() {
   const { config } = snowies.getState();
   optSnow.checked = config.snow.enabled;
   optMouseWind.checked = config.snow.mouseWind;
+  optSnowStyle.value = config.snow.style;
   optContrasting.value = String(config.snow.contrasting);
   optDensity.value = String(config.snow.density);
   optLights.checked = config.lights.enabled;
@@ -303,6 +307,7 @@ codeTabs.addEventListener('click', (event) => {
   optButtonSnow,
   optToggle,
   optToggleMenu,
+  optSnowStyle,
   optDensity,
   optContrasting,
   optLightsStyle,
