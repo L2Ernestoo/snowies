@@ -261,4 +261,23 @@ describe('createSnowies', () => {
 
     controller.destroy();
   });
+
+  it('keeps holiday scene off by default and mounts Santa & snowmen when enabled', () => {
+    const controller = createSnowies({ preset: 'classic', toggleButton: { persist: false } });
+    expect(document.querySelector('[data-snowies-scene]')).toBeNull();
+
+    controller.update({
+      scene: { santa: true, snowmen: true },
+      toggleButton: { persist: false },
+    });
+
+    const sceneHost = document.querySelector<HTMLElement>('[data-snowies-scene]');
+    expect(sceneHost).not.toBeNull();
+    expect(sceneHost?.style.pointerEvents).toBe('none');
+    expect(sceneHost?.shadowRoot?.querySelector('.santa')).not.toBeNull();
+    expect(sceneHost?.shadowRoot?.querySelectorAll('.snowman').length).toBe(2);
+
+    controller.destroy();
+    expect(document.querySelector('[data-snowies-scene]')).toBeNull();
+  });
 });

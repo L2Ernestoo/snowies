@@ -24,6 +24,8 @@ export interface PlaygroundCopy {
   modLightsInteractive: string;
   modBurst: string;
   modButtonSnow: string;
+  modSanta: string;
+  modSnowmen: string;
   modToggle: string;
   modToggleMenu: string;
   lblSnowStyle: string;
@@ -109,6 +111,8 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modLightsInteractive: 'Brillo de luces al pasar el cursor',
     modBurst: 'Snow burst al hacer clic',
     modButtonSnow: 'Nieve encima de botones',
+    modSanta: 'Trineo de Santa con renos',
+    modSnowmen: 'Muñecos de nieve abajo',
     modToggle: 'Botón flotante ON/OFF',
     modToggleMenu: 'Menú de ajustes (clic derecho)',
     lblSnowStyle: 'Estilo',
@@ -195,6 +199,8 @@ export const PLAYGROUND_COPY: Record<PlaygroundLang, PlaygroundCopy> = {
     modLightsInteractive: 'Interactive lights hover glow',
     modBurst: 'Click snow burst',
     modButtonSnow: 'Snow on top of buttons',
+    modSanta: 'Santa & reindeer sleigh',
+    modSnowmen: 'Waving snowmen at bottom',
     modToggle: 'Floating ON/OFF toggle',
     modToggleMenu: 'Right-click settings menu',
     lblSnowStyle: 'Style',

@@ -479,6 +479,17 @@ export function createToggleButton(
           </div>
         </div>
       </div>
+
+      <div class="group">
+        <label class="row">
+          <span>${esc(L.sceneSanta)}</span>
+          <input type="checkbox" class="sw" data-field="sceneSanta" />
+        </label>
+        <label class="row">
+          <span>${esc(L.sceneSnowmen)}</span>
+          <input type="checkbox" class="sw" data-field="sceneSnowmen" />
+        </label>
+      </div>
     `;
 
     menuEl.addEventListener('change', (event) => {
@@ -543,6 +554,8 @@ export function createToggleButton(
     setCheck('lightsEnabled', lightsOn);
     setCheck('buttonBurstEnabled', burstOn);
     setCheck('buttonSnowEnabled', btnSnowOn);
+    setCheck('sceneSanta', active && cfg.scene.enabled && cfg.scene.santa);
+    setCheck('sceneSnowmen', active && cfg.scene.enabled && cfg.scene.snowmen);
 
     menuEl.querySelector('[data-sub="snow"]')?.classList.toggle('is-dim', !snowOn);
     menuEl.querySelector('[data-sub="lights"]')?.classList.toggle('is-dim', !lightsOn);

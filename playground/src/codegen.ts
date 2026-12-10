@@ -36,6 +36,10 @@ export interface PlaygroundState {
     style: 'subtle' | 'fluffy';
     mode: 'manual' | 'all';
   };
+  scene: {
+    santa: boolean;
+    snowmen: boolean;
+  };
   toggleButton: {
     enabled: boolean;
     menu: boolean;
@@ -152,6 +156,13 @@ export function buildMinimalOptions(state: PlaygroundState): Record<string, unkn
   const buttonSnowDiff = diffModule(state.buttonSnow, defaults.buttonSnow);
   if (buttonSnowDiff !== undefined) out.buttonSnow = buttonSnowDiff;
 
+  if (state.scene.santa || state.scene.snowmen) {
+    out.scene = {
+      ...(state.scene.santa ? { santa: true } : { santa: false }),
+      ...(state.scene.snowmen ? { snowmen: true } : { snowmen: false }),
+    };
+  }
+
   const toggleCleaned = {
     enabled: state.toggleButton.enabled,
     menu: state.toggleButton.menu,
@@ -221,6 +232,12 @@ export function generateCdnSnippet(state: PlaygroundState): string {
   }
   if (state.buttonSnow.enabled !== defaults.buttonSnow.enabled) {
     attrs.push(`data-button-snow="${state.buttonSnow.enabled}"`);
+  }
+  if (state.scene.santa) {
+    attrs.push('data-santa="true"');
+  }
+  if (state.scene.snowmen) {
+    attrs.push('data-snowmen="true"');
   }
   if (state.toggleButton.enabled !== defaults.toggleButton.enabled) {
     attrs.push(`data-toggle="${state.toggleButton.enabled}"`);

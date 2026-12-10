@@ -7,6 +7,7 @@ export { createSnow, type SnowModule } from './modules/snow';
 export { createLights, type LightsModule } from './modules/lights';
 export { createButtonBurst, type ButtonBurstModule } from './modules/buttonBurst';
 export { createButtonSnow, type ButtonSnowModule } from './modules/buttonSnow';
+export { createScene, type SceneModule } from './modules/scene';
 export {
   createToggleButton,
   type ToggleMenuCallbacks,
@@ -25,6 +26,7 @@ export type {
   LightsPalette,
   LightsStyle,
   ResolvedSnowiesConfig,
+  SceneOptions,
   ScheduleOptions,
   SnowContrasting,
   SnowDensity,

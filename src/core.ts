@@ -1,6 +1,7 @@
 import { createButtonBurst, type ButtonBurstModule } from './modules/buttonBurst';
 import { createButtonSnow, type ButtonSnowModule } from './modules/buttonSnow';
 import { createLights, type LightsModule } from './modules/lights';
+import { createScene, type SceneModule } from './modules/scene';
 import { createSnow, type SnowModule } from './modules/snow';
 import { createToggleButton, type ToggleModule } from './modules/toggle';
 import type {
@@ -50,6 +51,17 @@ function applyUserPrefs(
       ...(prefs.buttonSnowEnabled !== undefined ? { enabled: prefs.buttonSnowEnabled } : {}),
       ...(prefs.buttonSnowStyle !== undefined ? { style: prefs.buttonSnowStyle } : {}),
     },
+    scene: (() => {
+      const santa = prefs.sceneSanta !== undefined ? prefs.sceneSanta : base.scene.enabled && base.scene.santa;
+      const snowmen =
+        prefs.sceneSnowmen !== undefined ? prefs.sceneSnowmen : base.scene.enabled && base.scene.snowmen;
+      return {
+        ...base.scene,
+        enabled: santa || snowmen,
+        santa,
+        snowmen,
+      };
+    })(),
   };
 }
 
@@ -69,6 +81,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
   let lightsMod: LightsModule | null = null;
   let burstMod: ButtonBurstModule | null = null;
   let buttonSnowMod: ButtonSnowModule | null = null;
+  let sceneMod: SceneModule | null = null;
   let toggleMod: ToggleModule | null = null;
   let toggleKey = '';
 
@@ -106,6 +119,8 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
     burstMod = null;
     buttonSnowMod?.destroy();
     buttonSnowMod = null;
+    sceneMod?.destroy();
+    sceneMod = null;
   };
 
   const destroyToggle = () => {
@@ -123,7 +138,9 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       patch.snowEnabled === true ||
       patch.lightsEnabled === true ||
       patch.buttonBurstEnabled === true ||
-      patch.buttonSnowEnabled === true;
+      patch.buttonSnowEnabled === true ||
+      patch.sceneSanta === true ||
+      patch.sceneSnowmen === true;
 
     if (turnedSomethingOn && !computeState().active) {
       userOverride = true;
@@ -160,6 +177,7 @@ export function createSnowies(options: SnowiesOptions = {}): SnowiesController {
       if (effective.lights.enabled) lightsMod = createLights(effective.lights);
       if (effective.buttonBurst.enabled) burstMod = createButtonBurst(effective.buttonBurst);
       if (effective.buttonSnow.enabled) buttonSnowMod = createButtonSnow(effective.buttonSnow);
+      if (effective.scene.enabled) sceneMod = createScene(effective.scene);
     }
 
     const shouldShowToggle = state.inSchedule && config.enabled && config.toggleButton.enabled;

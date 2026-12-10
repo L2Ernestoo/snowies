@@ -30,6 +30,8 @@ export const pt: SnowiesLabels = {
   buttonSnow: 'Neve nos botões',
   styleSubtle: 'Sutil',
   styleFluffy: 'Fofa',
+  sceneSanta: 'Trenó do Papai Noel',
+  sceneSnowmen: 'Bonecos de neve',
 };
 
 export default pt;

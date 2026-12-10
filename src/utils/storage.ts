@@ -18,6 +18,8 @@ export interface UserPreferences {
   buttonBurstEnabled?: boolean;
   buttonSnowEnabled?: boolean;
   buttonSnowStyle?: ButtonSnowStyle;
+  sceneSanta?: boolean;
+  sceneSnowmen?: boolean;
 }
 
 export function readPersistedEnabled(storageKey: string): boolean | null {

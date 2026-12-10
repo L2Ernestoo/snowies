@@ -55,6 +55,16 @@ export function resolveConfig(
     toggleButton.style = { ...base.toggleButton.style, ...userToggle.style };
   }
 
+  const scene = mergeFeature(base.scene, presetDef.scene, options.scene);
+  if (
+    typeof options.scene === 'object' &&
+    options.scene !== null &&
+    options.scene.enabled === undefined &&
+    (options.scene.santa || options.scene.snowmen)
+  ) {
+    scene.enabled = true;
+  }
+
   return {
     preset: presetName,
     labels,
@@ -65,6 +75,7 @@ export function resolveConfig(
     lights: mergeFeature(base.lights, presetDef.lights, options.lights),
     buttonBurst: mergeFeature(base.buttonBurst, presetDef.buttonBurst, options.buttonBurst),
     buttonSnow: mergeFeature(base.buttonSnow, presetDef.buttonSnow, options.buttonSnow),
+    scene,
     toggleButton,
     onChange: options.onChange ?? base.onChange,
   };

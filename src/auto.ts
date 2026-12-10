@@ -90,6 +90,16 @@ export function autoInitFromScript(script?: HTMLScriptElement | null): SnowiesCo
   const buttonSnow = parseBoolAttr(el.getAttribute('data-button-snow'));
   if (buttonSnow !== undefined) options.buttonSnow = buttonSnow;
 
+  const santa = parseBoolAttr(el.getAttribute('data-santa'));
+  const snowmen = parseBoolAttr(el.getAttribute('data-snowmen'));
+  if (santa !== undefined || snowmen !== undefined) {
+    options.scene = {
+      enabled: Boolean(santa || snowmen),
+      santa: santa ?? false,
+      snowmen: snowmen ?? false,
+    };
+  }
+
   const toggle = parseBoolAttr(el.getAttribute('data-toggle'));
   const toggleMenu = parseBoolAttr(el.getAttribute('data-toggle-menu'));
   const togglePos = el.getAttribute('data-toggle-position');

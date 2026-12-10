@@ -98,6 +98,18 @@ export interface ButtonSnowOptions {
   selector: string;
 }
 
+export interface SceneOptions {
+  enabled: boolean;
+  /** Animated Santa & reindeer sleigh gliding across the top of the viewport. Default: true when scene is enabled. */
+  santa: boolean;
+  /** Seconds between Santa sleigh passes. Default: 28. */
+  santaInterval: number;
+  /** Minimalist animated snowmen resting along the bottom edge. Default: true when scene is enabled. */
+  snowmen: boolean;
+  /** CSS z-index for the scene overlay. Default: 9991. */
+  zIndex: number;
+}
+
 export interface ToggleButtonStyle {
   background?: string;
   backgroundOff?: string;
@@ -173,6 +185,8 @@ export interface SnowiesLabels {
   buttonSnow: string;
   styleSubtle: string;
   styleFluffy: string;
+  sceneSanta: string;
+  sceneSnowmen: string;
 }
 
 export interface ScheduleOptions {
@@ -198,6 +212,7 @@ export interface SnowiesOptions {
   lights?: boolean | Partial<LightsOptions>;
   buttonBurst?: boolean | Partial<ButtonBurstOptions>;
   buttonSnow?: boolean | Partial<ButtonSnowOptions>;
+  scene?: boolean | Partial<SceneOptions>;
   toggleButton?: boolean | Partial<ToggleButtonOptions>;
   /** Callback fired whenever active state changes. */
   onChange?: (state: SnowiesState) => void;
@@ -213,6 +228,7 @@ export interface ResolvedSnowiesConfig {
   lights: LightsOptions;
   buttonBurst: ButtonBurstOptions;
   buttonSnow: ButtonSnowOptions;
+  scene: SceneOptions;
   toggleButton: ToggleButtonOptions;
   onChange?: (state: SnowiesState) => void;
 }

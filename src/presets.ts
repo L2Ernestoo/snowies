@@ -35,6 +35,8 @@ export const DEFAULT_LABELS: SnowiesLabels = {
   buttonSnow: 'Button snow',
   styleSubtle: 'Subtle',
   styleFluffy: 'Fluffy',
+  sceneSanta: 'Santa sleigh',
+  sceneSnowmen: 'Snowmen',
 };
 
 export const DEFAULT_CONFIG: ResolvedSnowiesConfig = {
@@ -81,6 +83,13 @@ export const DEFAULT_CONFIG: ResolvedSnowiesConfig = {
     mode: 'manual',
     style: 'subtle',
     selector: '[data-snowies-snow], [data-snowies-btn], .snowies-snow',
+  },
+  scene: {
+    enabled: false,
+    santa: true,
+    santaInterval: 28,
+    snowmen: true,
+    zIndex: 9991,
   },
   toggleButton: {
     enabled: true,

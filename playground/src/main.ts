@@ -51,6 +51,8 @@ const optLights = el<HTMLInputElement>('opt-lights');
 const optLightsInteractive = el<HTMLInputElement>('opt-lights-interactive');
 const optBurst = el<HTMLInputElement>('opt-burst');
 const optButtonSnow = el<HTMLInputElement>('opt-button-snow');
+const optSanta = el<HTMLInputElement>('opt-santa');
+const optSnowmen = el<HTMLInputElement>('opt-snowmen');
 const optToggle = el<HTMLInputElement>('opt-toggle');
 const optToggleMenu = el<HTMLInputElement>('opt-toggle-menu');
 const optSnowStyle = el<HTMLSelectElement>('opt-snow-style');
@@ -126,6 +128,10 @@ function readState(): PlaygroundState {
       style: optButtonSnowStyle.value as 'subtle' | 'fluffy',
       mode: optButtonSnowMode.value as 'manual' | 'all',
     },
+    scene: {
+      santa: optSanta.checked,
+      snowmen: optSnowmen.checked,
+    },
     toggleButton: {
       enabled: optToggle.checked,
       menu: optToggleMenu.checked,
@@ -150,6 +156,11 @@ function toRuntimeOptions(state: PlaygroundState): SnowiesOptions {
     lights: state.lights,
     buttonBurst: state.buttonBurst,
     buttonSnow: state.buttonSnow,
+    scene: {
+      enabled: state.scene.santa || state.scene.snowmen,
+      santa: state.scene.santa,
+      snowmen: state.scene.snowmen,
+    },
     toggleButton: {
       enabled: state.toggleButton.enabled,
       menu: state.toggleButton.menu,
@@ -249,6 +260,8 @@ function syncControlsFromState() {
   optBackdrop.value = config.lights.backdrop;
   optBurst.checked = config.buttonBurst.enabled;
   optButtonSnow.checked = config.buttonSnow.enabled;
+  optSanta.checked = config.scene.enabled && config.scene.santa;
+  optSnowmen.checked = config.scene.enabled && config.scene.snowmen;
   optButtonSnowStyle.value = config.buttonSnow.style;
   optButtonSnowMode.value = config.buttonSnow.mode;
   optToggle.checked = config.toggleButton.enabled;
@@ -309,6 +322,8 @@ codeTabs.addEventListener('click', (event) => {
   optLightsInteractive,
   optBurst,
   optButtonSnow,
+  optSanta,
+  optSnowmen,
   optToggle,
   optToggleMenu,
   optSnowStyle,
