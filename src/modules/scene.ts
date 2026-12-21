@@ -33,21 +33,25 @@ const SANTA_SVG = `
     <path d="M34 10 H42" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
     <circle cx="33.5" cy="7.8" r="1.4" fill="#ffffff"/>
   </g>
-  <g class="deer-1" transform="translate(88, 12)">
-    <ellipse cx="14" cy="14" rx="7.5" ry="3.8" fill="#a47551"/>
-    <path d="M19 12 L23 6 L27 7 L25 10 L21 13 Z" fill="#a47551"/>
-    <path d="M22.5 6 L21 2 M21.5 3.5 L19.5 3 M24 6 L25 2.5" stroke="#d8c1a3" stroke-width="1" stroke-linecap="round"/>
-    <path d="M9 17 L6 23 M12 17 L13 23 M17 17 L21 22 M19 16 L24 20" stroke="#855b3c" stroke-width="1.3" stroke-linecap="round"/>
-    <circle cx="6.5" cy="12.5" r="1.3" fill="#efe4d8"/>
+  <g transform="translate(88, 12)">
+    <g class="deer-1">
+      <ellipse cx="14" cy="14" rx="7.5" ry="3.8" fill="#a47551"/>
+      <path d="M19 12 L23 6 L27 7 L25 10 L21 13 Z" fill="#a47551"/>
+      <path d="M22.5 6 L21 2 M21.5 3.5 L19.5 3 M24 6 L25 2.5" stroke="#d8c1a3" stroke-width="1" stroke-linecap="round"/>
+      <path d="M9 17 L6 23 M12 17 L13 23 M17 17 L21 22 M19 16 L24 20" stroke="#855b3c" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="6.5" cy="12.5" r="1.3" fill="#efe4d8"/>
+    </g>
   </g>
-  <g class="deer-2" transform="translate(124, 10)">
-    <ellipse cx="14" cy="14" rx="7.5" ry="3.8" fill="#b3825c"/>
-    <path d="M19 12 L23 6 L27.5 7 L25 10 L21 13 Z" fill="#b3825c"/>
-    <path d="M22.5 6 L21 2 M21.5 3.5 L19.5 3 M24 6 L25 2.5" stroke="#e2ceb4" stroke-width="1" stroke-linecap="round"/>
-    <path d="M9 17 L5.5 22.5 M12 17 L13.5 23 M17 17 L21.5 22 M19 16 L24.5 19.5" stroke="#8f6342" stroke-width="1.3" stroke-linecap="round"/>
-    <circle cx="6.5" cy="12.5" r="1.3" fill="#f5ede4"/>
-    <circle cx="27.8" cy="7.4" r="1.5" fill="#ff4d5e"/>
-    <circle cx="27.8" cy="7.4" r="3.6" fill="#ff4d5e" opacity="0.35"/>
+  <g transform="translate(124, 10)">
+    <g class="deer-2">
+      <ellipse cx="14" cy="14" rx="7.5" ry="3.8" fill="#b3825c"/>
+      <path d="M19 12 L23 6 L27.5 7 L25 10 L21 13 Z" fill="#b3825c"/>
+      <path d="M22.5 6 L21 2 M21.5 3.5 L19.5 3 M24 6 L25 2.5" stroke="#e2ceb4" stroke-width="1" stroke-linecap="round"/>
+      <path d="M9 17 L5.5 22.5 M12 17 L13.5 23 M17 17 L21.5 22 M19 16 L24.5 19.5" stroke="#8f6342" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="6.5" cy="12.5" r="1.3" fill="#f5ede4"/>
+      <circle cx="27.8" cy="7.4" r="1.5" fill="#ff4d5e"/>
+      <circle cx="27.8" cy="7.4" r="3.6" fill="#ff4d5e" opacity="0.35"/>
+    </g>
   </g>
 </svg>`;
 
@@ -137,14 +141,18 @@ export function createScene(options: SceneOptions): SceneModule {
       pointer-events: none;
     }
     .sleigh {
+      transform-box: fill-box;
+      transform-origin: center;
       animation: sleigh-bob 1.8s ease-in-out infinite;
     }
     .deer-1 {
-      transform-origin: 50% 50%;
+      transform-box: fill-box;
+      transform-origin: center;
       animation: deer-gallop 0.65s ease-in-out infinite;
     }
     .deer-2 {
-      transform-origin: 50% 50%;
+      transform-box: fill-box;
+      transform-origin: center;
       animation: deer-gallop 0.65s ease-in-out -0.32s infinite;
     }
     .snowman {

@@ -277,6 +277,14 @@ describe('createSnowies', () => {
     expect(sceneHost?.shadowRoot?.querySelector('.santa')).not.toBeNull();
     expect(sceneHost?.shadowRoot?.querySelectorAll('.snowman').length).toBe(2);
 
+    // Animated reindeer groups must not carry inline SVG transform attributes (CSS animation would overwrite them)
+    const deer1 = sceneHost?.shadowRoot?.querySelector('.deer-1');
+    const deer2 = sceneHost?.shadowRoot?.querySelector('.deer-2');
+    expect(deer1?.getAttribute('transform')).toBeNull();
+    expect(deer2?.getAttribute('transform')).toBeNull();
+    expect(deer1?.parentElement?.getAttribute('transform')).toBe('translate(88, 12)');
+    expect(deer2?.parentElement?.getAttribute('transform')).toBe('translate(124, 10)');
+
     controller.destroy();
     expect(document.querySelector('[data-snowies-scene]')).toBeNull();
   });
